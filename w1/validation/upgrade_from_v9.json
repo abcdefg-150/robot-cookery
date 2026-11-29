@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "runs": [
+    "{\n  \"target\": \"/tmp/w1_v10_upgrade_check\",\n  \"dry_run\": true,\n  \"files_to_copy\": 6,\n  \"core_patches\": 0,\n  \"registries_to_merge\": 0,\n  \"runtime_planner_configs\": 0,\n  \"identical_files\": 254\n}\n",
+    "{\n  \"target\": \"/tmp/w1_v10_upgrade_check\",\n  \"dry_run\": false,\n  \"files_to_copy\": 6,\n  \"core_patches\": 0,\n  \"registries_to_merge\": 0,\n  \"runtime_planner_configs\": 0,\n  \"identical_files\": 254\n}\nInstalled w1-cookery-recovery-v1. Existing modified files were backed up to /tmp/w1_v10_upgrade_check/.w1_install_backups/20261129T125801033673Z\n",
+    "{\n  \"target\": \"/tmp/w1_v10_upgrade_check\",\n  \"dry_run\": true,\n  \"files_to_copy\": 0,\n  \"core_patches\": 0,\n  \"registries_to_merge\": 0,\n  \"runtime_planner_configs\": 0,\n  \"identical_files\": 260\n}\n"
+  ],
+  "unknown_user_reader_edits_rejected_before_writing": true
+}

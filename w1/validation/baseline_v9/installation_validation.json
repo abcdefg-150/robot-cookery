@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "runs": [
+    "{\n  \"target\": \"/tmp/w1_v9_final_install\",\n  \"dry_run\": true,\n  \"files_to_copy\": 253,\n  \"core_patches\": 6,\n  \"registries_to_merge\": 4,\n  \"runtime_planner_configs\": 3,\n  \"identical_files\": 0\n}\n",
+    "{\n  \"target\": \"/tmp/w1_v9_final_install\",\n  \"dry_run\": false,\n  \"files_to_copy\": 253,\n  \"core_patches\": 6,\n  \"registries_to_merge\": 4,\n  \"runtime_planner_configs\": 3,\n  \"identical_files\": 0\n}\nInstalled w1-cookery-deeper-stir-v5. Existing modified files were backed up to /tmp/w1_v9_final_install/.w1_install_backups/20261129T024650510754Z\n",
+    "{\n  \"target\": \"/tmp/w1_v9_final_install\",\n  \"dry_run\": true,\n  \"files_to_copy\": 0,\n  \"core_patches\": 0,\n  \"registries_to_merge\": 0,\n  \"runtime_planner_configs\": 0,\n  \"identical_files\": 253\n}\n"
+  ],
+  "final_idempotence": {
+    "target": "/tmp/w1_v9_final_install",
+    "dry_run": true,
+    "files_to_copy": 0,
+    "core_patches": 0,
+    "registries_to_merge": 0,
+    "runtime_planner_configs": 0,
+    "identical_files": 255
+  },
+  "source_inputs_match_capture": 78
+}

@@ -20,10 +20,23 @@ class w1_finals_generalized(w1_finals_real):
         self.stir_direction_sign=1
         self._stir_contact_pivot_done=False
         self.stir_engagement=None
+        self.stir_recovery_config=kwargs.get('stir_recovery') or {}
+        self.stir_recovery_enabled=bool(self.stir_recovery_config.get('enabled',False))
+        self.recovery_supervision_started=False
+        self.recovery_probe_active=False
+        self.stir_recovery_report={}
+        self.recovery_contact_refinements=[]
+        self._recovery_last_refinement_reversal=0
         blade_down=kwargs.get('stir_blade_down_deg')
         self.stir_blade_down_rad=None if blade_down is None else np.deg2rad(float(blade_down))
         if self.stir_blade_down_rad is not None and (not np.isfinite(self.stir_blade_down_rad) or not 0.<self.stir_blade_down_rad<np.pi/3):
             raise ValueError('stir_blade_down_deg must be between 0 and 60 degrees')
+        if self.stir_recovery_enabled and self.stir_blade_down_rad is None:
+            raise ValueError('Recovery collection requires a configured blade-down angle')
+        if self.stir_recovery_enabled:
+            step=float(self.stir_recovery_config.get('descent_step_m',.005))
+            if not np.isfinite(step) or not 0.<step<=.005:
+                raise ValueError('Recovery descent_step_m must be positive and at most 0.005 m')
         self.stir_speed_scale=float(kwargs.get('stir_speed_scale',.15))
         self.stir_stroke_m=float(kwargs.get('stir_stroke_m',.025))
         super().setup_demo(**kwargs)
@@ -321,7 +334,7 @@ class w1_finals_generalized(w1_finals_real):
         vertices=None
         if held is not None and object_pose is not None:
             vertices=self.tool_vertices if held is self.spatula else self.food_vertices[next(k for k,v in self.foods.items() if v is held)]
-        stirring=self.fsm_state in {'STIR_LOWER','STIR_PUSH','STIR_REVERSE','STIR_WITHDRAW'} or (
+        stirring=self.fsm_state in {'STIR_LOWER','STIR_PUSH','STIR_REVERSE','STIR_WITHDRAW'} or self.fsm_state.startswith('STIR_RECOVERY_') or (
             self.fsm_state.startswith('TURN_') and any(s in self.fsm_state for s in ('INSERT','SCOOP','WITHDRAW')))
         for begin in range(0,len(path),24):
             f=flange[begin:begin+24]
@@ -489,6 +502,94 @@ class w1_finals_generalized(w1_finals_real):
             self._execute_tool_move(arm,root,candidate)
         raise RuntimeError('No safe contact posture within five degrees of the requested blade pitch')
 
+    def _observe_physics(self):
+        if getattr(self,'recovery_probe_active',False):
+            contacted=set()
+            for contact in self.scene.get_contacts():
+                names={body.entity.name for body in contact.bodies}
+                if 'spatula' in names and any(np.linalg.norm(p.impulse)>1e-7 for p in contact.points):
+                    contacted.update(names&set(self.foods))
+            self.recovery_probe.observe(self.scene.get_timestep(),contacted,{k:v.pose.p for k,v in self.foods.items()})
+        super()._observe_physics()
+
+    def _before_stir_contact(self,arm,root,rotation,direction):
+        if not self.stir_recovery_enabled:return
+        from scripts.w1_stir_recovery import RecoveryProbe
+        actual=self.spatula.pose.to_transformation_matrix();r=actual[:3,:3]
+        rng=np.random.default_rng(np.random.SeedSequence([int(self.scene_sample['seed']),23103]))
+        clearance=float(rng.uniform(.006,.012))
+        stroke=float(rng.uniform(.012,.018))
+        sign=1 if rng.random()<.5 else -1
+        food_top=max(float((self.food_vertices[k]@v.pose.to_transformation_matrix()[:3,:3].T+v.pose.p)[:,2].max()) for k,v in self.foods.items())
+        blade=self.tool_vertices[self.tool_vertices[:,0]>.12]@r.T+actual[:3,3]
+        lift=max(.012,food_top+clearance-float(blade[:,2].min()))
+        if lift>.09:raise RuntimeError('Recovery probe would need more than 9 cm lift')
+        start=actual[:3,3]+[0,0,lift];end=start+sign*stroke*np.asarray(direction)
+        self._transition('STIR_RECOVERY_SETUP')
+        # Preflight setup, both probe strokes and the corrective return before
+        # physically entering a perturbed state. No actor pose is changed.
+        route=[(start,r),(end,r),(start,r),(actual[:3,3],r)]
+        if not self._object_route_reachable(arm,route):
+            raise RuntimeError('No complete collision-free high-start recovery route')
+        self._execute_tool_move(arm,start,r)
+        self.recovery_probe=RecoveryProbe({k:v.pose.p for k,v in self.foods.items()})
+        self.recovery_probe_active=True
+        try:
+            self._transition('STIR_RECOVERY_PROBE');self._execute_tool_move(arm,end,r)
+            self._transition('STIR_RECOVERY_REVERSE');self._execute_tool_move(arm,start,r)
+        finally:self.recovery_probe_active=False
+        self._transition('STIR_RECOVERY_DETECT')
+        evidence=self.recovery_probe.report()
+        self.stir_recovery_report={'mode':'high_start','seed':int(self.scene_sample['seed']),
+            'requested_lift_m':lift,'food_clearance_m':clearance,'probe_stroke_m':stroke,
+            'probe_direction_sign':sign,'probe':evidence,'probe_end_time_s':self._record_step*self.scene.get_timestep()}
+        print('[W1 recovery probe]',self.stir_recovery_report,flush=True)
+        if not evidence['miss_verified']:raise RuntimeError('Injected probe did not physically verify a miss')
+        # All earlier commands, including intentional misses, remain in the raw
+        # recording but are excluded from the policy's expert action targets.
+        self.recovery_supervision_started=True
+        self.stir_recovery_report['expert_start_time_s']=self._record_step*self.scene.get_timestep()
+        self._transition('STIR_RECOVERY_ADJUST')
+        self._execute_tool_move(arm,actual[:3,3],r)
+
+    def check_success(self):
+        passed=super().check_success()
+        if self.stir_recovery_enabled:
+            verified=bool(self.stir_recovery_report.get('probe',{}).get('miss_verified')
+                and self.recovery_supervision_started and self.stir_monitor.success)
+            self.info['success_checks']['successful_stir_recovery']=verified
+            self.stir_recovery_report['recovered']=verified
+            return bool(passed and verified)
+        return passed
+
+    def _refine_recovery_contact(self,arm,progress):
+        """Refine an ineffective contact using bounded, fully checked descent."""
+        if (not self.stir_recovery_enabled or self.fsm_state!='STIR_PUSH'
+                or progress['maximum_food_displacement_m']>=self.stir_monitor.minimum_food_motion_m
+                or progress['direction_reversals']<=self._recovery_last_refinement_reversal
+                or len(self.recovery_contact_refinements)>=3):return
+        actual=self.spatula.pose.to_transformation_matrix();r=actual[:3,:3]
+        step=float(self.stir_recovery_config.get('descent_step_m',.005))
+        goal=actual[:3,3]+[0,0,-step]
+        if not self._stir_candidate_geometry_clear(goal,goal,r):return
+        previous=self.fsm_state;self._transition('STIR_RECOVERY_ADJUST')
+        try:
+            if not self._object_route_reachable(arm,[(goal,r)]):return
+            self._execute_tool_move(arm,goal,r)
+            observed=self.spatula.pose.to_transformation_matrix()
+            point=self._stir_contact_point();before=actual[:3,3]+r@point
+            after=observed[:3,3]+observed[:3,:3]@point
+            item={'food_motion_before_m':progress['maximum_food_displacement_m'],
+                'direction_reversals_before':progress['direction_reversals'],
+                'requested_descent_m':step,'observed_descent_m':float(before[2]-after[2])}
+            self.recovery_contact_refinements.append(item)
+            self._recovery_last_refinement_reversal=progress['direction_reversals']
+            self.stir_recovery_report['contact_refinements']=self.recovery_contact_refinements
+            if self.stir_engagement is not None:
+                self.stir_engagement['after_blade_center_m']=after.tolist()
+            print('[W1 recovery contact refinement]',item,flush=True)
+        finally:self._transition(previous)
+
     def _move_tool(self,arm,position,rotation):
         phase=self.fsm_state
         result=self._move_tool_contact(arm,position,rotation)
@@ -539,8 +640,10 @@ class w1_finals_generalized(w1_finals_real):
         # rotation caused by the food and pressing toward a fixed height.
         from scripts.w1_motion_quality import rotation_distance_deg
         progress=self.stir_monitor.report()
+        self._refine_recovery_contact(arm,progress)
         if (self.fsm_state=='STIR_PUSH' and progress['direction_reversals']>=1
                 and progress['maximum_food_displacement_m']<self.stir_monitor.minimum_food_motion_m
+                and not self.stir_recovery_enabled
                 and not getattr(self,'_stir_contact_pivot_done',False)):
             observed=self.spatula.pose.to_transformation_matrix();tip=self._stir_contact_point()
             center=observed[:3,3]+observed[:3,:3]@tip;previous=self.fsm_state
@@ -569,7 +672,7 @@ class w1_finals_generalized(w1_finals_real):
                 lifts=(-.002,0.,.002,.004,.006) if self.stir_monitor.time_since_contact>.5 else (0.,.002,.004,.006)
                 for lift in lifts:
                     if self.stir_engagement is not None:
-                        ceiling=self.stir_engagement['after_blade_center_m'][2]+.002
+                        ceiling=self.stir_engagement['after_blade_center_m'][2]+(.0005 if self.stir_recovery_enabled else .002)
                         lift=min(lift,float(ceiling-goal_tip[2]))
                         if lift<-.004:continue
                     root=goal_tip-current@tip+[0,0,lift]
@@ -599,4 +702,5 @@ class w1_finals_generalized(w1_finals_real):
                     placement_release_heights=self.placement_release_heights,
                     tool_grasp_anchor=self.tool_metadata['grasp_point_tool_local'],stir_adaptations=self.stir_adaptations,
                     stir_engagement=self.stir_engagement)
+        if self.stir_recovery_enabled:info['stir_recovery']=self.stir_recovery_report
         return info

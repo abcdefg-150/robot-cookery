@@ -84,10 +84,15 @@ def validate_collection(folder,pi05_read_all=False,check_source=False,min_layout
                 stage_report={'status':'passed','all_frames':frames,'actual_food_batches':batches}
         pi_report=None
         if reader is not None:
-            data=reader.load_data(hdf);assert data['state'].shape==data['action'].shape==(frames,14) and data['frequency']==30
-            assert all(v.shape==(frames,480,640,3) and v.dtype==np.uint8 for v in data['images'].values())
+            with h5py.File(hdf,'r') as f:
+                selected=np.flatnonzero(f['additional_info/expert_action_valid'][:]) if 'additional_info/expert_action_valid' in f else np.arange(frames)
+            data=reader.load_data(hdf);training_frames=len(selected)
+            assert data['state'].shape==data['action'].shape==(training_frames,14) and data['frequency']==30
+            assert np.array_equal(data['source_frame_indices'],selected)
+            assert all(v.shape==(training_frames,480,640,3) and v.dtype==np.uint8 for v in data['images'].values())
             assert len(data['images'])==3 and 'stir' in data['instructions'][0].lower()
-            pi_report={'status':'passed','all_frames':frames,'state_action_shape':[frames,14],'rgb_cameras':3}
+            pi_report={'status':'passed','all_frames':training_frames,'raw_recording_frames':frames,
+                       'excluded_prefix_frames':int(selected[0]),'state_action_shape':[training_frames,14],'rgb_cameras':3}
             del data;gc.collect()
         sample=meta['extra'].get('scene_sample',{});profile=sample.get('id','fixed');profiles.add(profile)
         if sample:

@@ -2,14 +2,16 @@
   "status": "passed",
   "packages": [
     {
+      "package": "robot-cookery-w1-v9",
+      "verified_files": 351
+    },
+    {
       "package": "robot-cookery-w1-v8",
-      "verified_files": 322,
-      "mismatches": []
+      "verified_files": 322
     },
     {
       "package": "robot-cookery-w1",
-      "verified_files": 263,
-      "mismatches": []
+      "verified_files": 263
     }
   ]
 }

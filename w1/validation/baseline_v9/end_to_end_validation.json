@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "episodes": [
+    {
+      "index": 0,
+      "seed": 2,
+      "profile": "handle_front",
+      "frames": 3219,
+      "status": "passed",
+      "native_indices": {
+        "extra/ground_truth.jsonl": 3221,
+        "actions/left_arm.jsonl": 26848,
+        "actions/car.jsonl": 5369,
+        "actions/right_arm.jsonl": 26848
+      },
+      "cameras": {
+        "cam_front_rgb.mp4": {
+          "frames": 3221,
+          "maximum_timestamp_gap_s": 0.03600001335144043,
+          "full_decode_passed": true
+        },
+        "cam_front_depth.mkv": {
+          "frames": 3221,
+          "maximum_timestamp_gap_s": 0.03600001335144043,
+          "full_decode_passed": true
+        },
+        "cam_left_rgb.mp4": {
+          "frames": 3221,
+          "maximum_timestamp_gap_s": 0.03600001335144043,
+          "full_decode_passed": true
+        },
+        "cam_left_depth.mkv": {
+          "frames": 3221,
+          "maximum_timestamp_gap_s": 0.03600001335144043,
+          "full_decode_passed": true
+        },
+        "cam_right_rgb.mp4": {
+          "frames": 3221,
+          "maximum_timestamp_gap_s": 0.03600001335144043,
+          "full_decode_passed": true
+        },
+        "cam_right_depth.mkv": {
+          "frames": 3221,
+          "maximum_timestamp_gap_s": 0.03600001335144043,
+          "full_decode_passed": true
+        }
+      },
+      "archive_crc_passed": true,
+      "initial_working_face_normal_world": [
+        -0.003881528536873801,
+        0.05711898318510941,
+        -0.9983598326736288
+      ],
+      "hdf5": {
+        "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_06/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
+        "frames": 3219,
+        "frequency_hz": 30.0,
+        "state_action_dim": 14,
+        "cameras": 3,
+        "rgb_shape": [
+          480,
+          640,
+          3
+        ],
+        "depth_unit": "mm",
+        "status": "passed",
+        "source_type": "simulation"
+      },
+      "pi05_reader": {
+        "status": "passed",
+        "all_frames": 3219,
+        "state_action_shape": [
+          3219,
+          14
+        ],
+        "rgb_cameras": 3
+      },
+      "motion_quality_checks": {
+        "all_four_food_transfers_measured": true,
+        "food_transfer_rotation_below_30deg": true,
+        "stir_entry_below_75deg": true,
+        "stir_lower_keeps_orientation": true,
+        "no_extra_rotation_loops": true,
+        "next_commands_compatible_with_online_limit": true,
+        "actual_dual_arm_overlap_over_5s": true,
+        "paired_collision_sweeps_passed": true,
+        "dual_ee_high_frequency_rms_below_1mm": true,
+        "dual_command_jerk_bounded": true,
+        "tool_grasp_at_handle_junction": true,
+        "tool_axial_slip_below_15mm": true
+      },
+      "stage_instructions": {
+        "status": "passed",
+        "all_frames": 3219,
+        "actual_food_batches": [
+          [
+            "green_pepper",
+            "small_pepper"
+          ],
+          [
+            "eggplant",
+            "potato"
+          ]
+        ]
+      },
+      "tool_grasp_quality": {
+        "target_tool_local_m": [
+          0.048,
+          0.0,
+          -0.004
+        ],
+        "lift_median_tool_local_m": [
+          0.04765700458371772,
+          0.0008422754412571583,
+          0.0016822058609792605
+        ],
+        "held_axial_error_p99_m": 0.00042145015327785544,
+        "held_axial_range_m": 8.512021877800369e-05
+      },
+      "stir_metrics": {
+        "success": true,
+        "motion_duration_s": 2.0600000978447497,
+        "contact_duration_s": 1.7360000824555755,
+        "contact_steps": 434,
+        "direction_reversals": 3,
+        "maximum_food_displacement_m": 0.01229691857921521,
+        "contacted_foods": [
+          "eggplant",
+          "green_pepper"
+        ],
+        "tool_planar_path_m": 0.0606221784460145,
+        "minimum_motion_duration_s": 2.0,
+        "minimum_food_displacement_m": 0.01,
+        "minimum_stroke_m": 0.008,
+        "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+      }
+    }
+  ],
+  "total_frames": 3219,
+  "scene_profiles": [
+    "handle_front"
+  ],
+  "distinct_physical_scenes": 1,
+  "nonlegacy_food_assignment_observed": false,
+  "pan_yaws_rad": [
+    3.141592653589793
+  ],
+  "source_hashes_checked": true,
+  "actual_pi05_all_frames_read": true,
+  "raw_motion_recomputed": true,
+  "all_jsonl_index_offsets_checked": true,
+  "all_native_media_fully_decoded": true,
+  "training_started": false
+}

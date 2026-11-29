@@ -158,12 +158,15 @@ class NativeRecorder:
         for contact in task.scene.get_contacts():
             impulse=sum(float(np.linalg.norm(point.impulse)) for point in contact.points)
             if impulse>1e-7:contacts.append({"bodies":sorted({body.entity.name for body in contact.bodies}),"impulse_Ns":impulse})
+        recovery_fields={}
+        if getattr(task,'stir_recovery_enabled',False):
+            recovery_fields={'expert_action_valid':bool(task.recovery_supervision_started)}
         self.truth.write({"timestamp":stamp,"fsm_state":task.fsm_state,"arm_fsm_state":dict(task.arm_fsm_state),"poses":poses,"contacts":contacts,
             "effective_flip_count":sum(e["valid"] for e in task.flip_events),"turn_angle_deg":task.current_turn_angle,
             "tool_pepper_contact":task.last_tool_contact,"tool_returned":task.tool_returned,
             "stir_success":task.stir_monitor.success,"stir_motion_duration_s":task.stir_monitor.motion_s,
             "stir_contact_duration_s":task.stir_monitor.contact_s,"stir_reversals":task.stir_monitor.reversals,
-            "stir_max_food_displacement_m":task.stir_monitor.peak_food_motion})
+            "stir_max_food_displacement_m":task.stir_monitor.peak_food_motion,**recovery_fields})
         if self.frames%300==0:print(f"[W1 native] RGB-D={self.frames}, physics={self.physics_samples}, phase={task.fsm_state}",flush=True)
 
     def close(self,info=None,success=False):

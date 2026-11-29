@@ -111,6 +111,31 @@ class EpisodeConversionTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Conversion stopped"):
             self._run_cli(50)
 
+    def test_recovery_reader_excludes_intervention_and_aligns_all_modalities(self):
+        with h5py.File(self.path,'a') as episode:
+            episode['additional_info/expert_action_valid']=[False,True,True]
+            episode['additional_info/training_instruction']='Stir with the held spatula.'
+            episode['state/left_arm_joint_states'][0,:]=.9
+        data=converter.load_data(self.path)
+        np.testing.assert_array_equal(data['source_frame_indices'],[1,2])
+        self.assertEqual(data['state'].shape,(2,14))
+        self.assertEqual(data['images']['cam_high'].shape,(2,480,640,3))
+        self.assertEqual(data['instructions'],['Stir with the held spatula.'])
+        np.testing.assert_allclose(data['state'][:,:6],.1)
+
+    def test_recovery_reader_rejects_a_mask_with_a_hole(self):
+        with h5py.File(self.path,'a') as episode:
+            episode['additional_info/expert_action_valid']=[True,False,True]
+            episode['additional_info/training_instruction']='Stir with the held spatula.'
+        with self.assertRaisesRegex(ValueError,'contiguous expert suffix'):
+            converter.load_data(self.path)
+
+    def test_recovery_reader_requires_a_matching_suffix_instruction(self):
+        with h5py.File(self.path,'a') as episode:
+            episode['additional_info/expert_action_valid']=[False,True,True]
+        with self.assertRaisesRegex(ValueError,'matching training instruction'):
+            converter.load_data(self.path)
+
 
 if __name__ == "__main__":
     unittest.main()

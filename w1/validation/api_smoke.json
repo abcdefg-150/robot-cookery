@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "config": "w1_finals_generalized_v9",
+  "config": "w1_finals_recovery_v10",
   "scope": "Online interface only; no trained policy or complete task success claimed",
   "control_hz": 30,
   "hold_steps": 30,

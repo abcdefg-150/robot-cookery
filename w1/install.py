@@ -47,7 +47,8 @@ def main():
         if destination.exists():
             if str(relative) in manifest.get('base_resource_defaults',[]):unchanged.append(str(relative));continue
             if digest(destination)==digest(source):unchanged.append(str(relative));continue
-            if previous.get(str(relative))!=digest(destination):
+            if (previous.get(str(relative))!=digest(destination) and
+                digest(destination) not in manifest.get('replace_if_sha256',{}).get(str(relative),[])):
                 raise RuntimeError(f'Existing file differs; preflight stopped before writing: {relative}')
         copies.append((source,destination))
     patches=[]
@@ -100,6 +101,10 @@ def main():
     for path,value in runtime_configs:path.write_text(value)
     installed={str(path.relative_to(target)):digest(path) for path in touched}
     installed.update({name:digest(target/name) for name in unchanged})
+    for entry in manifest['patches']:
+        for name in entry['targets']:
+            path=target/entry.get('cwd','.')/name
+            installed[str(path.relative_to(target))]=digest(path)
     state={'package':manifest['release'],'backup':str(backup),'installed_sha256':installed,'summary':summary}
     state_path.write_text(json.dumps(state,indent=2)+'\n')
     print(f'Installed {manifest["release"]}. Existing modified files were backed up to {backup}')

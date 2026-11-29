@@ -1,0 +1,11 @@
+{
+  "status": "passed_with_inherited_blank_line_whitespace",
+  "file": "overlay/XPolicyLab/policy/Pi_05/openpi/scripts/process_data.py",
+  "inherited_lines": [
+    54,
+    287
+  ],
+  "baseline": "Exact v9 reader; both surrounding five-line contexts are unchanged.",
+  "reason_preserved": "Keep the released reader byte-identical to the frozen, physically captured 80-input provenance.",
+  "other_staged_paths_whitespace_checked": true
+}

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "config": "w1_finals_generalized_v9",
+  "config": "w1_finals_recovery_v10",
   "independent_simulation_episodes": 1,
   "attempts": [
     {
@@ -18,16 +18,16 @@
   "accepted": [
     {
       "seed": 2,
-      "native_episode": "/home/bsrl/RoboTwin/data/w1_generalized_v9_06/candidates/seed_0002",
+      "native_episode": "/home/bsrl/RoboTwin/data/w1_recovery_v10_01/candidates/seed_0002",
       "physical_success": true,
       "scene_profile": "handle_front",
-      "native_archive": "/home/bsrl/RoboTwin/data/w1_generalized_v9_06/native_episode_0000.zip"
+      "native_archive": "/home/bsrl/RoboTwin/data/w1_recovery_v10_01/native_episode_0000.zip"
     }
   ],
   "validation": [
     {
-      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_06/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
-      "frames": 3219,
+      "path": "/home/bsrl/RoboTwin/data/w1_recovery_v10_01/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
+      "frames": 3614,
       "frequency_hz": 30.0,
       "state_action_dim": 14,
       "cameras": 3,

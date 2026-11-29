@@ -30,6 +30,8 @@ def snapshot(config,destination):
            ROOT/"scripts/w1_task_monitor.py",ROOT/"envs/_base_task.py",
            ROOT/"scripts/w1_collision_quality.py",ROOT/"envs/robot/cartesian_trajectory.py",
            ROOT/"scripts/w1_stir_monitor.py",ROOT/"scripts/prepare_w1_back_up_reference.py",
+           ROOT/"scripts/w1_stir_recovery.py",
+           ROOT/"XPolicyLab/policy/Pi_05/openpi/scripts/process_data.py",
            ROOT/"scripts/w1_motion_quality.py",ROOT/"scripts/analyze_w1_motion.py",
            ROOT/"scripts/w1_dual_control.py",ROOT/"scripts/w1_dual_collision.py",ROOT/"scripts/w1_dual_trajectory.py",
            ROOT/"env_cfg/task_config/_camera_config.yml",ROOT/"env_cfg/task_config/_embodiment_config.yml",

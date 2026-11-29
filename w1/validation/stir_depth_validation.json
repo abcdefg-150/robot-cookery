@@ -5,53 +5,53 @@
       "seed": 2,
       "profile": "handle_front",
       "current": {
-        "median_blade_center_z_m": 0.8189768627370857,
-        "median_lowest_blade_z_m": 0.7774354937762942,
-        "median_blade_down_deg": 43.061361359338875,
+        "median_blade_center_z_m": 0.8165373192697146,
+        "median_lowest_blade_z_m": 0.7752050799036861,
+        "median_blade_down_deg": 42.787529289508726,
         "blade_down_p05_p95_deg": [
-          42.823316099797964,
-          43.10006717235676
+          38.974387778404505,
+          44.4472596737101
         ],
         "contacted_foods": [
           "eggplant",
           "green_pepper"
         ],
         "food_planar_motion_during_strokes_m": {
-          "green_pepper": 0.01228334499578085,
-          "eggplant": 0.008604584044538635
+          "green_pepper": 0.00992329707932051,
+          "eggplant": 0.009520883320775327
         },
-        "maximum_planar_food_motion_during_strokes_m": 0.01228334499578085,
+        "maximum_planar_food_motion_during_strokes_m": 0.00992329707932051,
         "stir_engagement": {
           "mode": "blade_pitch",
           "requested_blade_down_deg": 45.0,
-          "observed_blade_down_deg": 42.76330826849796,
-          "minimum_blade_world_z_m": 0.7817529104756593,
+          "observed_blade_down_deg": 44.38417599540294,
+          "minimum_blade_world_z_m": 0.782992004912135,
           "pan_floor_world_z_m": 0.746345366604725,
           "pan_rim_world_z_m": 0.8237584455200058,
           "before_blade_center_m": [
-            0.010274512174656025,
-            -0.1792142375308966,
-            0.8231817961043312
+            0.009418331478922043,
+            -0.17946911824023393,
+            0.8249232275811026
           ],
           "after_blade_center_m": [
-            0.010274512174656025,
-            -0.1792142375308966,
-            0.8231817961043312
+            0.010209038183175284,
+            -0.17947931263051722,
+            0.810760250312013
           ],
           "feedback_attempt": 0
         },
         "stir_metrics": {
           "success": true,
-          "motion_duration_s": 2.0600000978447497,
-          "contact_duration_s": 1.7360000824555755,
-          "contact_steps": 434,
-          "direction_reversals": 3,
-          "maximum_food_displacement_m": 0.01229691857921521,
+          "motion_duration_s": 3.6000001709908247,
+          "contact_duration_s": 2.592000123113394,
+          "contact_steps": 648,
+          "direction_reversals": 4,
+          "maximum_food_displacement_m": 0.010326075413884073,
           "contacted_foods": [
             "eggplant",
             "green_pepper"
           ],
-          "tool_planar_path_m": 0.0606221784460145,
+          "tool_planar_path_m": 0.09871688722894444,
           "minimum_motion_duration_s": 2.0,
           "minimum_food_displacement_m": 0.01,
           "minimum_stroke_m": 0.008,
@@ -133,8 +133,8 @@
         },
         "no_severe_or_inter_arm_contacts": true
       },
-      "median_blade_center_deeper_m": 0.006793090282302572,
-      "median_lowest_blade_deeper_m": 0.03063357084061802,
+      "median_blade_center_deeper_m": 0.009232633749673647,
+      "median_lowest_blade_deeper_m": 0.032863984713226047,
       "checks": {
         "visible_planar_food_push_at_least_5mm": true,
         "food_motion_at_least_10mm": true,

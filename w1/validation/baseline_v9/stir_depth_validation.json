@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "episodes": [
+    {
+      "seed": 2,
+      "profile": "handle_front",
+      "current": {
+        "median_blade_center_z_m": 0.8189768627370857,
+        "median_lowest_blade_z_m": 0.7774354937762942,
+        "median_blade_down_deg": 43.061361359338875,
+        "blade_down_p05_p95_deg": [
+          42.823316099797964,
+          43.10006717235676
+        ],
+        "contacted_foods": [
+          "eggplant",
+          "green_pepper"
+        ],
+        "food_planar_motion_during_strokes_m": {
+          "green_pepper": 0.01228334499578085,
+          "eggplant": 0.008604584044538635
+        },
+        "maximum_planar_food_motion_during_strokes_m": 0.01228334499578085,
+        "stir_engagement": {
+          "mode": "blade_pitch",
+          "requested_blade_down_deg": 45.0,
+          "observed_blade_down_deg": 42.76330826849796,
+          "minimum_blade_world_z_m": 0.7817529104756593,
+          "pan_floor_world_z_m": 0.746345366604725,
+          "pan_rim_world_z_m": 0.8237584455200058,
+          "before_blade_center_m": [
+            0.010274512174656025,
+            -0.1792142375308966,
+            0.8231817961043312
+          ],
+          "after_blade_center_m": [
+            0.010274512174656025,
+            -0.1792142375308966,
+            0.8231817961043312
+          ],
+          "feedback_attempt": 0
+        },
+        "stir_metrics": {
+          "success": true,
+          "motion_duration_s": 2.0600000978447497,
+          "contact_duration_s": 1.7360000824555755,
+          "contact_steps": 434,
+          "direction_reversals": 3,
+          "maximum_food_displacement_m": 0.01229691857921521,
+          "contacted_foods": [
+            "eggplant",
+            "green_pepper"
+          ],
+          "tool_planar_path_m": 0.0606221784460145,
+          "minimum_motion_duration_s": 2.0,
+          "minimum_food_displacement_m": 0.01,
+          "minimum_stroke_m": 0.008,
+          "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+        },
+        "base_poses": {
+          "left": [
+            -0.30000001192092896,
+            -0.44999998807907104,
+            0.7400000095367432,
+            0.7071067690849304,
+            0.0,
+            0.0,
+            0.7071067690849304
+          ],
+          "right": [
+            0.30000001192092896,
+            -0.44999998807907104,
+            0.7400000095367432,
+            0.7071067690849304,
+            0.0,
+            0.0,
+            0.7071067690849304
+          ]
+        },
+        "no_severe_or_inter_arm_contacts": true
+      },
+      "baseline": {
+        "median_blade_center_z_m": 0.8257699530193883,
+        "median_lowest_blade_z_m": 0.8080690646169122,
+        "median_blade_down_deg": 2.9605125224435254,
+        "blade_down_p05_p95_deg": [
+          1.42120948253912,
+          3.2716182175642494
+        ],
+        "contacted_foods": [
+          "eggplant"
+        ],
+        "food_planar_motion_during_strokes_m": {
+          "eggplant": 0.008868538227892476
+        },
+        "maximum_planar_food_motion_during_strokes_m": 0.008868538227892476,
+        "stir_engagement": null,
+        "stir_metrics": {
+          "success": true,
+          "motion_duration_s": 2.708000128623098,
+          "contact_duration_s": 2.9480001400224864,
+          "contact_steps": 737,
+          "direction_reversals": 2,
+          "maximum_food_displacement_m": 0.0097305672825817,
+          "contacted_foods": [
+            "eggplant"
+          ],
+          "tool_planar_path_m": 0.043646372073836336,
+          "minimum_motion_duration_s": 2.0,
+          "minimum_food_displacement_m": 0.005,
+          "minimum_stroke_m": 0.008,
+          "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+        },
+        "base_poses": {
+          "left": [
+            -0.30000001192092896,
+            -0.44999998807907104,
+            0.7400000095367432,
+            0.7071067690849304,
+            0.0,
+            0.0,
+            0.7071067690849304
+          ],
+          "right": [
+            0.30000001192092896,
+            -0.44999998807907104,
+            0.7400000095367432,
+            0.7071067690849304,
+            0.0,
+            0.0,
+            0.7071067690849304
+          ]
+        },
+        "no_severe_or_inter_arm_contacts": true
+      },
+      "median_blade_center_deeper_m": 0.006793090282302572,
+      "median_lowest_blade_deeper_m": 0.03063357084061802,
+      "checks": {
+        "visible_planar_food_push_at_least_5mm": true,
+        "food_motion_at_least_10mm": true,
+        "effective_motion_over_2s": true,
+        "no_severe_or_inter_arm_contacts": true,
+        "blade_physically_below_pan_rim": true,
+        "blade_above_pan_floor": true,
+        "observed_blade_pitch_within_5deg_of_requested": true,
+        "observed_stirring_blade_edge_at_least_2mm_deeper": true,
+        "base_mounting_unchanged": true
+      },
+      "status": "passed"
+    }
+  ]
+}

@@ -1,21 +1,19 @@
 {
   "status": "passed",
-  "scope": "Sampled still inspection; full media decode is separately checked. No manual continuous-playback claim.",
-  "reviewed_files": [
+  "scope": "Sampled still inspection plus separately verified full video decode; not manual continuous playback.",
+  "reviewed": [
     "storyboard.jpg",
     "seed_0002_handle_front_initial.png",
-    "stir_contact_samples.jpg"
+    "recovery_contact_samples.jpg"
   ],
   "checks": {
-    "initial_scene_black_dual_w1_with_front_pan_handle_and_spatula_on_right": true,
-    "sampled_dual_food_pick_and_tool_return_present": true,
-    "sampled_blade_inside_pan_with_raised_handle": true,
-    "small_reciprocal_tool_and_food_position_changes_consistent_with_native_measurements": true
+    "black_dual_w1_scene_pan_handle_front_spatula_initially_on_right": true,
+    "sampled_probe_correction_and_final_strokes_visible": true,
+    "tool_and_food_pose_changes_consistent_with_physical_records": true,
+    "sampled_tool_return_present": true
   },
   "limitations": [
-    "Front gripper partially occludes the blade; wrist camera views have limited food visibility. Depth and displacement acceptance use physical native records.",
-    "Only seed 2 handle_front layout is fully accepted for the v9 strategy."
-  ],
-  "collection": "w1_generalized_v9_06",
-  "reviewed_final_capture_stills": true
+    "Gripper partly occludes blade, and wrist views have limited food visibility; miss/contact/depth/motion acceptance relies on independently checked physical records.",
+    "One high-start case; no trained-policy recovery evaluation."
+  ]
 }

@@ -1,0 +1,78 @@
+{
+  "status": "passed_physics_only_superseded_by_user_five_mm_request",
+  "training_episodes": 0,
+  "success_checks": {
+    "plan_success": true,
+    "completed": true,
+    "all_picks_verified": true,
+    "tool_returned": true,
+    "green_pepper_inside_pan": true,
+    "potato_inside_pan": true,
+    "eggplant_inside_pan": true,
+    "small_pepper_inside_pan": true,
+    "foods_supported": true,
+    "foods_stationary": true,
+    "foods_stable_dwell": true,
+    "no_severe_collisions": true,
+    "both_arms_parked": true,
+    "effective_reciprocal_stirring": true,
+    "successful_stir_recovery": true
+  },
+  "stir_recovery": {
+    "mode": "high_start",
+    "seed": 2,
+    "requested_lift_m": 0.04203111723705155,
+    "food_clearance_m": 0.008481938667937696,
+    "probe_stroke_m": 0.013210358936191269,
+    "probe_direction_sign": -1,
+    "probe": {
+      "miss_verified": true,
+      "samples": 432,
+      "duration_s": 1.7280000820755959,
+      "force_contact_duration_s": 0.0,
+      "maximum_food_planar_motion_m": 0.0,
+      "maximum_miss_food_motion_m": 0.002
+    },
+    "probe_end_time_s": 83.3000039565377,
+    "expert_start_time_s": 83.3000039565377,
+    "contact_refinements": [
+      {
+        "food_motion_before_m": 0.0037807941129471443,
+        "direction_reversals_before": 1,
+        "requested_descent_m": 0.002,
+        "observed_descent_m": 0.0004874843137563367
+      },
+      {
+        "food_motion_before_m": 0.005341495980658305,
+        "direction_reversals_before": 2,
+        "requested_descent_m": 0.002,
+        "observed_descent_m": 0.0015934481885754304
+      },
+      {
+        "food_motion_before_m": 0.0068149957144490085,
+        "direction_reversals_before": 3,
+        "requested_descent_m": 0.002,
+        "observed_descent_m": 0.0015575919231014534
+      }
+    ],
+    "recovered": true
+  },
+  "stir_metrics": {
+    "success": true,
+    "motion_duration_s": 5.260000249836594,
+    "contact_duration_s": 3.840000182390213,
+    "contact_steps": 960,
+    "direction_reversals": 8,
+    "maximum_food_displacement_m": 0.012205335551815407,
+    "contacted_foods": [
+      "eggplant",
+      "green_pepper",
+      "small_pepper"
+    ],
+    "tool_planar_path_m": 0.14486551098150272,
+    "minimum_motion_duration_s": 2.0,
+    "minimum_food_displacement_m": 0.01,
+    "minimum_stroke_m": 0.008,
+    "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+  }
+}

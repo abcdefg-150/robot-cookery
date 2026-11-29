@@ -1,0 +1,10 @@
+{
+  "status": "failed_physics_only_not_training",
+  "training_episodes": 0,
+  "probe_miss_verified": true,
+  "probe_contact_s": 0.0,
+  "probe_food_planar_motion_m": 0.0,
+  "maximum_food_displacement_after_six_cycles_m": 0.006704465509225158,
+  "withdrawal_failed": true,
+  "correction": "Added observed food-progress-based bounded descent and height retention. Final user configuration uses 5 mm per refinement."
+}

@@ -102,6 +102,22 @@ def convert(source,output,fps=30):
             truth=[json.loads(line) for line in (source/"extra/ground_truth.jsonl").read_text().splitlines()]
             gt_times=np.asarray([r["timestamp"] for r in truth]);ids=nearest_indices(gt_times,times)
             phases=np.asarray([truth[i]["fsm_state"] for i in ids],dtype=object)
+            if 'expert_action_valid' in truth[0]:
+                from w1_stir_recovery import expert_suffix_indices, RECOVERY_INSTRUCTION
+                future_ids=nearest_indices(gt_times,times+1/fps)
+                # Both observation and future command must belong to the
+                # expert suffix; keep the intervention prefix for auditing.
+                allowed=np.asarray([bool(r['expert_action_valid']) for r in truth])
+                mask=allowed[ids]&allowed[future_ids]
+                recovery_info=json.loads((source/'scene_info.json').read_text())['stir_recovery']
+                # An additional control-frame guard excludes any camera sample
+                # whose nearest truth row straddles the handover boundary.
+                mask&=(relative>=float(recovery_info['expert_start_time_s'])+1/fps)
+                expert_ids=expert_suffix_indices(mask)
+                target.create_dataset('additional_info/expert_action_valid',data=mask)
+                target.create_dataset('additional_info/training_instruction',data=RECOVERY_INSTRUCTION,dtype=h5py.string_dtype())
+                report['expert_training_frames']=len(expert_ids)
+                report['excluded_intervention_prefix_frames']=int(expert_ids[0])
             if 'arm_fsm_state' in truth[0]:
                 for side in ('left','right'):
                     target.create_dataset(f'additional_info/{side}_fsm_state',data=np.asarray([truth[i]['arm_fsm_state'][side] for i in ids],dtype=object),dtype=h5py.string_dtype())

@@ -5,42 +5,42 @@
       "index": 0,
       "seed": 2,
       "profile": "handle_front",
-      "frames": 3219,
+      "frames": 3614,
       "status": "passed",
       "native_indices": {
-        "extra/ground_truth.jsonl": 3221,
-        "actions/left_arm.jsonl": 26848,
-        "actions/car.jsonl": 5369,
-        "actions/right_arm.jsonl": 26848
+        "extra/ground_truth.jsonl": 3616,
+        "actions/left_arm.jsonl": 30140,
+        "actions/car.jsonl": 6028,
+        "actions/right_arm.jsonl": 30140
       },
       "cameras": {
         "cam_front_rgb.mp4": {
-          "frames": 3221,
+          "frames": 3616,
           "maximum_timestamp_gap_s": 0.03600001335144043,
           "full_decode_passed": true
         },
         "cam_front_depth.mkv": {
-          "frames": 3221,
+          "frames": 3616,
           "maximum_timestamp_gap_s": 0.03600001335144043,
           "full_decode_passed": true
         },
         "cam_left_rgb.mp4": {
-          "frames": 3221,
+          "frames": 3616,
           "maximum_timestamp_gap_s": 0.03600001335144043,
           "full_decode_passed": true
         },
         "cam_left_depth.mkv": {
-          "frames": 3221,
+          "frames": 3616,
           "maximum_timestamp_gap_s": 0.03600001335144043,
           "full_decode_passed": true
         },
         "cam_right_rgb.mp4": {
-          "frames": 3221,
+          "frames": 3616,
           "maximum_timestamp_gap_s": 0.03600001335144043,
           "full_decode_passed": true
         },
         "cam_right_depth.mkv": {
-          "frames": 3221,
+          "frames": 3616,
           "maximum_timestamp_gap_s": 0.03600001335144043,
           "full_decode_passed": true
         }
@@ -52,8 +52,8 @@
         -0.9983598326736288
       ],
       "hdf5": {
-        "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_06/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
-        "frames": 3219,
+        "path": "/home/bsrl/RoboTwin/data/w1_recovery_v10_01/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
+        "frames": 3614,
         "frequency_hz": 30.0,
         "state_action_dim": 14,
         "cameras": 3,
@@ -68,9 +68,11 @@
       },
       "pi05_reader": {
         "status": "passed",
-        "all_frames": 3219,
+        "all_frames": 1115,
+        "raw_recording_frames": 3614,
+        "excluded_prefix_frames": 2499,
         "state_action_shape": [
-          3219,
+          1115,
           14
         ],
         "rgb_cameras": 3
@@ -91,7 +93,7 @@
       },
       "stage_instructions": {
         "status": "passed",
-        "all_frames": 3219,
+        "all_frames": 3614,
         "actual_food_batches": [
           [
             "green_pepper",
@@ -114,21 +116,21 @@
           0.0008422754412571583,
           0.0016822058609792605
         ],
-        "held_axial_error_p99_m": 0.00042145015327785544,
-        "held_axial_range_m": 8.512021877800369e-05
+        "held_axial_error_p99_m": 0.0006481856269834131,
+        "held_axial_range_m": 0.0003092358111326382
       },
       "stir_metrics": {
         "success": true,
-        "motion_duration_s": 2.0600000978447497,
-        "contact_duration_s": 1.7360000824555755,
-        "contact_steps": 434,
-        "direction_reversals": 3,
-        "maximum_food_displacement_m": 0.01229691857921521,
+        "motion_duration_s": 3.6000001709908247,
+        "contact_duration_s": 2.592000123113394,
+        "contact_steps": 648,
+        "direction_reversals": 4,
+        "maximum_food_displacement_m": 0.010326075413884073,
         "contacted_foods": [
           "eggplant",
           "green_pepper"
         ],
-        "tool_planar_path_m": 0.0606221784460145,
+        "tool_planar_path_m": 0.09871688722894444,
         "minimum_motion_duration_s": 2.0,
         "minimum_food_displacement_m": 0.01,
         "minimum_stroke_m": 0.008,
@@ -136,7 +138,7 @@
       }
     }
   ],
-  "total_frames": 3219,
+  "total_frames": 3614,
   "scene_profiles": [
     "handle_front"
   ],

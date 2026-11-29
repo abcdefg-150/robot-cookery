@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "episodes": [
+    {
+      "seed": 2,
+      "profile": "handle_front",
+      "status": "passed",
+      "raw_frames": 3614,
+      "expert_training_frames": 1115,
+      "excluded_prefix_frames": 2499,
+      "probe_sampled_frames": 52,
+      "probe_actual_planar_path_m": 0.023638779823320254,
+      "probe_food_planar_motion_m": 0.0,
+      "probe_force_contact_samples": 0,
+      "expert_actual_blade_descent_m": 0.054649565645023324,
+      "food_planar_motion_after_correction_m": 0.00992329707932051,
+      "stir_metrics": {
+        "success": true,
+        "motion_duration_s": 3.6000001709908247,
+        "contact_duration_s": 2.592000123113394,
+        "contact_steps": 648,
+        "direction_reversals": 4,
+        "maximum_food_displacement_m": 0.010326075413884073,
+        "contacted_foods": [
+          "eggplant",
+          "green_pepper"
+        ],
+        "tool_planar_path_m": 0.09871688722894444,
+        "minimum_motion_duration_s": 2.0,
+        "minimum_food_displacement_m": 0.01,
+        "minimum_stroke_m": 0.008,
+        "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+      },
+      "checks": {
+        "sampled_probe_has_no_force_food_contact": true,
+        "physics_probe_monitor_also_verified_no_contact": true,
+        "probe_did_not_move_food_2mm": true,
+        "probe_actually_moved_at_least_15mm": true,
+        "expert_correction_lowered_blade_at_least_5mm": true,
+        "food_visibly_pushed_after_correction": true,
+        "effective_stirring_at_least_2s": true,
+        "full_task_success": true,
+        "no_severe_or_inter_arm_contacts": true,
+        "perturbation_frames_excluded_from_expert_targets": true,
+        "actual_pi05_reader_selects_exact_contiguous_suffix": true,
+        "actual_pi05_reader_keeps_target_actions_unshifted": true,
+        "suffix_instruction_matches_holding_tool_start": true
+      }
+    }
+  ]
+}

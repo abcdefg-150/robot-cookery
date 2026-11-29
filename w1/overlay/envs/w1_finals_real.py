@@ -640,7 +640,6 @@ class w1_finals_real(w1_finals):
         hover,hover_rotation=(self._minimal_stir_hover,rotation) if self.minimal_rotation else self._tool_hover_target(arm,(root+rotation@tip)[:2],[rotation])
         for p,r in (self._minimal_stir_entry if self.minimal_rotation else [(hover,hover_rotation)]):
             self._move_tool(arm,p,r)
-        self.stir_monitor.begin(direction,{k:v.pose.p for k,v in self.foods.items()})
         planner=getattr(self.robot,f'{arm}_planner')
         velocity=planner.trajectory_velocity_limits;acceleration=planner.trajectory_acceleration_limits
         scale=self._stir_motion_scale()
@@ -648,6 +647,8 @@ class w1_finals_real(w1_finals):
         planner.trajectory_velocity_limits=(np.asarray(velocity)*scale).tolist()
         planner.trajectory_acceleration_limits=(np.asarray(acceleration)*scale).tolist()
         try:
+            self._before_stir_contact(arm,root,rotation,direction)
+            self.stir_monitor.begin(direction,{k:v.pose.p for k,v in self.foods.items()})
             self._transition('STIR_LOWER');self._move_tool(arm,root,rotation)
             for cycle in range(6):
                 self._transition('STIR_PUSH');self._move_tool(arm,end,rotation)
@@ -661,6 +662,10 @@ class w1_finals_real(w1_finals):
         self._move_tool(arm,hover,hover_rotation)
         if not self.stir_monitor.success:raise RuntimeError(f'Insufficient reciprocal stirring: {self.stir_monitor.report()}')
         self._transition('STIR_VERIFIED');self.stir_monitor.active=False
+
+    def _before_stir_contact(self,arm,root,rotation,direction):
+        """Optional recovery-data hook; ordinary expert runs are unchanged."""
+        return None
 
     def _minimal_tool_withdraw(self,arm):
         # Contact can shift the physical grip a few degrees. Withdraw using

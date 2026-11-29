@@ -67,6 +67,10 @@ def main():
         reports[prefix+'_tool_1x.mp4'] = make_movie(native, output/(prefix+'_tool_1x.mp4'),
             f"W1 {version} | {item['scene_profile']} | tool grasp - stir - return | 1x",
             1, times['SPATULA_APPROACH'], times['FINAL_PARK'])
+        if info.get('stir_recovery'):
+            reports[prefix+'_recovery_1x.mp4'] = make_movie(native, output/(prefix+'_recovery_1x.mp4'),
+                f"W1 {version} | high start - missed probe - expert correction - stir | 1x",
+                1, times['STIR_RECOVERY_SETUP'], times['STIR_WITHDRAW'])
         hdf = folder/f'w1_finals_real/w1_g2/data/episode_{index:07d}.hdf5'
         with h5py.File(hdf, 'r') as data:
             phases = data['additional_info/fsm_state'].asstr()[:]
