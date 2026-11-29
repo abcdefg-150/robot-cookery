@@ -1,0 +1,25 @@
+{
+  "upstream_commit": "06a260685d43a24165bd5fb878cc2aebee0f30b9",
+  "status": "passed",
+  "preserved_features": [
+    "Dexbotic evaluation worker unchanged",
+    "step observe=False",
+    "optional non-terminating collision reporting; fatal by default",
+    "seeded wide small-pepper placement",
+    "v7_diverse layout, camera and lighting sampler",
+    "stage and subtask instructions"
+  ],
+  "v8_namespace": {
+    "config": "generalized_scene_variation",
+    "module": "scripts/w1_generalized_scene.py"
+  },
+  "legacy_namespace": {
+    "config": "scene_variation",
+    "module": "scripts/w1_scene_variation.py"
+  },
+  "language_regressions": [
+    "swapped peppers use actual left/right assignment",
+    "mixed and singleton batches avoid incorrect object/subtask labels"
+  ],
+  "learned_policy_evaluation_performed": false
+}

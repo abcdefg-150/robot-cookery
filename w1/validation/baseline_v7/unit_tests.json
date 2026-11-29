@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "installed_root": "/tmp/w1_dual_install_smoke",
+  "task_contact_motion_interface_tests": 28,
+  "pi05_conversion_tests": 7,
+  "total": 35
+}

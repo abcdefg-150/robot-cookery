@@ -1,9 +1,43 @@
 {
-  "version": "w1_finals_real_v7",
-  "status": "completed",
-  "previous_cleanup_removed_bytes": 14610908716,
-  "additional_removed_bytes": 3914298862,
-  "total_removed_bytes": 18525207578,
-  "preserved_files_verified": 100,
-  "only_current_simulation_demonstration_retained": true
+  "status": "passed",
+  "removed": [
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v8",
+      "bytes": 517241449,
+      "files": 73
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v8_02",
+      "bytes": 711336957,
+      "files": 74
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v8_03",
+      "bytes": 5428986586,
+      "files": 102
+    },
+    {
+      "path": "/tmp/w1_v8_install",
+      "bytes": 215678627,
+      "files": 7288
+    },
+    {
+      "path": "/tmp/w1_v8_install_02",
+      "bytes": 215828594,
+      "files": 7296
+    },
+    {
+      "path": "/tmp/w1_v8_install_03",
+      "bytes": 215870887,
+      "files": 7304
+    }
+  ],
+  "bytes_removed": 7304943100,
+  "kept_current_collection": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04",
+  "kept_baseline_v7": "/home/bsrl/RoboTwin/data/w1_dual_coordinated_v1",
+  "raw_real_data_and_assets_preserved": true,
+  "kept_current_installs": [
+    "/tmp/w1_v8_install_04",
+    "/tmp/w1_v8_final_install"
+  ]
 }

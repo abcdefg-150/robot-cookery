@@ -39,5 +39,13 @@ class OnlineContractTests(unittest.TestCase):
         self.action[[6,13]]=[-.1,.2];self.step()
         self.assertEqual(self.openings,[('left',0.),('right',1.)])
 
+    def test_evaluation_can_step_without_rendering_observations(self):
+        self.sim.observation=lambda:self.fail('observe=False should not render')
+        with patch('scripts.w1_sim_interface.joint_packet',return_value={'joint_positions':np.zeros(6)}):
+            observation,reward,success,truncated,info=self.sim.step(self.action,observe=False)
+        self.assertIsNone(observation)
+        self.assertEqual(len(self.commands),2)
+        self.assertEqual(info['physics_steps'],8)
+
 
 if __name__=='__main__':unittest.main()

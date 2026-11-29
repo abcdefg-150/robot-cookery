@@ -28,7 +28,7 @@ def task_configuration(name, need_plan=True):
         folder=(ROOT/registry[robot]["file_path"]).resolve()
         cfg[f"{side}_robot_file"]=str(folder)
         cfg[f"{side}_embodiment_config"]=yaml.safe_load((folder/"config.yml").read_text())
-    cfg.update(task_name="w1_finals_real",task_config=name,dual_arm_embodied=False,embodiment_dis=cfg["embodiment"][2],
+    cfg.update(task_name=cfg.get('task_class','w1_finals_real'),task_config=name,dual_arm_embodied=False,embodiment_dis=cfg["embodiment"][2],
         embodiment_name=cfg["embodiment"][0],need_plan=need_plan,save_data=False,collect_data=False,render_freq=0)
     return cfg
 
@@ -95,9 +95,11 @@ class NativeRecorder:
             "pan_size_basis":task.assets["pan"].get("diameter_measurement_basis","previous nominal dimensions"),
             "pan_outer_diameter_m":task.assets["pan"].get("simulated_outer_diameter_m"),
             "gripper_drive_force_limit_N":50,
-            "gripper_food_stiffness":3000,"gripper_tool_stiffness":6000,
+            "gripper_food_stiffness":float(task.robot.right_gripper_stiffness),"gripper_tool_stiffness":6000,
+            "gripper_contact_model":getattr(task,'gripper_contact_model',None),
             "static_layout":{"pan_xy":task.pot_center[:2].tolist(),"spatula_rest_xy":task.tool_rest[:2].tolist(),"spatula_yaw":task.tool_metadata["rest_yaw"]},
             "base_separation_m":.6,"success":False}
+        if hasattr(task,'scene_sample'):self.meta['extra']['scene_sample']=task.scene_sample
         if task.scene_variation is not None:
             self.meta["extra"]["scene_variation"] = task.scene_variation
             self.meta["task_meta"]["tags"].append("varied_scene")
@@ -111,6 +113,9 @@ class NativeRecorder:
         if task.paired_foods:
             self.meta['task_meta']['prompt']='Use both arms to pick and place the vegetables into the pan, then stir with small back-and-forth spatula pushes for at least two seconds and return the spatula.'
             self.meta['task_meta']['tags'].append('paired_dual_arm')
+        if hasattr(task,'scene_sample'):
+            self.meta['task_meta']['prompt']='Put both green peppers, the potato and the eggplant into the pan, using both arms as appropriate. Stir with small back-and-forth spatula pushes for at least two seconds, then return the spatula.'
+            self.meta['task_meta']['tags'].extend(['layout_variation','junction_grasp'])
         if task.scene_variation is not None and task.stir_task:
             from scripts.w1_stage_instructions import STIR_TASK_INSTRUCTION
             self.meta["task_meta"]["prompt"] = STIR_TASK_INSTRUCTION
@@ -184,8 +189,9 @@ class W1Simulation:
 
     def reset(self,seed=0,record_dir=None,need_plan=True,episode_id=0):
         if self.task is not None:self.close()
-        cls=getattr(importlib.import_module("envs.w1_finals_real"),"w1_finals_real")
-        self.task=cls();self.configuration=task_configuration(self.config_name,need_plan)
+        self.configuration=task_configuration(self.config_name,need_plan)
+        name=self.configuration['task_name'];cls=getattr(importlib.import_module('envs.'+name),name)
+        self.task=cls()
         self.task.setup_demo(now_ep_num=0,seed=seed,**self.configuration)
         for side in ("left","right"):self.task.robot.set_gripper(0.0,side,gripper_eps=0)
         self.task._wait(.4)

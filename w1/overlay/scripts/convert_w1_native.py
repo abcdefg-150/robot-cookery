@@ -122,6 +122,9 @@ def convert(source,output,fps=30):
         variation = extra.get("scene_variation")
         if simulation:
             pairs = variation["pair_foods"] if variation is not None else None
+            sample = extra.get("scene_sample")
+            if sample is not None:
+                pairs = sample.get("food_batches")
             write_stage_instructions(target, pairs, stirring=stirring)
         instruction=("Put both green peppers, the potato and the eggplant in the pan, stir with small back-and-forth pushes for at least two seconds, and return the spatula."
                      if stirring or not simulation else "Put both green peppers, the potato and the eggplant in the pan, turn the contents twice with the spatula, and return the spatula.")

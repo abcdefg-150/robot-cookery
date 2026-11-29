@@ -67,6 +67,7 @@ SUBTASKS = (
     ("pick_pepper", "Pick up the green peppers and put them into the pan."),
     ("pick_potato_eggplant", "Pick up the potato and eggplant and put them into the pan."),
     ("pick_spatula", "Pick up the spatula and stir the vegetables."),
+    ("pick_mixed_vegetables", "Pick up the vegetables and put them into the pan."),
 )
 STIR_TASK_INSTRUCTION = (
     "Put both green peppers, the potato and the eggplant into the pan, then use the spatula to "
@@ -75,7 +76,12 @@ STIR_TASK_INSTRUCTION = (
 )
 
 
-def subtask_index(phase):
+def subtask_index(phase, pairs=PAIRS):
+    if phase.startswith("PAIR_") and not phase.startswith("PAIR_FINAL_"):
+        names = {name for name in pairs[phase.split("_", 2)[1]] if name is not None}
+        if names <= {OBJECT_NAMES['GREEN_PEPPER'], OBJECT_NAMES['SMALL_PEPPER']}:return 0
+        if names <= {OBJECT_NAMES['POTATO'], OBJECT_NAMES['EGGPLANT']}:return 1
+        return 3
     if phase == "SETUP" or phase.startswith(("PAIR_1_", "GREEN_PEPPER_", "SMALL_PEPPER_")):
         return 0
     if phase.startswith(("PAIR_2_", "PAIR_FINAL_", "POTATO_", "EGGPLANT_")):
@@ -105,6 +111,11 @@ def stage_instruction(phase, pairs=PAIRS):
     if phase.startswith("PAIR_"):
         _, index, action = phase.split("_", 2)
         left, right = pairs[index]
+        if left is None or right is None:
+            name = left or right
+            templates = {**OBJECT_ACTIONS, "OPEN":"Open the gripper above {object}.",
+                         "LOWER":"Lower {object} into the pan."}
+            return templates[action].format(object=name)
         return PAIRED_ACTIONS[action].format(left=left, right=right)
     if phase.startswith("TURN_"):
         return TURN_ACTIONS[phase.rsplit("_", 1)[1]]
@@ -126,6 +137,7 @@ def arm_instruction(global_phase, arm_phase, side, pairs=PAIRS):
 
     _, index, action = global_phase.split("_", 2)
     target = pairs[index][0 if side == "left" else 1]
+    if target is None:return hold
     gripper = f"the {side} gripper"
     if action == "OPEN":
         return f"Open {gripper} above {target}."
@@ -148,14 +160,14 @@ def write_stage_instructions(h5_file, pair_foods=None, *, stirring=False):
     import json
 
     pairs = PAIRS if pair_foods is None else {
-        str(index): tuple(OBJECT_NAMES[name.upper()] for name in pair)
+        str(index): tuple(OBJECT_NAMES[name.upper()] if name is not None else None for name in pair)
         for index, pair in enumerate(pair_foods, start=1)
     }
     group = h5_file["additional_info"]
     phases = group["fsm_state"].asstr()[:]
     values = {"fsm_instruction": [stage_instruction(phase, pairs) for phase in phases]}
     if stirring:
-        indices = [subtask_index(phase) for phase in phases]
+        indices = [subtask_index(phase, pairs) for phase in phases]
         if "subtask_index" not in group:
             group.create_dataset("subtask_index", data=indices, dtype="int64")
         values["subtask_instruction"] = [SUBTASKS[index][1] for index in indices]

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 from w1_recording import load_actions
-from w1_motion_quality import rotation_path_metrics
+from w1_motion_quality import rotation_path_metrics,rotation_metrics_over_intervals,command_tracking_quality
 
 
 def analyze(directory):
@@ -42,13 +42,20 @@ def analyze(directory):
                         'translation_path_m':float(np.linalg.norm(np.diff(ee[:,:3],axis=0),axis=1).sum()),
                         **rotation_path_metrics(Rotation.from_quat(ee[:,3:]).as_matrix())})
     transfers=[r for r in results if r['phase'].endswith('_TRANSFER')]
-    entry=[r for r in results if r['phase']=='STIR_APPROACH']
-    lower=[r for r in results if r['phase']=='STIR_LOWER']
+    packet=packets[info['tool_arm']];tool_times=packet['timestamp']-start
+    tool_rotations=Rotation.from_quat(packet['ee_positions'][:,3:]).as_matrix()
+    totals={phase:rotation_metrics_over_intervals(tool_times,tool_rotations,
+                [(begin,end) for side,p,begin,end,index in intervals if p==phase and side==info['tool_arm']])
+            for phase in ('STIR_APPROACH','STIR_LOWER')}
+    entry=totals['STIR_APPROACH'];lower=totals['STIR_LOWER']
     checks={'all_four_food_transfers_measured':len(transfers)==4,
             'food_transfer_rotation_below_30deg':len(transfers)==4 and all(r['angular_path_deg']<=30 for r in transfers),
-            'stir_entry_below_75deg':len(entry)==1 and entry[0]['angular_path_deg']<=75,
-            'stir_lower_keeps_orientation':len(lower)==1 and lower[0]['angular_path_deg']<=15,
-            'no_extra_rotation_loops':bool(results) and all(r['excess_rotation_deg']<=25 for r in results)}
+            'stir_entry_below_75deg':entry is not None and entry['angular_path_deg']<=75,
+            'stir_lower_keeps_orientation':lower is not None and lower['angular_path_deg']<=15,
+            'no_extra_rotation_loops':bool(results) and all(r['excess_rotation_deg']<=25 for r in results)
+                and all(r is None or r['excess_rotation_deg']<=25 for r in totals.values())}
+    command_quality=command_tracking_quality(packets)
+    checks['next_commands_compatible_with_online_limit']=all(r['clipped_frame_fraction']==0 for r in command_quality.values())
     coordination=None
     if info.get('paired_foods'):
         from scipy.ndimage import gaussian_filter1d
@@ -78,9 +85,27 @@ def analyze(directory):
         checks['paired_collision_sweeps_passed']=info['dual_coordination']['minimum_predicted_clearance_m']>=info['dual_coordination']['required_clearance_m']
         checks['dual_ee_high_frequency_rms_below_1mm']=all(s['ee_high_frequency_rms_m']<.001 for s in smoothness.values())
         checks['dual_command_jerk_bounded']=all(p['jerk_rad_s3']<=8.001 for stage in info['dual_coordination']['stages'] for p in stage['command_peaks'].values())
+    grip=None;sample=meta['extra'].get('scene_sample')
+    if sample and 'tool_grasp_point_tool_local' in sample:
+        from w1_recording import interpolate
+        truth=[json.loads(line) for line in (directory/'extra/ground_truth.jsonl').read_text().splitlines()]
+        side=info['tool_arm'];base=np.asarray(sample['arm_base_poses'][side]);b=Rotation.from_quat(base[[4,5,6,3]]).as_matrix()
+        times=np.asarray([r['timestamp'] for r in truth]);packet=packets[side]
+        world=interpolate(times,packet['timestamp'],packet['ee_positions'][:,:3])@b.T+base[:3]
+        poses=np.asarray([r['poses']['spatula_pose'] for r in truth]);r=Rotation.from_quat(poses[:,[4,5,6,3]]).as_matrix()
+        local=np.einsum('nji,nj->ni',r,world-poses[:,:3])
+        lift=np.array([row['fsm_state']=='SPATULA_LIFT' for row in truth])
+        held=np.array([row['fsm_state'].startswith(('STIR','SPATULA_LIFT','SPATULA_RETURN_APPROACH','SPATULA_RETURN_LOWER')) for row in truth])
+        target=np.asarray(sample['tool_grasp_point_tool_local'])
+        grip={'target_tool_local_m':target.tolist(),'lift_median_tool_local_m':np.median(local[lift],axis=0).tolist(),
+              'held_axial_error_p99_m':float(np.percentile(abs(local[held,0]-target[0]),99)),
+              'held_axial_range_m':float(np.ptp(local[held,0]))}
+        checks['tool_grasp_at_handle_junction']=bool(np.any(lift) and abs(np.median(local[lift,0])-target[0])<.010)
+        checks['tool_axial_slip_below_15mm']=grip['held_axial_error_p99_m']<.015
     return {'episode':str(directory),'quaternion_order':'xyzw','sampling_hz':meta['extra']['physics_hz'],
             'metric':'SO(3) geodesic increments over every recorded physical sample',
-            'success':all(checks.values()),'checks':checks,'stages':results,'dual_coordination':coordination}
+            'success':all(checks.values()),'checks':checks,'stages':results,'phase_rotation_totals':totals,'dual_coordination':coordination,
+            'tool_grasp_quality':grip,'command_tracking_quality':command_quality}
 
 
 def main():

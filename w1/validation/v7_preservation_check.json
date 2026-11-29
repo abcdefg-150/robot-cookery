@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "baseline_release": "w1-cookery-dual-v3",
+  "baseline_package_files_verified": 263,
+  "baseline_dataset_present": true,
+  "baseline_reanalysis_passed": true,
+  "changed_files": []
+}

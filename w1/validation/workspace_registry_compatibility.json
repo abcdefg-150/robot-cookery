@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "Relevant W1 entries identical; whole registry files differ because main workspace retains other task entries",
+  "checks": {
+    "env_cfg/task_config/_camera_config.yml": {
+      "W1_REAL_640": true
+    },
+    "env_cfg/task_config/_embodiment_config.yml": {
+      "w1-g2": true,
+      "w1-g2-black": true,
+      "w1-g2-black-real-v2": true
+    }
+  }
+}

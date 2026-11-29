@@ -39,6 +39,9 @@ def snapshot(config,destination):
            ROOT/"env_cfg/w1_wrist_image_fit_v1.json",
            ROOT/"w1_urdf/urdf/play_g2.urdf",
            ROOT/"envs/camera/camera.py",ROOT/"XPolicyLab/utils/process_data.py"]
+    if cfg.get('task_class')=='w1_finals_generalized':
+        paths += [ROOT/'envs/w1_finals_generalized.py',ROOT/'scripts/w1_generalized_scene.py',
+                  ROOT/'scripts/w1_generalized_control.py']
     registry=yaml.safe_load((ROOT/"env_cfg/task_config/_embodiment_config.yml").read_text())
     embodiment=ROOT/registry[cfg["embodiment"][0]]["file_path"]
     paths+=[p for p in embodiment.glob("*.yml") if p.name!="curobo.yml"]
@@ -53,7 +56,7 @@ def snapshot(config,destination):
         for mesh in ET.parse(file).getroot().iter("mesh"):paths.append((file.parent/mesh.get("filename")).resolve())
     assets=yaml.safe_load((ROOT/cfg["asset_manifest"]).read_text())
     for asset in assets.values():
-        for key in ("visual","collision","metadata"):
+        for key in ("visual","collision","metadata","handle_collision"):
             if key in asset:paths.append(ROOT/asset[key])
         if "metadata" in asset:
             for part in json.loads((ROOT/asset["metadata"]).read_text())["parts"]:
@@ -70,16 +73,41 @@ def main():
     p.add_argument("--output",type=Path,default=ROOT/"data/w1_real_style_v1")
     p.add_argument("--episodes",type=int,default=1);p.add_argument("--max-attempts",type=int,default=12)
     p.add_argument("--start-seed",type=int,default=0)
+    p.add_argument('--distinct-layouts',type=int,default=1,
+                   help='Reserve accepted slots for this many different scene profiles')
+    p.add_argument('--required-profiles',nargs='*',default=[],help='Scene profile IDs that must be represented')
     args=p.parse_args()
+    if not 1<=args.distinct_layouts<=args.episodes:p.error('distinct-layouts must be between 1 and episodes')
+    if len(set(args.required_profiles))>args.episodes:p.error('Too many required profiles for requested episodes')
     if args.output.exists():p.error("Choose a fresh output directory to preserve provenance")
+    cfg=yaml.safe_load((ROOT/f'env_cfg/task_config/{args.config}.yml').read_text())
+    if (args.distinct_layouts>1 or args.required_profiles) and cfg.get('task_class')!='w1_finals_generalized':
+        p.error('Multiple distinct layouts require a generalized scene configuration')
+    if args.required_profiles:
+        from scripts.w1_generalized_scene import PROFILES
+        unknown=set(args.required_profiles)-{v['id'] for v in PROFILES}
+        if unknown:p.error('Unknown required profiles: '+', '.join(sorted(unknown)))
     hashes=snapshot(args.config,args.output)
-    accepted=[];attempts=[]
+    accepted=[];attempts=[];seen_layouts=set()
     for seed in range(args.start_seed,args.start_seed+args.max_attempts):
         if len(accepted)>=args.episodes:break
+        profile='fixed'
+        if cfg.get('task_class')=='w1_finals_generalized':
+            from scripts.w1_generalized_scene import sample_scene
+            profile=sample_scene(seed,cfg.get('generalized_scene_variation'))['id']
+            pending=set(args.required_profiles)-seen_layouts
+            if pending and args.episodes-len(accepted)<=len(pending) and profile not in pending:
+                attempts.append({'seed':seed,'skipped':True,'reason':'Reserved remaining slots for required profiles','profile':profile})
+                continue
+            if args.episodes-len(accepted)<=args.distinct_layouts-len(seen_layouts) and profile in seen_layouts:
+                attempts.append({'seed':seed,'skipped':True,'reason':'Reserved remaining slots for distinct layouts','profile':profile})
+                continue
         interface=W1Simulation(args.config);directory=args.output/f"candidates/seed_{seed:04d}"
+        physical_success=False;quality=None
         try:
             interface.reset(seed,record_dir=directory,episode_id=len(accepted))
             info,success=interface.expert()
+            physical_success=bool(success)
             if not success:raise RuntimeError("Full physical task success checks failed")
             task=interface.task
             if task.minimal_rotation:
@@ -95,16 +123,20 @@ def main():
             if not task.planned_joints_legal()[0]:raise RuntimeError("Expert trajectory violates URDF limits")
             task.save_dir=str(args.output/"trajectories")
             task.save_traj_data(len(accepted))
-            accepted.append({"seed":seed,"native_episode":str(directory),"physical_success":True})
-            attempts.append({"seed":seed,"success":True})
+            accepted.append({"seed":seed,"native_episode":str(directory),"physical_success":True,'scene_profile':profile})
+            seen_layouts.add(profile)
+            attempts.append({"seed":seed,"success":True,'physical_success':physical_success,
+                             'motion_quality_passed':quality['success'] if quality is not None else None})
         except Exception as error:
-            traceback.print_exc();attempts.append({"seed":seed,"success":False,"error":str(error)})
+            traceback.print_exc();attempts.append({"seed":seed,"success":False,"error":str(error),
+                'physical_success':physical_success,'motion_quality_passed':quality['success'] if quality is not None else None})
             if interface.task and hasattr(interface.task,"collision_quality"):
                 (directory/"collision_quality.json").write_text(json.dumps(interface.task.collision_quality.report(),indent=2)+"\n")
             if interface.recorder:interface.recorder.close(success=False)
         finally:interface.close()
         (args.output/"attempts.json").write_text(json.dumps(attempts,indent=2)+"\n")
-    if len(accepted)<args.episodes:raise RuntimeError(f"Only {len(accepted)} of {args.episodes} physical episodes succeeded")
+    if len(accepted)<args.episodes:raise RuntimeError(f"Only {len(accepted)} of {args.episodes} episodes passed physics and recording-quality checks")
+    if not set(args.required_profiles)<=seen_layouts:raise RuntimeError('Required scene coverage was not achieved')
     validation=[]
     for i,item in enumerate(accepted):
         path=args.output/f"w1_finals_real/w1_g2/data/episode_{i:07d}.hdf5"
@@ -118,7 +150,9 @@ def main():
         item["native_archive"]=str(archive)
     changed=[name for name,sha in hashes.items() if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha]
     if changed:raise RuntimeError(f"Inputs changed during collection: {changed}")
-    report={"config":args.config,"independent_simulation_episodes":len(accepted),"attempts":attempts,
+    report={'status':'passed',"config":args.config,"independent_simulation_episodes":len(accepted),"attempts":attempts,
+            'distinct_scene_profiles':len(seen_layouts),'scene_profiles':sorted(str(x) for x in seen_layouts),
+            'required_profiles':args.required_profiles,
             "accepted":accepted,"validation":validation,"model_training_started":False,"lerobot_exported":False,
             "native_schema":"W1 v0.1 JSONL 250Hz + RGB-D 30Hz + TSF/IDX","canonical_vla":"30Hz / 14D / 3 RGB-D views"}
     (args.output/"collection_summary.json").write_text(json.dumps(report,indent=2)+"\n")

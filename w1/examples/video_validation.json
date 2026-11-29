@@ -1,0 +1,140 @@
+{
+  "seed_0001_peppers_exchanged_complete_4x.mp4": {
+    "source": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0001",
+    "native_start_s": null,
+    "native_end_s": null,
+    "playback_speed": 4,
+    "source_type": "accepted native RGB recordings",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "779"
+        }
+      ],
+      "format": {
+        "duration": "25.967000",
+        "size": "1862584"
+      }
+    }
+  },
+  "seed_0001_peppers_exchanged_tool_1x.mp4": {
+    "source": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0001",
+    "native_start_s": 63.748003027867526,
+    "native_end_s": 91.47200434468687,
+    "playback_speed": 1,
+    "source_type": "accepted native RGB recordings",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "831"
+        }
+      ],
+      "format": {
+        "duration": "27.700000",
+        "size": "860629"
+      }
+    }
+  },
+  "seed_0002_handle_front_complete_4x.mp4": {
+    "source": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0002",
+    "native_start_s": null,
+    "native_end_s": null,
+    "playback_speed": 4,
+    "source_type": "accepted native RGB recordings",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "772"
+        }
+      ],
+      "format": {
+        "duration": "25.734000",
+        "size": "1707310"
+      }
+    }
+  },
+  "seed_0002_handle_front_tool_1x.mp4": {
+    "source": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0002",
+    "native_start_s": 60.76400288613513,
+    "native_end_s": 90.636004304979,
+    "playback_speed": 1,
+    "source_type": "accepted native RGB recordings",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "896"
+        }
+      ],
+      "format": {
+        "duration": "29.867000",
+        "size": "878269"
+      }
+    }
+  },
+  "seed_0005_reference_dark_complete_4x.mp4": {
+    "source": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0005",
+    "native_start_s": null,
+    "native_end_s": null,
+    "playback_speed": 4,
+    "source_type": "accepted native RGB recordings",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "758"
+        }
+      ],
+      "format": {
+        "duration": "25.267000",
+        "size": "1679286"
+      }
+    }
+  },
+  "seed_0005_reference_dark_tool_1x.mp4": {
+    "source": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0005",
+    "native_start_s": 60.52000287454575,
+    "native_end_s": 88.65600421093404,
+    "playback_speed": 1,
+    "source_type": "accepted native RGB recordings",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "844"
+        }
+      ],
+      "format": {
+        "duration": "28.134000",
+        "size": "852370"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "Visual inspection of three initial front views, nine storyboard keyframes, and a three-camera composite tool-sequence sample; full videos decoded separately, not a claim of manual frame-by-frame viewing",
+  "checked": [
+    "black arms and 0.60 m base configuration",
+    "opposite pan-handle directions and both background templates",
+    "swapped pepper positions",
+    "food in pan during stirring",
+    "tool returned to right-side resting area",
+    "readable labels and three-view composite framing"
+  ],
+  "initial_views": [
+    "seed_0001_peppers_exchanged_initial.png",
+    "seed_0002_handle_front_initial.png",
+    "seed_0005_reference_dark_initial.png"
+  ],
+  "storyboard": "storyboard.jpg",
+  "composite_sample": {
+    "file": "tool_composite_sample.png",
+    "source": "seed_0002_handle_front_tool_1x.mp4",
+    "time_s": 12
+  },
+  "initial_spatula_back_up": "independent native-pose normal check also passed"
+}

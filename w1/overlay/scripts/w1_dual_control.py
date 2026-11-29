@@ -155,6 +155,8 @@ class DualFoodCoordinator:
         states=lambda phase:{s:f'{k.upper()}_{phase}' for s,k in names.items()}
         self._move(f'PAIR_{index}_APPROACH',{s:self._tcp(start[s]+configs[s]['approach_offset'],rotations[s]) for s in names},states('APPROACH'))
         self._grippers(f'PAIR_{index}_OPEN',{'left':1.,'right':1.},states('APPROACH'))
+        configs=self._refresh_food_grasps(names,configs)
+        rotations={s:t3d.euler.euler2mat(*configs[s]['grasp_rotation_rpy']) for s in names}
         start={s:task.foods[k].pose.p.copy() for s,k in names.items()}
         self._move(f'PAIR_{index}_DESCEND',{s:self._tcp(start[s]+configs[s]['grasp_offset'],rotations[s]) for s in names},states('DESCEND'))
         self._grippers(f'PAIR_{index}_GRASP',{'left':0.,'right':0.},states('GRASP'))
@@ -167,6 +169,11 @@ class DualFoodCoordinator:
             task.pick_checks[kind]=bool(task.foods[kind].pose.p[2]>lift_start[side][2]+.07)
             if not task.pick_checks[kind]:raise RuntimeError(f'Dual physical grasp failed: {kind}')
             task._remember_grasp(side,task.foods[kind])
+        self._transfer_pair(index,names,left_xy,right_xy)
+
+    def _transfer_pair(self,index,names,left_xy,right_xy):
+        task=self.task;left=names['left'];right=names['right']
+        states=lambda phase:{s:f'{k.upper()}_{phase}' for s,k in names.items()}
         staging=task.pot_center[:2]+[-.14,-.035]
         destinations={'left':np.r_[staging,task.pot_rim+.065],'right':np.r_[right_xy,task.pot_rim+.065]}
         plans={}
@@ -186,16 +193,7 @@ class DualFoodCoordinator:
         release_p,release_r=task._food_release_target(left,'left',left_xy,require_reachable=False)
         left_plan,enter_rotation=self._object_plan(left,'left',np.r_[left_xy,max(task.pot_rim+.065,release_p[2]+.025)])
         release_p,release_r=task._food_release_target(left,'left',left_xy,rotation=enter_rotation,require_reachable=False)
-        future_lower=None
-        for extra in (0.,.01,.02,.03,.04,.05,.06):
-            candidate=release_p+[0,0,extra]
-            future_lower=self._plan('left',self._object_tcp('left',candidate,release_r),start=left_plan['position'][-1])
-            if future_lower is not None:
-                task.open_gripper_clearance=True
-                try:opening_clear=task._path_clear('left',future_lower['position'][-1:])
-                finally:task.open_gripper_clearance=False
-                if not opening_clear:future_lower=None
-            if future_lower is not None:release_p=candidate;break
+        future_lower,release_p=self._left_release_lookahead(left,release_p,release_r,left_plan['position'][-1])
         if future_lower is None:raise RuntimeError(f'No left release lookahead path: pair {index}')
         release_minimum=float(release_p[2])
         for retreat in self._retreat_plans('right'):
@@ -219,6 +217,21 @@ class DualFoodCoordinator:
         task._wait(.3)
         for kind in names.values():
             if not task._food_inside(kind):raise RuntimeError(f'Dual food not settled inside pan: {kind}')
+
+    def _refresh_food_grasps(self,names,configs):
+        return configs
+
+    def _left_release_lookahead(self,kind,position,rotation,start):
+        task=self.task
+        for extra in (0.,.01,.02,.03,.04,.05,.06):
+            candidate=position+[0,0,extra]
+            plan=self._plan('left',self._object_tcp('left',candidate,rotation),start=start)
+            if plan is None:continue
+            task.open_gripper_clearance=True
+            try:opening_clear=task._path_clear('left',plan['position'][-1:])
+            finally:task.open_gripper_clearance=False
+            if opening_clear:return plan,candidate
+        return None,position
 
     def _retreat_plan(self,side):
         result=next(self._retreat_plans(side),None)

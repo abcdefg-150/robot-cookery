@@ -1,0 +1,123 @@
+{
+  "source": "/home/bsrl/RoboTwin/数据3.zip",
+  "sha256": "87b0832f78cb08102e453f70baa067726541204066d23f3dbc316a5899ba907a",
+  "zip_crc_passed": true,
+  "episodes": [
+    {
+      "episode": "episode_0040",
+      "duration_s": 52.87904500961304,
+      "task": {
+        "task_name": "sdfas",
+        "prompt": "This is a default prompt",
+        "episode_id": 40,
+        "tags": [],
+        "task_id": "",
+        "operator": ""
+      },
+      "robot": {
+        "robot_type": "dos_w1",
+        "serial": "",
+        "description": ""
+      },
+      "cameras": [
+        "cam_front",
+        "cam_left",
+        "cam_right"
+      ],
+      "extra": {}
+    },
+    {
+      "episode": "episode_0043",
+      "duration_s": 50.77998495101929,
+      "task": {
+        "task_name": "sdfas",
+        "prompt": "This is a default prompt",
+        "episode_id": 43,
+        "tags": [],
+        "task_id": "",
+        "operator": ""
+      },
+      "robot": {
+        "robot_type": "dos_w1",
+        "serial": "",
+        "description": ""
+      },
+      "cameras": [
+        "cam_front",
+        "cam_left",
+        "cam_right"
+      ],
+      "extra": {}
+    },
+    {
+      "episode": "episode_0049",
+      "duration_s": 55.730711460113525,
+      "task": {
+        "task_name": "sdfas",
+        "prompt": "This is a default prompt",
+        "episode_id": 49,
+        "tags": [],
+        "task_id": "",
+        "operator": ""
+      },
+      "robot": {
+        "robot_type": "dos_w1",
+        "serial": "",
+        "description": ""
+      },
+      "cameras": [
+        "cam_front",
+        "cam_left",
+        "cam_right"
+      ],
+      "extra": {}
+    },
+    {
+      "episode": "episode_0050",
+      "duration_s": 58.23230862617493,
+      "task": {
+        "task_name": "sdfas",
+        "prompt": "This is a default prompt",
+        "episode_id": 50,
+        "tags": [],
+        "task_id": "",
+        "operator": ""
+      },
+      "robot": {
+        "robot_type": "dos_w1",
+        "serial": "",
+        "description": ""
+      },
+      "cameras": [
+        "cam_front",
+        "cam_left",
+        "cam_right"
+      ],
+      "extra": {}
+    },
+    {
+      "episode": "episode_0052",
+      "duration_s": 58.08996224403381,
+      "task": {
+        "task_name": "sdfas",
+        "prompt": "This is a default prompt",
+        "episode_id": 52,
+        "tags": [],
+        "task_id": "",
+        "operator": ""
+      },
+      "robot": {
+        "robot_type": "dos_w1",
+        "serial": "",
+        "description": ""
+      },
+      "cameras": [
+        "cam_front",
+        "cam_left",
+        "cam_right"
+      ],
+      "extra": {}
+    }
+  ],
+  "raw_directory": "data/real_w1/data3"
+}

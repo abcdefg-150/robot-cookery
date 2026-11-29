@@ -1,0 +1,46 @@
+{
+  "scope": "Earlier development candidates, not final release acceptance",
+  "attempts": [
+    {
+      "collection": "data/w1_generalized_v8",
+      "records": [
+        {
+          "seed": 0,
+          "success": true
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "error": "No left release lookahead path: pair 2"
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "error": "Unintended strong contact: {'phase': 'PAIR_1_LIFT', 'time_s': 9.64400045806542, 'bodies': ['small_pepper', 'table'], 'impulse_Ns': 0.12539482302963734, 'limit_Ns': 0.08}"
+        }
+      ]
+    },
+    {
+      "collection": "data/w1_generalized_v8_02",
+      "records": [
+        {
+          "seed": 0,
+          "success": false,
+          "error": "Unintended strong contact: {'phase': 'PAIR_1_LEFT_RELEASE', 'time_s': 22.960001090541482, 'bodies': ['green_pepper', 'skillet'], 'impulse_Ns': 0.11756668239831924, 'limit_Ns': 0.08}"
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "error": "EE rotation quality checks failed: {'all_four_food_transfers_measured': True, 'food_transfer_rotation_below_30deg': True, 'stir_entry_below_75deg': False, 'stir_lower_keeps_orientation': True, 'no_extra_rotation_loops': True, 'next_commands_compatible_with_online_limit': True, 'actual_dual_arm_overlap_over_5s': True, 'paired_collision_sweeps_passed': True, 'dual_ee_high_frequency_rms_below_1mm': True, 'dual_command_jerk_bounded': True, 'tool_grasp_at_handle_junction': True, 'tool_axial_slip_below_15mm': True}"
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "error": "EE rotation quality checks failed: {'all_four_food_transfers_measured': True, 'food_transfer_rotation_below_30deg': True, 'stir_entry_below_75deg': False, 'stir_lower_keeps_orientation': False, 'no_extra_rotation_loops': True, 'next_commands_compatible_with_online_limit': True, 'actual_dual_arm_overlap_over_5s': True, 'paired_collision_sweeps_passed': True, 'dual_ee_high_frequency_rms_below_1mm': True, 'dual_command_jerk_bounded': True, 'tool_grasp_at_handle_junction': True, 'tool_axial_slip_below_15mm': True}"
+        }
+      ]
+    }
+  ],
+  "thresholds_relaxed": false,
+  "note": "Physics-complete seeds 1/2 in batch 02 were initially rejected by a waypoint-count checker bug. Corrected raw-motion reanalysis passes; final data are independently recollected with the final checker."
+}

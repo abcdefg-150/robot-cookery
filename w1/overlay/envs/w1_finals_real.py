@@ -242,8 +242,9 @@ class w1_finals_real(w1_finals):
             # G2 closes along virtual TCP z. Clamp across the handle, not
             # along its long axis, when the real tool rests on the table.
             candidates=[r for r in candidates if abs(r[:,2]@axis)<.65]
+        candidates=self._grasp_rotation_candidates(name,arm,candidates)
         start=entity.pose.p.copy()
-        for extra_height in (-.006,-.004,-.002,0.0,.002,.004,.006,.008):
+        for extra_height in self._grasp_height_candidates(name):
             for rotation in candidates:
                 adjusted=offset+np.array([0,0,extra_height])
                 if name!="spatula":
@@ -258,13 +259,22 @@ class w1_finals_real(w1_finals):
                     if not low.success or not high.success or high.x[2]-low.x[2]>.0705:continue
                     adjusted=adjusted+.5*(high.x[2]+low.x[2])*rotation[:,2]
                 targets=(start+approach,start+adjusted) if name=="spatula" else (start+approach,start+adjusted,start+adjusted+vector)
-                if all(self._tcp_reachable(arm,p,rotation) for p in targets):
+                if all(self._tcp_reachable(arm,p,rotation) for p in targets) and self._accept_grasp_route(name,arm,targets,rotation):
                     config["grasp_rotation_rpy"]=t3d.euler.mat2euler(rotation)
                     config["grasp_offset"]=adjusted.tolist()
                     self.selected_grasps[name]={"rotation_rpy":list(config["grasp_rotation_rpy"]),"lift_vector":vector.tolist(),"grasp_offset":adjusted.tolist()}
                     print(f"[W1 real grasp] {name}: {self.selected_grasps[name]}",flush=True)
                     return config
         raise RuntimeError(f"No collision-free approach/grasp/lift for {name}: {start}")
+
+    def _accept_grasp_route(self,name,arm,targets,rotation):
+        return True
+
+    def _grasp_rotation_candidates(self,name,arm,candidates):
+        return candidates
+
+    def _grasp_height_candidates(self,name):
+        return (-.006,-.004,-.002,0.0,.002,.004,.006,.008)
 
     def _pick(self,name,arm):
         self.grasp_intent=name
@@ -413,19 +423,24 @@ class w1_finals_real(w1_finals):
                     if ((self.fsm_state.startswith("TURN_") and any(x in self.fsm_state for x in ("INSERT","SCOOP","WITHDRAW"))) or
                         self.fsm_state in {"STIR_LOWER","STIR_PUSH","STIR_REVERSE","STIR_WITHDRAW"}):
                         handle=self.tool_vertices[:,0]<.10
-                        if intersects(points[handle],.001) or intersects(points[~handle],-.002):return False
+                        handle_margin,blade_margin=self._stir_collision_margins()
+                        if intersects(points[handle],handle_margin) or intersects(points[~handle],blade_margin):return False
                     elif intersects(points,.002):return False
                 else:
                     kind=next(k for k,v in self.foods.items() if v is held)
                     if intersects(self.food_vertices[kind]@pose[:3,:3].T+pose[:3,3],0):return False
         return True
 
-    def _object_route_reachable(self,arm,waypoints):
+    def _stir_collision_margins(self):
+        return .001,-.002
+
+    def _object_route_reachable(self,arm,waypoints,start=None):
         """Preflight the actual continuous branch, not just endpoint IK."""
         from .robot.cartesian_trajectory import cartesian_knots
         arm=str(arm);planner=getattr(self.robot,f'{arm}_planner')
         entity=getattr(self.robot,f'{arm}_entity');names=[j.name for j in entity.get_active_joints()]
-        current=entity.get_qpos()[[names.index(n) for n in planner.active_joints_name]]
+        current=(entity.get_qpos()[[names.index(n) for n in planner.active_joints_name]]
+                 if start is None else np.asarray(start))
         base=planner.robot_origion_pose
         for position,rotation in waypoints:
             pose=np.eye(4);pose[:3,:3]=rotation;pose[:3,3]=position
@@ -485,6 +500,7 @@ class w1_finals_real(w1_finals):
         from scripts.w1_motion_quality import rotation_distance_deg
         rotations.sort(key=lambda r:rotation_distance_deg(actual,r))
         for rotation in rotations:
+            if not self._return_rotation_allowed(rest,rotation):continue
             points=self.tool_vertices@rotation.T
             for extra_height in (0,.005,.015,.03,.05):
                 goal=np.r_[rest[:2],self.table_top+.002-points[:,2].min()+extra_height]
@@ -493,6 +509,9 @@ class w1_finals_real(w1_finals):
                     approach=goal+[0,0,lift]
                     if self._object_route_reachable(arm,[(approach,rotation),(goal,rotation)]):return goal,approach,rotation
         raise RuntimeError('No continuous low-rotation tool return route')
+
+    def _return_rotation_allowed(self,rest,rotation):
+        return True
 
     def _finish_tool_return(self,arm,goal,approach,rotation):
         self.return_release_pose={"position":goal.tolist(),"rotation_rpy":list(t3d.euler.mat2euler(rotation))}
@@ -528,10 +547,14 @@ class w1_finals_real(w1_finals):
         if not self.plan_success:raise RuntimeError(f"Park failed: {side}")
         self.move(self.close_gripper(arm))
 
+    def _precheck_joint_knots(self,side,knots):
+        return True
+
     def _validated_joint_trajectory(self,side,knots):
         """Validate every control sample before selecting an IK branch."""
         from .robot.cartesian_trajectory import time_parameterize
         import torch
+        if not self._precheck_joint_knots(side,knots):return None
         planner=getattr(self.robot,f'{side}_planner')
         positions,velocities,duration=time_parameterize(knots,planner.trajectory_velocity_limits,planner.trajectory_acceleration_limits)
         if np.any(positions<planner.pose_ik.lower) or np.any(positions>planner.pose_ik.upper):return None
@@ -573,6 +596,15 @@ class w1_finals_real(w1_finals):
         self.move(self.move_to_pose(ArmTag("left"),target_pose=target))
         if not self.plan_success:raise RuntimeError("Left arm tool-clearance park failed")
 
+    def _stir_motion_scale(self):
+        return .25
+
+    def _stir_stroke_length(self):
+        return .035
+
+    def _stir_food_candidates(self):
+        return ('small_pepper','green_pepper','potato','eggplant')
+
     def _stir(self):
         """Small reciprocal pushes; judge contacts and visible motion for 2 s."""
         arm=ArmTag(self.tool_arm);self.active_arm=arm
@@ -588,7 +620,7 @@ class w1_finals_real(w1_finals):
                     rotation=flat@t3d.euler.euler2mat(0,pitch,0)@t3d.euler.euler2mat(np.pi,0,0)
                     for extra in (0.,.01,.02,.03):
                         lip=np.r_[food.pose.p[:2]-.030*direction[:2],food.pose.p[2]+extra]
-                        root=lip-rotation@tip;end=root+.035*direction
+                        root=lip-rotation@tip;end=root+self._stir_stroke_length()*direction
                         if self._object_goal_reachable(arm,root,rotation) and self._object_goal_reachable(arm,end,rotation):
                             selected=(kind,heading,pitch,extra,root,end,rotation,direction);break
                     if selected is not None:break
@@ -597,16 +629,23 @@ class w1_finals_real(w1_finals):
         if selected is None:raise RuntimeError('No reachable collision-free reciprocal stirring corridor')
         kind,heading,pitch,extra,root,end,rotation,direction=selected
         self.stir_plan={'target_food':kind,'heading_rad':heading,'pitch_rad':pitch,'height_offset_m':extra,
-                        'start_root':root.tolist(),'end_root':end.tolist(),'stroke_m':.035}
+                        'start_root':root.tolist(),'end_root':end.tolist(),'stroke_m':self._stir_stroke_length(),
+                        'contact_point_tool_local':self._stir_contact_point().tolist()}
+        if self.minimal_rotation:
+            self.stir_plan['entry_waypoints']=[{'root_position_m':p.tolist(),'rotation_rpy':list(t3d.euler.mat2euler(r))}
+                for p,r in self._minimal_stir_entry]
         print(f'[W1 stir plan] {self.stir_plan}',flush=True)
         self._transition('STIR_APPROACH')
         hover,hover_rotation=(self._minimal_stir_hover,rotation) if self.minimal_rotation else self._tool_hover_target(arm,(root+rotation@tip)[:2],[rotation])
-        self._move_tool(arm,hover,hover_rotation)
+        for p,r in (self._minimal_stir_entry if self.minimal_rotation else [(hover,hover_rotation)]):
+            self._move_tool(arm,p,r)
         self.stir_monitor.begin(direction,{k:v.pose.p for k,v in self.foods.items()})
         planner=getattr(self.robot,f'{arm}_planner')
         velocity=planner.trajectory_velocity_limits;acceleration=planner.trajectory_acceleration_limits
-        planner.trajectory_velocity_limits=(np.asarray(velocity)*.25).tolist()
-        planner.trajectory_acceleration_limits=(np.asarray(acceleration)*.25).tolist()
+        scale=self._stir_motion_scale()
+        self.stir_plan['motion_limit_scale']=scale
+        planner.trajectory_velocity_limits=(np.asarray(velocity)*scale).tolist()
+        planner.trajectory_acceleration_limits=(np.asarray(acceleration)*scale).tolist()
         try:
             self._transition('STIR_LOWER');self._move_tool(arm,root,rotation)
             for cycle in range(6):
@@ -634,38 +673,66 @@ class w1_finals_real(w1_finals):
                 if self._object_route_reachable(arm,[(goal,rotation)]):return goal,rotation
         raise RuntimeError('No continuous low-rotation tool withdrawal')
 
+    def _stir_food_height_offsets(self):
+        return (0.,.01,.02,.03)
+
+    def _stir_contact_point(self):
+        return np.asarray(self.tool_metadata['blade_tip'])
+
+    def _stir_candidate_geometry_clear(self,root,end,rotation):
+        return True
+
+    def _stir_heading_candidates(self,heading):
+        return (heading,heading-.15,heading+.15,heading-.3,heading+.3,.8,.4,0.,-.4)
+
+    def _stir_pitch_candidates(self):
+        return (.25,.4,.55,.7,.85)
+
+    def _stir_entry_waypoints(self,arm,hover,rotation,start=None,tool_pose=None):
+        route=[(hover,rotation)]
+        return route if self._object_route_reachable(arm,route,start=start) else None
+
+    def _stir_hover_candidates(self,root,rotation):
+        local=self.tool_vertices@rotation.T
+        return [np.r_[root[:2],self.pot_rim+clearance-local[:,2].min()] for clearance in (.03,.02,.012)]
+
     def _minimal_stir_plan(self,arm):
         """Keep the back-up tool in the same roll hemisphere and preflight entry."""
         from scripts.w1_motion_quality import rotation_distance_deg
         current=self.spatula.pose.to_transformation_matrix()[:3,:3]
-        heading0=math.atan2(current[1,0],current[0,0]);tip=np.asarray(self.tool_metadata['blade_tip'])
+        heading0=math.atan2(current[1,0],current[0,0]);tip=self._stir_contact_point()
         orientations=[]
-        for heading in (heading0,heading0-.15,heading0+.15,heading0-.3,heading0+.3,.8,.4,0.,-.4):
-            for pitch in (.25,.4,.55,.7,.85):
+        for heading in self._stir_heading_candidates(heading0):
+            for pitch in self._stir_pitch_candidates():
                 rotation=t3d.euler.euler2mat(0,0,heading)@t3d.euler.euler2mat(0,pitch,0)@t3d.euler.euler2mat(np.pi,0,0)
                 orientations.append((rotation_distance_deg(current,rotation),heading,pitch,rotation))
         orientations.sort(key=lambda value:value[0])
         for angle,heading,pitch,rotation in orientations:
             if angle>75:continue
             direction=t3d.euler.euler2mat(0,0,heading)[:,0]
-            for kind in ('small_pepper','green_pepper','potato','eggplant'):
+            for kind in self._stir_food_candidates():
                 food=self.foods[kind]
-                for extra in (0.,.01,.02,.03):
+                for extra in self._stir_food_height_offsets():
                     lip=np.r_[food.pose.p[:2]-(.015 if self.paired_foods else .030)*direction[:2],food.pose.p[2]+extra]
-                    root=lip-rotation@tip;end=root+.035*direction
+                    root=lip-rotation@tip;end=root+self._stir_stroke_length()*direction
+                    if not self._stir_candidate_geometry_clear(root,end,rotation):continue
                     if not all(self._object_goal_reachable(arm,p,rotation) for p in (root,end)):continue
-                    local=self.tool_vertices@rotation.T
-                    for clearance in (.03,.02,.012):
-                        hover=np.r_[root[:2],self.pot_rim+clearance-local[:,2].min()]
-                        if not self._object_route_reachable(arm,[(hover,rotation)]):continue
+                    for hover in self._stir_hover_candidates(root,rotation):
+                        entry=self._stir_entry_waypoints(arm,hover,rotation)
+                        if entry is None:continue
                         saved=self.fsm_state;self.fsm_state='STIR_LOWER'
-                        try:clear=self._object_route_reachable(arm,[(hover,rotation),(root,rotation),(end,rotation)])
+                        try:clear=self._object_route_reachable(arm,entry+[(root,rotation),(end,rotation)])
                         finally:self.fsm_state=saved
                         if clear:
                             self._minimal_stir_hover=hover
+                            self._minimal_stir_entry=entry
                             print(f'[W1 minimal stir] orientation_change={angle:.2f}deg',flush=True)
                             return kind,heading,pitch,extra,root,end,rotation,direction
         raise RuntimeError('No continuous low-rotation stirring route from the observed tool grip')
+
+    def _make_food_coordinator(self):
+        from scripts.w1_dual_control import DualFoodCoordinator
+        return DualFoodCoordinator(self)
 
     def play_once(self):
         self._wait(.8)
@@ -673,8 +740,7 @@ class w1_finals_real(w1_finals):
         self._recording=True
         try:
             if self.paired_foods:
-                from scripts.w1_dual_control import DualFoodCoordinator
-                self.dual_coordinator=DualFoodCoordinator(self)
+                self.dual_coordinator=self._make_food_coordinator()
                 self.dual_coordinator.run()
             else:
                 for kind,side,offset in (("small_pepper","right",[.060,-.025]),("green_pepper","left",[.005,-.035]),

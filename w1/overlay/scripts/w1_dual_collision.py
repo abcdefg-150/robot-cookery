@@ -74,7 +74,7 @@ class DualCollisionChecker:
         if self.kinematics_max_link_error_m>.001:
             raise RuntimeError(f'Dual sphere FK disagrees with physical URDF: {self.kinematics_max_link_error_m:.6f}m')
 
-    def spheres(self,side,positions,open_gripper=False):
+    def spheres(self,side,positions,open_gripper=False,return_poses=False):
         entity=getattr(self.task.robot,f'{side}_entity');names=[j.name for j in entity.get_active_joints()];q=entity.get_qpos()
         paths={f'joint{i+1}':positions[:,i] for i in range(6)}
         for name in ('g2_left_joint','g2_right_joint'):paths[name]=np.full(len(positions),.036 if open_gripper else q[names.index(name)])
@@ -88,7 +88,7 @@ class DualCollisionChecker:
             transform=tcp@self.task.held_frames[side];cover=self.foods[name]
             world=cover[:,:3]@transform[:,:3,:3].transpose(0,2,1)+transform[:,None,:3,3]
             spheres=np.concatenate([spheres,np.concatenate([world,np.broadcast_to(cover[None,:,3:],(len(positions),len(cover),1))],axis=-1)],axis=1)
-        return spheres
+        return (spheres,poses) if return_poses else spheres
 
     def clearance(self,left,right,open_gripper=False):
         import torch

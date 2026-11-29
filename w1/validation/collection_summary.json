@@ -1,24 +1,107 @@
 {
-  "config": "w1_finals_real_v7",
-  "independent_simulation_episodes": 1,
+  "status": "passed",
+  "config": "w1_finals_generalized_v8",
+  "independent_simulation_episodes": 3,
   "attempts": [
     {
-      "seed": 0,
-      "success": true
+      "seed": 1,
+      "success": true,
+      "physical_success": true,
+      "motion_quality_passed": true
+    },
+    {
+      "seed": 2,
+      "success": true,
+      "physical_success": true,
+      "motion_quality_passed": true
+    },
+    {
+      "seed": 3,
+      "skipped": true,
+      "reason": "Reserved remaining slots for required profiles",
+      "profile": "potato_eggplant_exchanged"
+    },
+    {
+      "seed": 4,
+      "skipped": true,
+      "reason": "Reserved remaining slots for required profiles",
+      "profile": "right_three"
+    },
+    {
+      "seed": 5,
+      "success": true,
+      "physical_success": true,
+      "motion_quality_passed": true
     }
+  ],
+  "distinct_scene_profiles": 3,
+  "scene_profiles": [
+    "handle_front",
+    "peppers_exchanged",
+    "reference_dark"
+  ],
+  "required_profiles": [
+    "reference_dark",
+    "peppers_exchanged",
+    "handle_front"
   ],
   "accepted": [
     {
-      "seed": 0,
-      "native_episode": "/home/bsrl/RoboTwin/data/w1_dual_coordinated_v1/candidates/seed_0000",
+      "seed": 1,
+      "native_episode": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0001",
       "physical_success": true,
-      "native_archive": "/home/bsrl/RoboTwin/data/w1_dual_coordinated_v1/native_episode_0000.zip"
+      "scene_profile": "peppers_exchanged",
+      "native_archive": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/native_episode_0000.zip"
+    },
+    {
+      "seed": 2,
+      "native_episode": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0002",
+      "physical_success": true,
+      "scene_profile": "handle_front",
+      "native_archive": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/native_episode_0001.zip"
+    },
+    {
+      "seed": 5,
+      "native_episode": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/candidates/seed_0005",
+      "physical_success": true,
+      "scene_profile": "reference_dark",
+      "native_archive": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/native_episode_0002.zip"
     }
   ],
   "validation": [
     {
-      "path": "/home/bsrl/RoboTwin/data/w1_dual_coordinated_v1/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
-      "frames": 2894,
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/w1_finals_real/w1_g2/data/episode_0000000.hdf5",
+      "frames": 3115,
+      "frequency_hz": 30.0,
+      "state_action_dim": 14,
+      "cameras": 3,
+      "rgb_shape": [
+        480,
+        640,
+        3
+      ],
+      "depth_unit": "mm",
+      "status": "passed",
+      "source_type": "simulation"
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/w1_finals_real/w1_g2/data/episode_0000001.hdf5",
+      "frames": 3086,
+      "frequency_hz": 30.0,
+      "state_action_dim": 14,
+      "cameras": 3,
+      "rgb_shape": [
+        480,
+        640,
+        3
+      ],
+      "depth_unit": "mm",
+      "status": "passed",
+      "source_type": "simulation"
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/w1_finals_real/w1_g2/data/episode_0000002.hdf5",
+      "frames": 3030,
       "frequency_hz": 30.0,
       "state_action_dim": 14,
       "cameras": 3,
