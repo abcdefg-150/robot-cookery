@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "retained_current_collection": "/home/bsrl/RoboTwin/data/w1_generalized_v9_06",
+  "superseded_development_collections_removed": [
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_01",
+      "bytes_removed": 329512571,
+      "metadata_preserved_at": "/home/bsrl/RoboTwin/data/w1_v8_development/v9_superseded_reports/w1_generalized_v9_01"
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_02",
+      "bytes_removed": 272326372,
+      "metadata_preserved_at": "/home/bsrl/RoboTwin/data/w1_v8_development/v9_superseded_reports/w1_generalized_v9_02"
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_03",
+      "bytes_removed": 204059693,
+      "metadata_preserved_at": "/home/bsrl/RoboTwin/data/w1_v8_development/v9_superseded_reports/w1_generalized_v9_03"
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_04",
+      "bytes_removed": 211735591,
+      "metadata_preserved_at": "/home/bsrl/RoboTwin/data/w1_v8_development/v9_superseded_reports/w1_generalized_v9_04"
+    },
+    {
+      "path": "/home/bsrl/RoboTwin/data/w1_generalized_v9_05",
+      "bytes_removed": 1847568044,
+      "metadata_preserved_at": "/home/bsrl/RoboTwin/data/w1_v8_development/v9_superseded_reports/w1_generalized_v9_05"
+    }
+  ],
+  "total_bytes_removed": 2865202271,
+  "original_real_archives_and_accepted_v7_v8_baselines_preserved": true
+}

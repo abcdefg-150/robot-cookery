@@ -68,7 +68,8 @@ class w1_finals_real(w1_finals):
         self.arm_fsm_state={'left':'IDLE','right':'IDLE'}
         self.stir_task=bool(kwargs.get("stir_task",False))
         from scripts.w1_stir_monitor import StirMonitor
-        self.stir_monitor=StirMonitor(kwargs.get("stir_min_motion_s",2.0))
+        self.stir_monitor=StirMonitor(kwargs.get("stir_min_motion_s",2.0),
+            minimum_food_motion_m=kwargs.get('stir_min_food_displacement_m',.005))
         self.stir_plan=None
         super().setup_demo(**kwargs)
         self.open_before_descend=True

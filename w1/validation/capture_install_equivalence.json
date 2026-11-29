@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "frozen_capture_install": "/tmp/w1_v8_install_04",
-  "clean_install": "/tmp/w1_v8_final_install",
-  "capture_inputs_checked": 78,
-  "different_inputs": []
+  "capture_inputs": 78,
+  "mismatches": [],
+  "collection": "data/w1_generalized_v9_06",
+  "source_root": "/tmp/w1_v9_final_install"
 }

@@ -1,0 +1,371 @@
+{
+  "status": "passed",
+  "task_config": "w1_finals_generalized_v8",
+  "release": "w1-cookery-generalized-v4",
+  "independent_simulation_episodes": 3,
+  "total_frames": 9231,
+  "distinct_physical_scenes": 3,
+  "scene_profiles": [
+    "handle_front",
+    "peppers_exchanged",
+    "reference_dark"
+  ],
+  "nonlegacy_food_assignment_observed": true,
+  "pan_yaws_rad": [
+    0.0,
+    3.141592653589793,
+    0.0
+  ],
+  "actual_pi05_all_frames_read": true,
+  "source_hashes_checked": true,
+  "api_smoke_passed": true,
+  "preview_media_passed": true,
+  "visual_review_passed": true,
+  "stage_instructions_all_frames_checked": true,
+  "fresh_install_matches_all_capture_inputs": true,
+  "capture_input_files": 78,
+  "tests_passed": 50,
+  "actual_attempts": 3,
+  "accepted_attempts": 3,
+  "skipped_profile_seeds": [
+    3,
+    4
+  ],
+  "local_training_data": "/home/bsrl/RoboTwin/data/w1_generalized_v8_04/w1_finals_real/w1_g2/data",
+  "source_validation_root": "/tmp/w1_v8_final_install",
+  "baseline_v7_preserved": true,
+  "upstream_integrated_commit": "06a260685d43a24165bd5fb878cc2aebee0f30b9",
+  "episodes": [
+    {
+      "seed": 1,
+      "profile": "peppers_exchanged",
+      "frames": 3115,
+      "duration_s": 103.83333333333333,
+      "food_assignment": {
+        "green_pepper": "right",
+        "small_pepper": "left",
+        "potato": "right",
+        "eggplant": "left"
+      },
+      "physical_success_checks": {
+        "plan_success": true,
+        "completed": true,
+        "all_picks_verified": true,
+        "tool_returned": true,
+        "green_pepper_inside_pan": true,
+        "potato_inside_pan": true,
+        "eggplant_inside_pan": true,
+        "small_pepper_inside_pan": true,
+        "foods_supported": true,
+        "foods_stationary": true,
+        "foods_stable_dwell": true,
+        "no_severe_collisions": true,
+        "both_arms_parked": true,
+        "effective_reciprocal_stirring": true
+      },
+      "stir_metrics": {
+        "success": true,
+        "motion_duration_s": 2.4720001174136996,
+        "contact_duration_s": 1.9880000944249332,
+        "contact_steps": 497,
+        "direction_reversals": 3,
+        "maximum_food_displacement_m": 0.015131841733685642,
+        "contacted_foods": [
+          "eggplant"
+        ],
+        "tool_planar_path_m": 0.06680289414557702,
+        "minimum_motion_duration_s": 2.0,
+        "minimum_food_displacement_m": 0.005,
+        "minimum_stroke_m": 0.008,
+        "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+      },
+      "phase_rotation_totals": {
+        "STIR_APPROACH": {
+          "net_rotation_deg": 17.456899420122248,
+          "angular_path_deg": 17.627099114362604,
+          "excess_rotation_deg": 0.17019969424035608,
+          "samples": 1264,
+          "segments": 2
+        },
+        "STIR_LOWER": {
+          "net_rotation_deg": 0.016791647075561727,
+          "angular_path_deg": 0.02824439132884559,
+          "excess_rotation_deg": 0.011452744253283863,
+          "samples": 107,
+          "segments": 1
+        }
+      },
+      "maximum_food_transfer_rotation_deg": 11.913571658789026,
+      "both_arms_moving_s": 29.12362504005432,
+      "minimum_predicted_clearance_m": 0.012721482664346695,
+      "tool_grasp_quality": {
+        "target_tool_local_m": [
+          0.048,
+          0.0,
+          -0.004
+        ],
+        "lift_median_tool_local_m": [
+          0.047794285156781545,
+          0.00026152175901936973,
+          0.0017209377137230725
+        ],
+        "held_axial_error_p99_m": 0.0009623562016827633,
+        "held_axial_range_m": 0.0007663290036655987
+      },
+      "command_tracking_quality": {
+        "left": {
+          "maximum_next_command_feedback_gap_rad": 0.029845421612102796,
+          "clipped_frame_fraction": 0.0,
+          "online_step_limit_rad": 0.05,
+          "control_hz": 30
+        },
+        "right": {
+          "maximum_next_command_feedback_gap_rad": 0.041030921873033366,
+          "clipped_frame_fraction": 0.0,
+          "online_step_limit_rad": 0.05,
+          "control_hz": 30
+        }
+      },
+      "motion_quality_checks": {
+        "all_four_food_transfers_measured": true,
+        "food_transfer_rotation_below_30deg": true,
+        "stir_entry_below_75deg": true,
+        "stir_lower_keeps_orientation": true,
+        "no_extra_rotation_loops": true,
+        "next_commands_compatible_with_online_limit": true,
+        "actual_dual_arm_overlap_over_5s": true,
+        "paired_collision_sweeps_passed": true,
+        "dual_ee_high_frequency_rms_below_1mm": true,
+        "dual_command_jerk_bounded": true,
+        "tool_grasp_at_handle_junction": true,
+        "tool_axial_slip_below_15mm": true
+      },
+      "severe_collisions": 0,
+      "inter_arm_contacts": 0
+    },
+    {
+      "seed": 2,
+      "profile": "handle_front",
+      "frames": 3086,
+      "duration_s": 102.86666666666666,
+      "food_assignment": {
+        "green_pepper": "left",
+        "small_pepper": "right",
+        "potato": "right",
+        "eggplant": "left"
+      },
+      "physical_success_checks": {
+        "plan_success": true,
+        "completed": true,
+        "all_picks_verified": true,
+        "tool_returned": true,
+        "green_pepper_inside_pan": true,
+        "potato_inside_pan": true,
+        "eggplant_inside_pan": true,
+        "small_pepper_inside_pan": true,
+        "foods_supported": true,
+        "foods_stationary": true,
+        "foods_stable_dwell": true,
+        "no_severe_collisions": true,
+        "both_arms_parked": true,
+        "effective_reciprocal_stirring": true
+      },
+      "stir_metrics": {
+        "success": true,
+        "motion_duration_s": 2.708000128623098,
+        "contact_duration_s": 2.9480001400224864,
+        "contact_steps": 737,
+        "direction_reversals": 2,
+        "maximum_food_displacement_m": 0.0097305672825817,
+        "contacted_foods": [
+          "eggplant"
+        ],
+        "tool_planar_path_m": 0.043646372073836336,
+        "minimum_motion_duration_s": 2.0,
+        "minimum_food_displacement_m": 0.005,
+        "minimum_stroke_m": 0.008,
+        "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+      },
+      "phase_rotation_totals": {
+        "STIR_APPROACH": {
+          "net_rotation_deg": 47.84626733084143,
+          "angular_path_deg": 47.87740363682357,
+          "excess_rotation_deg": 0.031136305982144563,
+          "samples": 1161,
+          "segments": 3
+        },
+        "STIR_LOWER": {
+          "net_rotation_deg": 1.624684042713375,
+          "angular_path_deg": 1.6634572631697657,
+          "excess_rotation_deg": 0.038773220456390645,
+          "samples": 355,
+          "segments": 2
+        }
+      },
+      "maximum_food_transfer_rotation_deg": 11.916639316597195,
+      "both_arms_moving_s": 29.04762601852417,
+      "minimum_predicted_clearance_m": 0.01618986763060093,
+      "tool_grasp_quality": {
+        "target_tool_local_m": [
+          0.048,
+          0.0,
+          -0.004
+        ],
+        "lift_median_tool_local_m": [
+          0.04781562726105941,
+          0.00026176113610099235,
+          0.0016850081846166596
+        ],
+        "held_axial_error_p99_m": 0.0009469529340361174,
+        "held_axial_range_m": 0.0007816946508164141
+      },
+      "command_tracking_quality": {
+        "left": {
+          "maximum_next_command_feedback_gap_rad": 0.02428857646217286,
+          "clipped_frame_fraction": 0.0,
+          "online_step_limit_rad": 0.05,
+          "control_hz": 30
+        },
+        "right": {
+          "maximum_next_command_feedback_gap_rad": 0.03592612538907247,
+          "clipped_frame_fraction": 0.0,
+          "online_step_limit_rad": 0.05,
+          "control_hz": 30
+        }
+      },
+      "motion_quality_checks": {
+        "all_four_food_transfers_measured": true,
+        "food_transfer_rotation_below_30deg": true,
+        "stir_entry_below_75deg": true,
+        "stir_lower_keeps_orientation": true,
+        "no_extra_rotation_loops": true,
+        "next_commands_compatible_with_online_limit": true,
+        "actual_dual_arm_overlap_over_5s": true,
+        "paired_collision_sweeps_passed": true,
+        "dual_ee_high_frequency_rms_below_1mm": true,
+        "dual_command_jerk_bounded": true,
+        "tool_grasp_at_handle_junction": true,
+        "tool_axial_slip_below_15mm": true
+      },
+      "severe_collisions": 0,
+      "inter_arm_contacts": 0
+    },
+    {
+      "seed": 5,
+      "profile": "reference_dark",
+      "frames": 3030,
+      "duration_s": 101.0,
+      "food_assignment": {
+        "green_pepper": "left",
+        "small_pepper": "right",
+        "potato": "right",
+        "eggplant": "left"
+      },
+      "physical_success_checks": {
+        "plan_success": true,
+        "completed": true,
+        "all_picks_verified": true,
+        "tool_returned": true,
+        "green_pepper_inside_pan": true,
+        "potato_inside_pan": true,
+        "eggplant_inside_pan": true,
+        "small_pepper_inside_pan": true,
+        "foods_supported": true,
+        "foods_stationary": true,
+        "foods_stable_dwell": true,
+        "no_severe_collisions": true,
+        "both_arms_parked": true,
+        "effective_reciprocal_stirring": true
+      },
+      "stir_metrics": {
+        "success": true,
+        "motion_duration_s": 3.6440001730807126,
+        "contact_duration_s": 2.0440000970847905,
+        "contact_steps": 511,
+        "direction_reversals": 3,
+        "maximum_food_displacement_m": 0.023060944742761377,
+        "contacted_foods": [
+          "potato"
+        ],
+        "tool_planar_path_m": 0.13952320527578033,
+        "minimum_motion_duration_s": 2.0,
+        "minimum_food_displacement_m": 0.005,
+        "minimum_stroke_m": 0.008,
+        "duration_definition": "Measured in-pan tool motion after first food contact; stationary waits excluded."
+      },
+      "phase_rotation_totals": {
+        "STIR_APPROACH": {
+          "net_rotation_deg": 17.50431124689372,
+          "angular_path_deg": 17.66460145219839,
+          "excess_rotation_deg": 0.1602902053046691,
+          "samples": 1268,
+          "segments": 2
+        },
+        "STIR_LOWER": {
+          "net_rotation_deg": 0.006779784169963313,
+          "angular_path_deg": 0.023835494216405625,
+          "excess_rotation_deg": 0.01705571004644231,
+          "samples": 108,
+          "segments": 1
+        }
+      },
+      "maximum_food_transfer_rotation_deg": 17.62860682476329,
+      "both_arms_moving_s": 28.959627151489258,
+      "minimum_predicted_clearance_m": 0.016449639573693275,
+      "tool_grasp_quality": {
+        "target_tool_local_m": [
+          0.048,
+          0.0,
+          -0.004
+        ],
+        "lift_median_tool_local_m": [
+          0.04779414975925735,
+          0.0002616578319217532,
+          0.0017206361705018657
+        ],
+        "held_axial_error_p99_m": 0.0014576626774178902,
+        "held_axial_range_m": 0.0023588640476350925
+      },
+      "command_tracking_quality": {
+        "left": {
+          "maximum_next_command_feedback_gap_rad": 0.024377942831345645,
+          "clipped_frame_fraction": 0.0,
+          "online_step_limit_rad": 0.05,
+          "control_hz": 30
+        },
+        "right": {
+          "maximum_next_command_feedback_gap_rad": 0.036780547607554004,
+          "clipped_frame_fraction": 0.0,
+          "online_step_limit_rad": 0.05,
+          "control_hz": 30
+        }
+      },
+      "motion_quality_checks": {
+        "all_four_food_transfers_measured": true,
+        "food_transfer_rotation_below_30deg": true,
+        "stir_entry_below_75deg": true,
+        "stir_lower_keeps_orientation": true,
+        "no_extra_rotation_loops": true,
+        "next_commands_compatible_with_online_limit": true,
+        "actual_dual_arm_overlap_over_5s": true,
+        "paired_collision_sweeps_passed": true,
+        "dual_ee_high_frequency_rms_below_1mm": true,
+        "dual_command_jerk_bounded": true,
+        "tool_grasp_at_handle_junction": true,
+        "tool_axial_slip_below_15mm": true
+      },
+      "severe_collisions": 0,
+      "inter_arm_contacts": 0
+    }
+  ],
+  "model_training_started": false,
+  "lerobot_exported": false,
+  "limitations": [
+    "Three accepted, deliberately selected profiles are not a statistical generalization success rate.",
+    "Earlier development seed 0 was rejected for strong contact; collision thresholds were not relaxed.",
+    "Experimental potato_eggplant_exchanged and right_three profiles have no full physical acceptance.",
+    "Pan fixed; wrist extrinsics, dimensions and soft-pad contact parameters approximate.",
+    "Actual real-robot sent targets and timestamps still needed before mixed-source action supervision.",
+    "No learned-policy evaluation or training performed."
+  ]
+}

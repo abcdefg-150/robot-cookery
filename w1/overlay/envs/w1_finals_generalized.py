@@ -19,6 +19,11 @@ class w1_finals_generalized(w1_finals_real):
         self.tool_grasp_paths={}
         self.stir_direction_sign=1
         self._stir_contact_pivot_done=False
+        self.stir_engagement=None
+        blade_down=kwargs.get('stir_blade_down_deg')
+        self.stir_blade_down_rad=None if blade_down is None else np.deg2rad(float(blade_down))
+        if self.stir_blade_down_rad is not None and (not np.isfinite(self.stir_blade_down_rad) or not 0.<self.stir_blade_down_rad<np.pi/3):
+            raise ValueError('stir_blade_down_deg must be between 0 and 60 degrees')
         self.stir_speed_scale=float(kwargs.get('stir_speed_scale',.15))
         self.stir_stroke_m=float(kwargs.get('stir_stroke_m',.025))
         super().setup_demo(**kwargs)
@@ -136,6 +141,11 @@ class w1_finals_generalized(w1_finals_real):
 
     def _grasp_rotation_candidates(self,name,arm,candidates):
         if name=='spatula':
+            if self.stir_blade_down_rad is not None:
+                axis=self.spatula.pose.to_transformation_matrix()[:3,0]
+                yaw=float(np.arctan2(axis[1],axis[0]));vertical=np.array([[0,-1,0],[0,0,1],[-1,0,0]],float)
+                aligned=t3d.euler.euler2mat(0,0,yaw)@vertical
+                return [aligned@t3d.euler.euler2mat(angle,0,0) for angle in (.15,-.15,0.,.30,-.30)]
             if abs(self.scene_sample['pan_yaw'])>1.:
                 axis=self.spatula.pose.to_transformation_matrix()[:3,0]
                 yaw=float(np.arctan2(axis[1],axis[0]));vertical=np.array([[0,-1,0],[0,0,1],[-1,0,0]],float)
@@ -158,7 +168,7 @@ class w1_finals_generalized(w1_finals_real):
 
     def _accept_grasp_route(self,name,arm,targets,rotation):
         if name=='spatula':
-            if abs(self.scene_sample['pan_yaw'])>1. and hasattr(self,'dual_coordinator'):
+            if (self.stir_blade_down_rad is not None or abs(self.scene_sample['pan_yaw'])>1.) and hasattr(self,'dual_coordinator'):
                 return self._accept_tool_grasp(arm,targets,rotation)
             return True
         if not hasattr(self,'dual_coordinator'):return True
@@ -189,12 +199,12 @@ class w1_finals_generalized(w1_finals_real):
                 print('[W1 tool preflight] lift rejected',flush=True);return False
             actual=self.spatula.pose.to_transformation_matrix();heading0=np.arctan2(actual[1,0],actual[0,0]);tip=self._stir_contact_point()
             lifted=actual.copy();lifted[:3,3]+=self.tool_metadata['lift_vector']
-            for delta in (.30,.45,.60,.80,1.0):
-                heading=heading0+delta;direction=t3d.euler.euler2mat(0,0,heading)[:,0]
+            for heading in self._stir_heading_candidates(heading0):
+                delta=heading-heading0;direction=t3d.euler.euler2mat(0,0,heading)[:,0]
                 for pitch in self._stir_pitch_candidates():
                     r=t3d.euler.euler2mat(0,0,heading)@t3d.euler.euler2mat(0,pitch,0)@t3d.euler.euler2mat(np.pi,0,0)
                     for kind in self._stir_food_candidates():
-                        for extra in (.014,.024,.034,.044):
+                        for extra in (self._stir_food_height_offsets() if self.stir_blade_down_rad is not None else (.014,.024,.034,.044)):
                             lip=np.r_[self.foods[kind].pose.p[:2]-.015*direction[:2],self.foods[kind].pose.p[2]+extra]
                             root=lip-r@tip;end=root+self._stir_stroke_length()*direction
                             if not self._stir_candidate_geometry_clear(root,end,r):continue
@@ -231,7 +241,8 @@ class w1_finals_generalized(w1_finals_real):
         virtual=np.r_[tcp[:3,3]-tcp[:3,:3]@[.12,0,0],t3d.quaternions.mat2quat(tcp[:3,:3])]
         ee=self.robot._trans_from_gripper_to_endlink(virtual,arm_tag=side)
         p,q=planner._trans_from_world_to_base(np.r_[base.p,base.q],np.r_[ee.p,ee.q])
-        return planner.pose_ik.solve(np.asarray(p)+planner.frame_bias,q,np.asarray(start),max_restarts=0)
+        return planner.pose_ik.solve(np.asarray(p)+planner.frame_bias,q,np.asarray(start),
+            max_restarts=4 if self.stir_blade_down_rad is not None else 0)
 
     def _object_route_reachable(self,arm,waypoints,start=None):
         side=str(arm)
@@ -340,6 +351,7 @@ class w1_finals_generalized(w1_finals_real):
     def _stir_food_height_offsets(self):
         # Keep the curved blade away from the bowl while contacting the
         # upper part of the small props. Contact/visible-motion gates remain.
+        if self.stir_blade_down_rad is not None:return (.004,.014,.024,.034,.044,.054,.064,.074)
         return (.004,.014,.024,.034,.044)
 
     def _stir_motion_scale(self):
@@ -349,6 +361,7 @@ class w1_finals_generalized(w1_finals_real):
         return self.stir_stroke_m
 
     def _stir_food_candidates(self):
+        if self.stir_blade_down_rad is not None:return ('small_pepper','potato','green_pepper','eggplant')
         return ('potato','green_pepper','eggplant','small_pepper')
 
     def _stir_contact_point(self):
@@ -368,6 +381,8 @@ class w1_finals_generalized(w1_finals_real):
         return True
 
     def _stir_heading_candidates(self,heading):
+        if self.stir_blade_down_rad is not None:
+            return tuple(heading+x for x in (-.80,-.60,-1.0,-.45,0.,.30))
         choices=super()._stir_heading_candidates(heading)
         if abs(self.scene_sample['pan_yaw'])>1.:
             # Enter beside a forward-facing handle from the right-hand side.
@@ -377,6 +392,8 @@ class w1_finals_generalized(w1_finals_real):
         return choices+tuple(heading+x for x in (.45,.60,.80,1.0))
 
     def _stir_pitch_candidates(self):
+        if self.stir_blade_down_rad is not None:
+            return (self.stir_blade_down_rad,)
         if abs(self.scene_sample['pan_yaw'])>1.:return (.20,.25,.4,.55)
         return super()._stir_pitch_candidates()
 
@@ -389,6 +406,27 @@ class w1_finals_generalized(w1_finals_real):
         return high+low if abs(self.scene_sample['pan_yaw'])<1. else low
 
     def _stir_entry_waypoints(self,arm,hover,rotation,start=None,tool_pose=None):
+        if self.stir_blade_down_rad is not None:
+            actual=self.spatula.pose.to_transformation_matrix() if tool_pose is None else tool_pose
+            from scipy.spatial.transform import Rotation,Slerp
+            point=self._stir_contact_point();end_center=np.asarray(hover)+rotation@point
+            flat=actual[:3,:3]
+            orientations=Slerp([0,1],Rotation.from_matrix(np.stack([flat,rotation])))
+            lowest=float(((self.tool_vertices-point)@flat.T)[:,2].min())
+            # Keep the blade centre over the opening while tilting. A
+            # straight flange interpolation lets the long blade sag through
+            # the rim even when both endpoint poses are clear.
+            for right_offset in (.025,.05,0.):
+                for clearance in (.008,.02):
+                    entry_center=end_center.copy();entry_center[0]+=right_offset
+                    entry_center[2]=self.pot_rim+clearance-lowest
+                    route=[(entry_center-flat@point,flat)]
+                    for alpha in (.2,.4,.6,.8,1.):
+                        r=orientations(alpha).as_matrix()
+                        center=(1-alpha)*entry_center+alpha*end_center
+                        route.append((center-r@point,r))
+                    if self._object_route_reachable(arm,route,start=start):return route
+            return None
         direct=super()._stir_entry_waypoints(arm,hover,rotation,start,tool_pose)
         if direct is not None:return direct
         actual=self.spatula.pose.to_transformation_matrix() if tool_pose is None else tool_pose
@@ -423,7 +461,42 @@ class w1_finals_generalized(w1_finals_real):
             if self._object_route_reachable(arm,route,start=start):return route
         return None
 
+    def _engage_stir_pitch(self,arm):
+        """Verify the real blade angle without pressing rigid food downward."""
+        point=self._stir_contact_point()
+        for attempt in range(4):
+            pose=self.spatula.pose.to_transformation_matrix();rotation=pose[:3,:3]
+            center=rotation@point+pose[:3,3]
+            pitch=float(np.arcsin(np.clip(-rotation[2,0],-1,1)))
+            if abs(pitch-self.stir_blade_down_rad)<=np.deg2rad(5.):
+                blade=self.tool_vertices[self.tool_vertices[:,0]>.12]@rotation.T+pose[:3,3]
+                self.stir_engagement={'mode':'blade_pitch','requested_blade_down_deg':float(np.rad2deg(self.stir_blade_down_rad)),
+                    'observed_blade_down_deg':float(np.rad2deg(pitch)),'minimum_blade_world_z_m':float(blade[:,2].min()),
+                    'pan_floor_world_z_m':self.pot_floor,'pan_rim_world_z_m':self.pot_rim,
+                    'before_blade_center_m':center.tolist(),'after_blade_center_m':center.tolist(),
+                    'feedback_attempt':attempt}
+                self.stir_adaptations.append(dict(phase='STIR_ENGAGEMENT',**self.stir_engagement))
+                print('[W1 stir engagement]',self.stir_engagement,flush=True)
+                return
+            correction=float(np.clip(self.stir_blade_down_rad-pitch,-.05,.05))
+            # Pitch about the horizontal lateral world axis; local Y
+            # reverses when the tool is initially back-up (roll near pi).
+            axis=np.cross([0.,0.,1.],rotation[:,0])
+            candidate=t3d.axangles.axangle2mat(axis,correction)@rotation
+            root=center-candidate@point
+            if not self._stir_candidate_geometry_clear(root,root,candidate):break
+            if not self._object_route_reachable(arm,[(root,candidate)]):break
+            self._execute_tool_move(arm,root,candidate)
+        raise RuntimeError('No safe contact posture within five degrees of the requested blade pitch')
+
     def _move_tool(self,arm,position,rotation):
+        phase=self.fsm_state
+        result=self._move_tool_contact(arm,position,rotation)
+        if phase=='STIR_LOWER' and self.stir_blade_down_rad is not None and self.stir_engagement is None:
+            self._engage_stir_pitch(arm)
+        return result
+
+    def _move_tool_contact(self,arm,position,rotation):
         if self.fsm_state=='STIR_LOWER':
             from scripts.w1_motion_quality import rotation_distance_deg
             actual=self.spatula.pose.to_transformation_matrix();current=actual[:3,:3]
@@ -467,7 +540,7 @@ class w1_finals_generalized(w1_finals_real):
         from scripts.w1_motion_quality import rotation_distance_deg
         progress=self.stir_monitor.report()
         if (self.fsm_state=='STIR_PUSH' and progress['direction_reversals']>=1
-                and progress['maximum_food_displacement_m']<.005
+                and progress['maximum_food_displacement_m']<self.stir_monitor.minimum_food_motion_m
                 and not getattr(self,'_stir_contact_pivot_done',False)):
             observed=self.spatula.pose.to_transformation_matrix();tip=self._stir_contact_point()
             center=observed[:3,3]+observed[:3,:3]@tip;previous=self.fsm_state
@@ -477,7 +550,7 @@ class w1_finals_generalized(w1_finals_real):
                 root=center-candidate@tip
                 if not self._object_route_reachable(arm,[(root,candidate)]):continue
                 self.stir_adaptations.append({'phase':'STIR_CONTACT_PIVOT',
-                    'reason':'Food displacement below 5 mm after a reciprocal stroke',
+                    'reason':'Food displacement below configured minimum after a reciprocal stroke',
                     'food_displacement_before_m':progress['maximum_food_displacement_m'],
                     'commanded_orientation_change_deg':float(abs(np.degrees(tilt)))})
                 self._execute_tool_move(arm,root,candidate)
@@ -495,6 +568,10 @@ class w1_finals_generalized(w1_finals_real):
                 if np.linalg.norm(goal_tip[:2]-self.pot_center[:2])>self.pot_radius-.005:continue
                 lifts=(-.002,0.,.002,.004,.006) if self.stir_monitor.time_since_contact>.5 else (0.,.002,.004,.006)
                 for lift in lifts:
+                    if self.stir_engagement is not None:
+                        ceiling=self.stir_engagement['after_blade_center_m'][2]+.002
+                        lift=min(lift,float(ceiling-goal_tip[2]))
+                        if lift<-.004:continue
                     root=goal_tip-current@tip+[0,0,lift]
                     if not self._object_route_reachable(arm,[(root,current)]):continue
                     self.stir_direction_sign=polarity
@@ -520,5 +597,6 @@ class w1_finals_generalized(w1_finals_real):
         info.update(scene_sample=self.scene_sample,generalized_assignment=self.generalized_assignment,
                     grasp_assignment_checks=self.grasp_assignment_checks,
                     placement_release_heights=self.placement_release_heights,
-                    tool_grasp_anchor=self.tool_metadata['grasp_point_tool_local'],stir_adaptations=self.stir_adaptations)
+                    tool_grasp_anchor=self.tool_metadata['grasp_point_tool_local'],stir_adaptations=self.stir_adaptations,
+                    stir_engagement=self.stir_engagement)
         return info

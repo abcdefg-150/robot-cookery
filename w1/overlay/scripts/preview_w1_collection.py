@@ -52,6 +52,7 @@ def main():
     output = args.output or folder/'preview'
     output.mkdir(parents=True, exist_ok=False)
     summary = json.loads((folder/'collection_summary.json').read_text())
+    version = summary['config'].rsplit('_', 1)[-1]
     font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
     sheet = Image.new('RGB', (960, 280*len(summary['accepted'])), 'white')
     draw = ImageDraw.Draw(sheet)
@@ -61,10 +62,10 @@ def main():
         info = json.loads((native/'scene_info.json').read_text())
         times = {row['state']: row['time'] for row in info['fsm_transitions']}
         prefix = f"seed_{item['seed']:04d}_{item['scene_profile']}"
-        label = f"W1 v8 | {item['scene_profile']} | junction grasp | 4x playback"
+        label = f"W1 {version} | {item['scene_profile']} | junction grasp | 4x playback"
         reports[prefix+'_complete_4x.mp4'] = make_movie(native, output/(prefix+'_complete_4x.mp4'), label, 4)
         reports[prefix+'_tool_1x.mp4'] = make_movie(native, output/(prefix+'_tool_1x.mp4'),
-            f"W1 v8 | {item['scene_profile']} | tool grasp - stir - return | 1x",
+            f"W1 {version} | {item['scene_profile']} | tool grasp - stir - return | 1x",
             1, times['SPATULA_APPROACH'], times['FINAL_PARK'])
         hdf = folder/f'w1_finals_real/w1_g2/data/episode_{index:07d}.hdf5'
         with h5py.File(hdf, 'r') as data:

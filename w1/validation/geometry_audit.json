@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "table_top_m": 0.74,
+  "left_base_origin_z_m": 0.74,
+  "right_base_origin_z_m": 0.74,
+  "base_mesh_local_min_z_m": 2.130856602278186e-10,
+  "base_bottom_world_z_m": 0.7400000002130857,
+  "base_height_m": 0.0803999973,
+  "bases_bottom_flush_with_table": true,
+  "base_separation_m": 0.6,
+  "source": "W1 URDF base_link visual/collision mesh with zero local transform; robot_pose z=0.74 and recorded world base poses",
+  "pan_floor_world_z_m": 0.746345366604725,
+  "pan_rim_world_z_m": 0.8237584455200058,
+  "minimum_food_displacement_m": 0.01,
+  "before_depth_audit": "stir_depth_before.json",
+  "requested_blade_down_deg": 45.0,
+  "fixed_post_contact_vertical_pressing": false
+}

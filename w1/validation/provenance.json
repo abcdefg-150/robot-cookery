@@ -27,7 +27,7 @@
     "assets/objects/w1_real_reference_v1/pan_handle_collision_v8.obj": "1a5ea49e751e6bf00767086ff3b6adbaac893e733ca4189f64c3bdff011e524b",
     "env_cfg/task_config/_camera_config.yml": "3d22489819e7511885fb2bd683723002a34c0df57ada023213b9c3aeddf1cd87",
     "env_cfg/task_config/_embodiment_config.yml": "8a9f19f27a2353f10af4c012ae5f047e7b9821646763b466c0c11561320bce50",
-    "env_cfg/task_config/w1_finals_generalized_v8.yml": "afad2e041327eb69899257f05fd09557087fc471521a3d76f06ddec42bc9539b",
+    "env_cfg/task_config/w1_finals_generalized_v9.yml": "5a965fed33c7cf87fde5e9ac5a982201268d3e594826bd4bed57b3f5d2937ad3",
     "env_cfg/w1_generalized_assets_v8.yml": "ea5605f95e1f4d5b870da6707f7e04adeaea61ea0259e7fa3b1e224ad567fce0",
     "env_cfg/w1_native_meta_template_v1.json": "14f8019cc34f5a9f35f99b41731c3c50ab684ed4ba1d833339fe586948f8db23",
     "env_cfg/w1_real_camera_reference_v1.json": "f23cb8eb06a853d2e2f769987da68be690ea774c74daf68a8c31ca153bec559c",
@@ -43,8 +43,8 @@
     "envs/utils/finals_assets.py": "672fd05cc9fc75f48670f73ef74e4a8c15669147008f3f0717ec2e998339ebeb",
     "envs/w1_chili_pot.py": "2b133634ea817efa6ae6c737c4c7158a4b94dc289a187b1aa953133d6fcbeab2",
     "envs/w1_finals.py": "930562b2b1879514a51e8ff9aeb3cd9f8810ddbac3974b8a65753c13023c4ddf",
-    "envs/w1_finals_generalized.py": "5c6a2ed8ee941e38af142082f1e2582aa03bca16cd9b2f4400ca98cefbdcdebe",
-    "envs/w1_finals_real.py": "6a2e87b8b5a13231b3630876d3383332975b11873639180ab1cc6a9fadfc31b5",
+    "envs/w1_finals_generalized.py": "536e2145b6b9e207d314bca796a908f5c2711cb6c4c71a25a5c8d53318d319c5",
+    "envs/w1_finals_real.py": "76402984320fe014b26a6e1c131a8a7b8da1c61b2979ab7c5e62c7589b539b6d",
     "scripts/analyze_w1_motion.py": "30021d3c3627999124e3cdca1c030cdd5edabe6ad822777d2a5a304f5c708b8d",
     "scripts/collect_w1_real_style.py": "cc5e302f06b1d5a7af71f299a023db56ed095e497a099d9231d8bea4f972006d",
     "scripts/convert_w1_native.py": "14f0cfe5af644887abf6fab2f7f19c25a3ed2bca0d5810c86bfaef3318c413c8",
@@ -79,5 +79,5 @@
     "w1_urdf/meshes/link6.STL": "57ae3e3527d766c57a2da622475192981f43d46e3620f559bd539475475736cb",
     "w1_urdf/urdf/play_g2.urdf": "0337e4204fec5f8ab88ff3f15388eb3f814fdd59f3dcaab897dc12f5eb25d6d5"
   },
-  "config": "w1_finals_generalized_v8"
+  "config": "w1_finals_generalized_v9"
 }

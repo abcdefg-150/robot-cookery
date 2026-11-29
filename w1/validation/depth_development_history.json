@@ -1,0 +1,348 @@
+{
+  "status": "diagnostic_only_not_training_ready",
+  "reason": "First candidate requested 6 mm lower but achieved only 1.16 mm, rejected; second candidate interrupted after feedback-controller revision. Incomplete media must not be used for training.",
+  "accepted_training_episodes": 0,
+  "actual_recorded_attempts": [
+    {
+      "seed": 1,
+      "success": false,
+      "error": "Spatula did not physically achieve at least 2 mm deeper engagement",
+      "physical_success": false,
+      "motion_quality_passed": null
+    }
+  ],
+  "corrective_change": "Final strategy uses a 45 degree nose-down blade, a blade-centre pivot entry route, observed pitch verification and bounded height retention during reciprocal pushing. Fixed additional post-contact vertical pressing was removed because rigid food tilted the tool upward; actual edge depth and horizontal food motion are independently measured.",
+  "shallow_pitch_feedback_trial": {
+    "status": "diagnostic_only_not_training_ready",
+    "reason": "Superseded by user request for approximately 45 degree blade-down pitch. Old shallow-pitch trial reached 2.63 mm physical extra descent, 2.716 s effective strokes and 13.40 mm food motion, but was interrupted before return and is not an accepted full demonstration.",
+    "accepted_training_episodes": 0
+  },
+  "interrupted_pitch_capture": {
+    "collection": "w1_generalized_v9_03",
+    "status": "diagnostic_only_not_training_ready",
+    "reason": "Interrupted before tool grasp when source review found a sign error in local-Y pitch feedback; restarted with corrected frozen source.",
+    "accepted_training_episodes": 0
+  },
+  "pitch_feedback_direction_check": {
+    "status": "passed",
+    "observed_pitch_degrees": [
+      35,
+      39,
+      51,
+      55
+    ],
+    "heading_radians": [
+      0,
+      0.5,
+      -0.8
+    ],
+    "cases": 12,
+    "criterion": "Each capped local-Y correction reduces absolute error to 45 degrees."
+  },
+  "interrupted_multilayout_trial": {
+    "collection": "w1_generalized_v9_04",
+    "status": "diagnostic_only_not_training_ready",
+    "reason": "Seed 1 interrupted during expensive continuous tool entry planning before tool grasp; not a completed success or failure trial.",
+    "accepted_training_episodes": 0
+  },
+  "final_acceptance_collection": "w1_generalized_v9_06",
+  "final_pitch_feedback_direction_check": {
+    "status": "passed",
+    "cases": 48,
+    "criterion": "World horizontal lateral-axis correction reduces pitch error and preserves heading for front-up and back-up tool rolls.",
+    "results_pitch_heading_roll_after_degrees_radians": [
+      [
+        35,
+        0,
+        0,
+        37.86478897565411
+      ],
+      [
+        35,
+        0,
+        3.141592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        0,
+        3.041592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        0,
+        3.241592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        0.5,
+        0,
+        37.86478897565411
+      ],
+      [
+        35,
+        0.5,
+        3.141592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        0.5,
+        3.041592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        0.5,
+        3.241592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        -0.8,
+        0,
+        37.86478897565411
+      ],
+      [
+        35,
+        -0.8,
+        3.141592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        -0.8,
+        3.041592653589793,
+        37.86478897565411
+      ],
+      [
+        35,
+        -0.8,
+        3.241592653589793,
+        37.86478897565411
+      ],
+      [
+        39,
+        0,
+        0,
+        41.864788975654115
+      ],
+      [
+        39,
+        0,
+        3.141592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        0,
+        3.041592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        0,
+        3.241592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        0.5,
+        0,
+        41.864788975654115
+      ],
+      [
+        39,
+        0.5,
+        3.141592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        0.5,
+        3.041592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        0.5,
+        3.241592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        -0.8,
+        0,
+        41.864788975654115
+      ],
+      [
+        39,
+        -0.8,
+        3.141592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        -0.8,
+        3.041592653589793,
+        41.864788975654115
+      ],
+      [
+        39,
+        -0.8,
+        3.241592653589793,
+        41.864788975654115
+      ],
+      [
+        51,
+        0,
+        0,
+        48.13521102434589
+      ],
+      [
+        51,
+        0,
+        3.141592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        0,
+        3.041592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        0,
+        3.241592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        0.5,
+        0,
+        48.13521102434589
+      ],
+      [
+        51,
+        0.5,
+        3.141592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        0.5,
+        3.041592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        0.5,
+        3.241592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        -0.8,
+        0,
+        48.13521102434589
+      ],
+      [
+        51,
+        -0.8,
+        3.141592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        -0.8,
+        3.041592653589793,
+        48.13521102434589
+      ],
+      [
+        51,
+        -0.8,
+        3.241592653589793,
+        48.13521102434589
+      ],
+      [
+        55,
+        0,
+        0,
+        52.13521102434589
+      ],
+      [
+        55,
+        0,
+        3.141592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        0,
+        3.041592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        0,
+        3.241592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        0.5,
+        0,
+        52.13521102434589
+      ],
+      [
+        55,
+        0.5,
+        3.141592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        0.5,
+        3.041592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        0.5,
+        3.241592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        -0.8,
+        0,
+        52.13521102434589
+      ],
+      [
+        55,
+        -0.8,
+        3.141592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        -0.8,
+        3.041592653589793,
+        52.13521102434589
+      ],
+      [
+        55,
+        -0.8,
+        3.241592653589793,
+        52.13521102434589
+      ]
+    ]
+  },
+  "superseded_v9_05": {
+    "status": "passed_complete_diagnostic_superseded",
+    "reason": "Full episode and independent data checks passed; feedback correction was not invoked (42.76 degrees already within tolerance), but final source uses a roll-independent world-axis correction. Recapture seed 2 to preserve exact final-source provenance."
+  }
+}

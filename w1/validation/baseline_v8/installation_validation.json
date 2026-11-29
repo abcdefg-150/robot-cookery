@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "runs": [
+    "{\n  \"target\": \"/tmp/w1_v8_final_install\",\n  \"dry_run\": true,\n  \"files_to_copy\": 252,\n  \"core_patches\": 6,\n  \"registries_to_merge\": 4,\n  \"runtime_planner_configs\": 3,\n  \"identical_files\": 0\n}\n",
+    "{\n  \"target\": \"/tmp/w1_v8_final_install\",\n  \"dry_run\": false,\n  \"files_to_copy\": 252,\n  \"core_patches\": 6,\n  \"registries_to_merge\": 4,\n  \"runtime_planner_configs\": 3,\n  \"identical_files\": 0\n}\nInstalled w1-cookery-generalized-v4. Existing modified files were backed up to /tmp/w1_v8_final_install/.w1_install_backups/20261129T013144259485Z\n",
+    "{\n  \"target\": \"/tmp/w1_v8_final_install\",\n  \"dry_run\": true,\n  \"files_to_copy\": 0,\n  \"core_patches\": 0,\n  \"registries_to_merge\": 0,\n  \"runtime_planner_configs\": 0,\n  \"identical_files\": 252\n}\n"
+  ]
+}

@@ -1,0 +1,881 @@
+[
+  {
+    "seed": 1,
+    "samples": [
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8276298142100893,
+        "blade_lowest_z_m": 0.8078801968514588,
+        "safe_vertical_descent_m": 0.01301920437162352,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.018623780706232503,
+          -0.2888605924598994,
+          0.8397720945133872
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8276227470683992,
+        "blade_lowest_z_m": 0.80787085838299,
+        "safe_vertical_descent_m": 0.013021224219264594,
+        "limiting_local_point": [
+          0.0504253,
+          0.0031468,
+          0.0060498
+        ],
+        "limiting_world_point": [
+          -0.017240742182181197,
+          -0.28886407554554333,
+          0.8397796697392703
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8276274175902905,
+        "blade_lowest_z_m": 0.8078724260037127,
+        "safe_vertical_descent_m": 0.013016916080610775,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.01857895306590634,
+          -0.2888603720787923,
+          0.8397753616006165
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8276340030491169,
+        "blade_lowest_z_m": 0.8078762466290466,
+        "safe_vertical_descent_m": 0.01302502348357797,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.01854991509654792,
+          -0.2888745777995283,
+          0.8397834690035837
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8276361862001266,
+        "blade_lowest_z_m": 0.8078785938482996,
+        "safe_vertical_descent_m": 0.013028071407078446,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.018537809548774133,
+          -0.2888805468410226,
+          0.8397865169270842
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.827641050195912,
+        "blade_lowest_z_m": 0.8078857420354659,
+        "safe_vertical_descent_m": 0.013028655557678893,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.018538788897723587,
+          -0.2888800503795706,
+          0.8397871010776846
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8276422374884446,
+        "blade_lowest_z_m": 0.8078882269610566,
+        "safe_vertical_descent_m": 0.013028527711002425,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.018541367869697546,
+          -0.28887823565479087,
+          0.8397869732310081
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8276427819404397,
+        "blade_lowest_z_m": 0.8078892815342367,
+        "safe_vertical_descent_m": 0.013028744827368089,
+        "limiting_local_point": [
+          0.0504201,
+          0.0017749,
+          0.0060541
+        ],
+        "limiting_world_point": [
+          -0.018541685509865936,
+          -0.2888770629645421,
+          0.8397871903473738
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8262302712602159,
+        "blade_lowest_z_m": 0.8062729632938058,
+        "safe_vertical_descent_m": 0.013141871327518252,
+        "limiting_local_point": [
+          0.039375,
+          0.0028125,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.01769005355855096,
+          -0.2891340919450563,
+          0.839900316847524
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8254904424569399,
+        "blade_lowest_z_m": 0.805613890966099,
+        "safe_vertical_descent_m": 0.013583488694564872,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.02786064990619274,
+          -0.28993943979471226,
+          0.8403419342145706
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8260840489429001,
+        "blade_lowest_z_m": 0.8069483838795364,
+        "safe_vertical_descent_m": 0.009584713113690736,
+        "limiting_local_point": [
+          0.045,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.028299786102800494,
+          -0.2926322692794078,
+          0.8363431586336965
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8260892186760496,
+        "blade_lowest_z_m": 0.8069877901922743,
+        "safe_vertical_descent_m": 0.010907741497806645,
+        "limiting_local_point": [
+          0.0309375,
+          0.0014062,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.019133466825446567,
+          -0.28892531149630424,
+          0.8376661870178124
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8255737060156656,
+        "blade_lowest_z_m": 0.8062980962061513,
+        "safe_vertical_descent_m": 0.011424698769889764,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0032812,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.023620134286734613,
+          -0.2895333312046565,
+          0.8381831442898955
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8256151975646402,
+        "blade_lowest_z_m": 0.805775828763354,
+        "safe_vertical_descent_m": 0.013555923167986084,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.02777130407674276,
+          -0.2896879009077807,
+          0.8403143686879918
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.823447047276888,
+        "blade_lowest_z_m": 0.8033436734132214,
+        "safe_vertical_descent_m": 0.010998983497177098,
+        "limiting_local_point": [
+          0.0365625,
+          0.0060938,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.013924160021158299,
+          -0.2882323718000712,
+          0.8376981799241876
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8260730536659946,
+        "blade_lowest_z_m": 0.8070285935570106,
+        "safe_vertical_descent_m": 0.009220149935922062,
+        "limiting_local_point": [
+          0.045,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.028050393071075055,
+          -0.2935666416286229,
+          0.8359785954559278
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8253632891277078,
+        "blade_lowest_z_m": 0.8062119760879521,
+        "safe_vertical_descent_m": 0.01049679734710689,
+        "limiting_local_point": [
+          0.028125,
+          0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.01257198065215356,
+          -0.2881071928055852,
+          0.8372552428671126
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8241784389988498,
+        "blade_lowest_z_m": 0.8050869966418456,
+        "safe_vertical_descent_m": 0.0075376564943508305,
+        "limiting_local_point": [
+          0.045,
+          0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.01287759863481603,
+          -0.2892296364076311,
+          0.8342961020143566
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "samples": [
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8271974413798479,
+        "blade_lowest_z_m": 0.8105144470479166,
+        "safe_vertical_descent_m": 0.0037623765118158124,
+        "limiting_local_point": [
+          0.0196875,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.049907253392007266,
+          -0.2636679087653659,
+          0.8305208220318215
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8272153808905031,
+        "blade_lowest_z_m": 0.8105344395853595,
+        "safe_vertical_descent_m": 0.003764203078060957,
+        "limiting_local_point": [
+          0.0196875,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.049940514445597536,
+          -0.26361533786447755,
+          0.8305226485980667
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8251927554807313,
+        "blade_lowest_z_m": 0.8084904442222274,
+        "safe_vertical_descent_m": 0.0016661193580257859,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.05083005681839057,
+          -0.26471251456855016,
+          0.8284245648780315
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8256092459431719,
+        "blade_lowest_z_m": 0.8084587644150074,
+        "safe_vertical_descent_m": 0.0035922163081364865,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.05078722879005057,
+          -0.2649298726407056,
+          0.8303506618281422
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8259988199112194,
+        "blade_lowest_z_m": 0.8083075876676232,
+        "safe_vertical_descent_m": 0.005797611668788494,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.0505432509391298,
+          -0.26491017937750994,
+          0.8325560571887942
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8260678940341746,
+        "blade_lowest_z_m": 0.8082852788490957,
+        "safe_vertical_descent_m": 0.006187843579478147,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.050507767608151954,
+          -0.264869564921145,
+          0.8329462890994839
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8272205126725188,
+        "blade_lowest_z_m": 0.8105413980337274,
+        "safe_vertical_descent_m": 0.0037621558603290637,
+        "limiting_local_point": [
+          0.0196875,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.049926990643437814,
+          -0.2636003382957338,
+          0.8305206013803348
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8265395133239525,
+        "blade_lowest_z_m": 0.8099040458207026,
+        "safe_vertical_descent_m": 0.0032290876294156943,
+        "limiting_local_point": [
+          0.0084375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.050735644515873785,
+          -0.26520298732800496,
+          0.8299875331494214
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8256791256902645,
+        "blade_lowest_z_m": 0.8090432327156774,
+        "safe_vertical_descent_m": 0.0025738248586076205,
+        "limiting_local_point": [
+          0.0,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.050913942893608,
+          -0.26541114059020005,
+          0.8293322703786133
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8247805866451812,
+        "blade_lowest_z_m": 0.8067697066638924,
+        "safe_vertical_descent_m": 0.005365720394417228,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.04980272003568584,
+          -0.2636167288063541,
+          0.832124165914423
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8253855027397443,
+        "blade_lowest_z_m": 0.8074865532629034,
+        "safe_vertical_descent_m": 0.004828411118789777,
+        "limiting_local_point": [
+          0.045,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.05139876778727726,
+          -0.2647551283892381,
+          0.8315868566387955
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8258541865736075,
+        "blade_lowest_z_m": 0.8080456917605614,
+        "safe_vertical_descent_m": 0.005173576429123017,
+        "limiting_local_point": [
+          0.045,
+          0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.06497266343891643,
+          -0.25749945434537,
+          0.8319320219491287
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8256887055705264,
+        "blade_lowest_z_m": 0.8090525868582917,
+        "safe_vertical_descent_m": 0.0025825268746306083,
+        "limiting_local_point": [
+          0.0,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.050907426207427,
+          -0.2653472735467475,
+          0.8293409723946363
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8247689709910403,
+        "blade_lowest_z_m": 0.8080429727945094,
+        "safe_vertical_descent_m": 0.0017600938633910877,
+        "limiting_local_point": [
+          0.0084375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.051324252452120925,
+          -0.26483389970417176,
+          0.8285185393833968
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8251038701618585,
+        "blade_lowest_z_m": 0.8084096965229842,
+        "safe_vertical_descent_m": 0.001543590845163245,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.05015023042614401,
+          -0.2636706020571954,
+          0.828302036365169
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8258878901014017,
+        "blade_lowest_z_m": 0.8080338236398065,
+        "safe_vertical_descent_m": 0.005352725573563632,
+        "limiting_local_point": [
+          0.045,
+          0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.06468961656032175,
+          -0.2573786071753361,
+          0.8321111710935694
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8259260241395161,
+        "blade_lowest_z_m": 0.8080444774970496,
+        "safe_vertical_descent_m": 0.00595774690052735,
+        "limiting_local_point": [
+          0.03375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.05047867596674016,
+          -0.26535841630206625,
+          0.8327161924205331
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8258979598494192,
+        "blade_lowest_z_m": 0.808009953066716,
+        "safe_vertical_descent_m": 0.006401768665518381,
+        "limiting_local_point": [
+          0.0253125,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          0.05030102191908632,
+          -0.26480188835796026,
+          0.8331602141855241
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 5,
+    "samples": [
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8239361381352663,
+        "blade_lowest_z_m": 0.8041373716225078,
+        "safe_vertical_descent_m": 0.011012973287234652,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06827287701363881,
+          -0.2879024003533112,
+          0.8377714188072404
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.824275489801906,
+        "blade_lowest_z_m": 0.804598181765148,
+        "safe_vertical_descent_m": 0.01097493968407386,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.0682852556736988,
+          -0.2878630307206657,
+          0.8377333852040796
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8242015398798876,
+        "blade_lowest_z_m": 0.8044935938377301,
+        "safe_vertical_descent_m": 0.010976764903716175,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06828568999446297,
+          -0.28788694511414886,
+          0.8377352104237219
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8242059976180667,
+        "blade_lowest_z_m": 0.8045059316746483,
+        "safe_vertical_descent_m": 0.010980088658387111,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06825868108870348,
+          -0.2879062562999821,
+          0.8377385341783928
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8242123488772964,
+        "blade_lowest_z_m": 0.804514938018686,
+        "safe_vertical_descent_m": 0.010979738670193796,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.0682580014452773,
+          -0.2879077699263729,
+          0.8377381841901995
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.824181410976386,
+        "blade_lowest_z_m": 0.8044734490569916,
+        "safe_vertical_descent_m": 0.010982569042625224,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06825833280900173,
+          -0.2879078970023283,
+          0.837741014562631
+        ]
+      },
+      {
+        "phase": "STIR_LOWER",
+        "blade_center_z_m": 0.8241820517676588,
+        "blade_lowest_z_m": 0.8044748107914652,
+        "safe_vertical_descent_m": 0.010980881506217389,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06825833466411994,
+          -0.28790611153453755,
+          0.8377393270262231
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8241855529696416,
+        "blade_lowest_z_m": 0.8044796136863672,
+        "safe_vertical_descent_m": 0.010980204050390508,
+        "limiting_local_point": [
+          0.0309375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.0682582800947546,
+          -0.2879044094463037,
+          0.8377386495703962
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8261068334710071,
+        "blade_lowest_z_m": 0.8072892119478581,
+        "safe_vertical_descent_m": 0.010826715739007665,
+        "limiting_local_point": [
+          0.0225,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06816406636569729,
+          -0.2873419640968906,
+          0.8375851612590134
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8254183844754955,
+        "blade_lowest_z_m": 0.806623102211352,
+        "safe_vertical_descent_m": 0.010470989273825105,
+        "limiting_local_point": [
+          0.0140625,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06738334281085312,
+          -0.2877942306794218,
+          0.8372294347938308
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8248748803244088,
+        "blade_lowest_z_m": 0.8065772323053669,
+        "safe_vertical_descent_m": 0.006224289888854306,
+        "limiting_local_point": [
+          0.0365625,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06873123072611514,
+          -0.28615850502770984,
+          0.83298273540886
+        ]
+      },
+      {
+        "phase": "STIR_PUSH",
+        "blade_center_z_m": 0.8240051036782571,
+        "blade_lowest_z_m": 0.8057973636648154,
+        "safe_vertical_descent_m": 0.005942343555838825,
+        "limiting_local_point": [
+          0.016875,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06779875576521208,
+          -0.2886646591881262,
+          0.8327007890758445
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8254077390952227,
+        "blade_lowest_z_m": 0.806611630500106,
+        "safe_vertical_descent_m": 0.010451702644364059,
+        "limiting_local_point": [
+          0.0140625,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06735083005162756,
+          -0.2876721342259277,
+          0.8372101481643698
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8254938762411137,
+        "blade_lowest_z_m": 0.8071243793837429,
+        "safe_vertical_descent_m": 0.008291090651682143,
+        "limiting_local_point": [
+          0.0225,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06742123667313976,
+          -0.2869110697209673,
+          0.8350495361716879
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8245938048055075,
+        "blade_lowest_z_m": 0.8062438844509996,
+        "safe_vertical_descent_m": 0.005996596992135772,
+        "limiting_local_point": [
+          0.0365625,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06830320911838365,
+          -0.2883494037520861,
+          0.8327550425121415
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.823359289528863,
+        "blade_lowest_z_m": 0.8051256561009201,
+        "safe_vertical_descent_m": 0.0054548830421456305,
+        "limiting_local_point": [
+          0.0140625,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06738119034524867,
+          -0.287808037545873,
+          0.8322133285621514
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8227933968207618,
+        "blade_lowest_z_m": 0.8039746618228836,
+        "safe_vertical_descent_m": 0.0038381436561429226,
+        "limiting_local_point": [
+          0.03375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06753887131918883,
+          -0.28747467540902405,
+          0.8305965891761486
+        ]
+      },
+      {
+        "phase": "STIR_REVERSE",
+        "blade_center_z_m": 0.8212955388379103,
+        "blade_lowest_z_m": 0.8020598817914326,
+        "safe_vertical_descent_m": 0.003622745369944491,
+        "limiting_local_point": [
+          0.039375,
+          -0.0075,
+          0.0065
+        ],
+        "limiting_world_point": [
+          -0.06806193157380618,
+          -0.2886100736119505,
+          0.8303811908899502
+        ]
+      }
+    ]
+  }
+]

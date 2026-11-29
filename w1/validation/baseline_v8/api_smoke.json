@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "config": "w1_finals_generalized_v8",
+  "scope": "Online interface only; no trained policy or complete task success claimed",
+  "control_hz": 30,
+  "hold_steps": 30,
+  "hold_physics_steps": 250,
+  "additional_clipping_steps": 5,
+  "maximum_command_feedback_gap_rad": 0.050000011920928955,
+  "joint_step_limit_rad": 0.05,
+  "meter_gripper_openings_verified": [
+    0.036,
+    0.072
+  ],
+  "atomic_both_arm_validation_passed": true,
+  "rgb_cameras": 3,
+  "rgb_shape": [
+    480,
+    640,
+    3
+  ],
+  "depth_unit": "mm",
+  "depth_dtype": "uint16"
+}

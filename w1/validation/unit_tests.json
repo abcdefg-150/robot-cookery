@@ -1,12 +1,10 @@
 {
   "status": "passed",
-  "independent_install": "/tmp/w1_v8_final_install",
-  "w1_tests": 43,
+  "w1_tests": 47,
   "pi05_tests": 7,
-  "total_tests": 50,
-  "commands": [
-    "python -m unittest discover -s scripts/tests -p test_w1_*.py -v",
-    "python -m unittest discover -s XPolicyLab/policy/Pi_05/tests -v"
-  ],
-  "expected_negative_case": "30 Hz episodes cannot be relabelled as 50 Hz; rejection test passed"
+  "total_tests": 54,
+  "independent_install": "/tmp/w1_v9_final_install",
+  "verified_for": "Final 45-degree blade-pitch engagement without fixed extra vertical pressing",
+  "pitch_feedback_direction_cases": 48,
+  "capture_collection": "w1_generalized_v9_06"
 }

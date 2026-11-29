@@ -1,24 +1,21 @@
 {
   "status": "passed",
-  "scope": "Visual inspection of three initial front views, nine storyboard keyframes, and a three-camera composite tool-sequence sample; full videos decoded separately, not a claim of manual frame-by-frame viewing",
-  "checked": [
-    "black arms and 0.60 m base configuration",
-    "opposite pan-handle directions and both background templates",
-    "swapped pepper positions",
-    "food in pan during stirring",
-    "tool returned to right-side resting area",
-    "readable labels and three-view composite framing"
-  ],
-  "initial_views": [
-    "seed_0001_peppers_exchanged_initial.png",
+  "scope": "Sampled still inspection; full media decode is separately checked. No manual continuous-playback claim.",
+  "reviewed_files": [
+    "storyboard.jpg",
     "seed_0002_handle_front_initial.png",
-    "seed_0005_reference_dark_initial.png"
+    "stir_contact_samples.jpg"
   ],
-  "storyboard": "storyboard.jpg",
-  "composite_sample": {
-    "file": "tool_composite_sample.png",
-    "source": "seed_0002_handle_front_tool_1x.mp4",
-    "time_s": 12
+  "checks": {
+    "initial_scene_black_dual_w1_with_front_pan_handle_and_spatula_on_right": true,
+    "sampled_dual_food_pick_and_tool_return_present": true,
+    "sampled_blade_inside_pan_with_raised_handle": true,
+    "small_reciprocal_tool_and_food_position_changes_consistent_with_native_measurements": true
   },
-  "initial_spatula_back_up": "independent native-pose normal check also passed"
+  "limitations": [
+    "Front gripper partially occludes the blade; wrist camera views have limited food visibility. Depth and displacement acceptance use physical native records.",
+    "Only seed 2 handle_front layout is fully accepted for the v9 strategy."
+  ],
+  "collection": "w1_generalized_v9_06",
+  "reviewed_final_capture_stills": true
 }

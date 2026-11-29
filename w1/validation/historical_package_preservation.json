@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "packages": [
+    {
+      "package": "robot-cookery-w1-v8",
+      "verified_files": 322,
+      "mismatches": []
+    },
+    {
+      "package": "robot-cookery-w1",
+      "verified_files": 263,
+      "mismatches": []
+    }
+  ]
+}
