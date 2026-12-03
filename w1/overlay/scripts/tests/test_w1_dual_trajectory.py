@@ -7,6 +7,18 @@ from scripts.w1_dual_collision import food_spheres,SphereKinematics
 
 
 class DualTrajectoryTests(unittest.TestCase):
+    def test_identity_synchronization_preserves_the_checked_trajectory(self):
+        rng=np.random.default_rng(14)
+        # Third fixture used to acquire a false 9.53 rad/s^3 jerk from
+        # identity interpolation, while every target position stayed equal.
+        for _ in range(3):knots=np.cumsum(rng.normal(0,.04,(35,6)),axis=0)
+        path=smooth_trajectory(knots,np.ones(6),np.ones(6)*3)
+        synchronized=stretch_trajectory(path,path['duration_s'])
+        for field in ('position','velocity','acceleration','jerk'):
+            np.testing.assert_array_equal(synchronized[field],path[field])
+            self.assertFalse(np.shares_memory(synchronized[field],path[field]))
+        self.assertLessEqual(abs(synchronized['jerk']).max(),8.)
+
     def test_quiescent_endpoints_and_motion_bounds(self):
         path=smooth_trajectory([[0.,0.],[.1,-.2],[.3,-.1]],np.array([.5,.5]),np.array([1.,1.]),jerk_limits=8.)
         np.testing.assert_allclose(path['position'][[0,-1]],[[0,0],[.3,-.1]],atol=1e-12)

@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import sys
 import unittest
+import types
 from unittest.mock import MagicMock, patch
 
 import h5py
@@ -129,6 +130,15 @@ class EpisodeConversionTest(unittest.TestCase):
             episode['additional_info/training_instruction']='Stir with the held spatula.'
         with self.assertRaisesRegex(ValueError,'contiguous expert suffix'):
             converter.load_data(self.path)
+
+    def test_recovery_reader_ignores_unrelated_ros_scripts_package(self):
+        with h5py.File(self.path,'a') as episode:
+            episode['additional_info/expert_action_valid']=[False,True,True]
+            episode['additional_info/training_instruction']='Stir with the held spatula.'
+        converter._recovery_suffix_selector.cache_clear()
+        with patch.dict(sys.modules,{'scripts':types.ModuleType('scripts')}):
+            data=converter.load_data(self.path)
+        np.testing.assert_array_equal(data['source_frame_indices'],[1,2])
 
     def test_recovery_reader_requires_a_matching_suffix_instruction(self):
         with h5py.File(self.path,'a') as episode:

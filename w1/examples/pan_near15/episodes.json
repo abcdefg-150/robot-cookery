@@ -1,0 +1,98 @@
+{
+  "verified": 4,
+  "requested": 5,
+  "episodes": [
+    {
+      "index": 0,
+      "seed": 2,
+      "native": "data/w1_near15_v32_regular/candidates/seed_0002",
+      "file": "w1_finals_real/w1_g2/data/episode_0000000.hdf5",
+      "recovery": false,
+      "frames": 5720,
+      "motion_seconds": 4.132000196259469,
+      "contact_seconds": 4.52400021487847,
+      "stroke_faces": [
+        "back",
+        "working_face",
+        "back"
+      ],
+      "food_escape_samples": 0,
+      "missed_contact_seconds": null,
+      "moved_m": {
+        "green_pepper": 0.010388275478296016,
+        "potato": 0.017952983312051092,
+        "eggplant": 0.0051018029932636344,
+        "small_pepper": 0.0009767028382003627
+      }
+    },
+    {
+      "index": 1,
+      "seed": 4,
+      "native": "data/w1_near15_v32_regular/candidates/seed_0004",
+      "file": "w1_finals_real/w1_g2/data/episode_0000001.hdf5",
+      "recovery": false,
+      "frames": 5941,
+      "motion_seconds": 5.492000260856003,
+      "contact_seconds": 7.352000349201262,
+      "stroke_faces": [
+        "back",
+        "working_face",
+        "back"
+      ],
+      "food_escape_samples": 0,
+      "missed_contact_seconds": null,
+      "moved_m": {
+        "green_pepper": 0.010201150877742971,
+        "potato": 0.014520092429928437,
+        "eggplant": 0.0056322494636229905,
+        "small_pepper": 0.0010298874034435092
+      }
+    },
+    {
+      "index": 2,
+      "seed": 5,
+      "native": "data/w1_near15_v32_regular_remaining/candidates/seed_0005",
+      "file": "w1_finals_real/w1_g2/data/episode_0000002.hdf5",
+      "recovery": false,
+      "frames": 5748,
+      "motion_seconds": 4.368000207468867,
+      "contact_seconds": 4.388000208418816,
+      "stroke_faces": [
+        "back",
+        "working_face",
+        "back"
+      ],
+      "food_escape_samples": 0,
+      "missed_contact_seconds": null,
+      "moved_m": {
+        "green_pepper": 0.010889249242259352,
+        "potato": 0.01937480101250431,
+        "eggplant": 0.006262610913211983,
+        "small_pepper": 0.0012953968393760672
+      }
+    },
+    {
+      "index": 3,
+      "seed": 9,
+      "native": "data/w1_near15_v32_regular_remaining/candidates/seed_0009",
+      "file": "w1_finals_real/w1_g2/data/episode_0000003.hdf5",
+      "recovery": false,
+      "frames": 5358,
+      "motion_seconds": 5.192000246606767,
+      "contact_seconds": 7.996000379789621,
+      "stroke_faces": [
+        "back",
+        "working_face",
+        "back"
+      ],
+      "food_escape_samples": 0,
+      "missed_contact_seconds": null,
+      "moved_m": {
+        "green_pepper": 0.00836545159534784,
+        "potato": 0.015370441090775809,
+        "eggplant": 0.005700920791738611,
+        "small_pepper": 0.0012751096294899098
+      }
+    }
+  ]
+}

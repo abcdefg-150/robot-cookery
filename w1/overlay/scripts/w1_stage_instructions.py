@@ -44,6 +44,7 @@ FIXED = {
     "STIR_RECOVERY_REVERSE": "Bring the spatula back after the probe stroke.",
     "STIR_RECOVERY_DETECT": "Check whether the probe moved any vegetables.",
     "STIR_RECOVERY_ADJUST": "Lower and reposition the spatula to contact the vegetables.",
+    "STIR_REPOSITION": "Lift the spatula slightly and align it to push another vegetable.",
     "SPATULA_RETURN_CLEAR": "Lift the spatula clear of the pan before returning it.",
     "SPATULA_RETURN_APPROACH": "Carry the spatula to its resting spot on the table.",
     "SPATULA_RETURN_LOWER": "Lower the spatula onto its resting spot.",
@@ -79,6 +80,18 @@ STIR_TASK_INSTRUCTION = (
     "stir them back and forth for at least two seconds, return the spatula to its starting spot, "
     "and move both arms back to their starting positions."
 )
+INWARD_STIR_INSTRUCTION = (
+    "Put the vegetables in the pan. Push gently from the right toward the center using the back of "
+    "the spatula, draw the vegetables toward the center from the left using the working face, then "
+    "push inward from the right again. Keep the tip below the center of the food you contact. "
+    "Keep the food in the pan and return the spatula."
+)
+INWARD_STAGES = {
+    "STIR_REPOSITION": "Lift the spatula clear of the food and move above the starting side.",
+    "STIR_LOWER": "Lower the spatula tip beneath the center of the target food.",
+    "STIR_PUSH": "Use the back of the spatula to gently push from the right toward the center of the pan.",
+    "STIR_REVERSE": "Use the working face of the spatula to draw the vegetables from the left toward the center.",
+}
 
 
 def subtask_index(phase, pairs=PAIRS):
@@ -159,7 +172,7 @@ def arm_instruction(global_phase, arm_phase, side, pairs=PAIRS):
     return stage_instruction(arm_phase)
 
 
-def write_stage_instructions(h5_file, pair_foods=None, *, stirring=False):
+def write_stage_instructions(h5_file, pair_foods=None, *, stirring=False, inward=False):
     """Write labels aligned to the existing simulated FSM samples."""
     import h5py
     import json
@@ -170,7 +183,8 @@ def write_stage_instructions(h5_file, pair_foods=None, *, stirring=False):
     }
     group = h5_file["additional_info"]
     phases = group["fsm_state"].asstr()[:]
-    values = {"fsm_instruction": [stage_instruction(phase, pairs) for phase in phases]}
+    overrides = INWARD_STAGES if inward else {}
+    values = {"fsm_instruction": [overrides.get(phase) or stage_instruction(phase, pairs) for phase in phases]}
     if stirring:
         indices = [subtask_index(phase, pairs) for phase in phases]
         if "subtask_index" not in group:
@@ -185,7 +199,7 @@ def write_stage_instructions(h5_file, pair_foods=None, *, stirring=False):
         for side in ("left", "right"):
             arm_phases = group[f"{side}_fsm_state"].asstr()[:]
             values[f"{side}_fsm_instruction"] = [
-                arm_instruction(phase, arm, side, pairs)
+                (overrides.get(phase) if arm == phase else None) or arm_instruction(phase, arm, side, pairs)
                 for phase, arm in zip(phases, arm_phases, strict=True)
             ]
     for name, instructions in values.items():

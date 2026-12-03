@@ -69,7 +69,8 @@ class w1_finals_real(w1_finals):
         self.stir_task=bool(kwargs.get("stir_task",False))
         from scripts.w1_stir_monitor import StirMonitor
         self.stir_monitor=StirMonitor(kwargs.get("stir_min_motion_s",2.0),
-            minimum_food_motion_m=kwargs.get('stir_min_food_displacement_m',.005))
+            minimum_food_motion_m=kwargs.get('stir_min_food_displacement_m',.005),
+            minimum_moved_foods=kwargs.get('stir_min_moved_foods'))
         self.stir_plan=None
         super().setup_demo(**kwargs)
         self.open_before_descend=True
@@ -638,8 +639,7 @@ class w1_finals_real(w1_finals):
         print(f'[W1 stir plan] {self.stir_plan}',flush=True)
         self._transition('STIR_APPROACH')
         hover,hover_rotation=(self._minimal_stir_hover,rotation) if self.minimal_rotation else self._tool_hover_target(arm,(root+rotation@tip)[:2],[rotation])
-        for p,r in (self._minimal_stir_entry if self.minimal_rotation else [(hover,hover_rotation)]):
-            self._move_tool(arm,p,r)
+        self._execute_stir_entry(arm,self._minimal_stir_entry if self.minimal_rotation else [(hover,hover_rotation)])
         planner=getattr(self.robot,f'{arm}_planner')
         velocity=planner.trajectory_velocity_limits;acceleration=planner.trajectory_acceleration_limits
         scale=self._stir_motion_scale()
@@ -651,10 +651,11 @@ class w1_finals_real(w1_finals):
             self.stir_monitor.begin(direction,{k:v.pose.p for k,v in self.foods.items()})
             self._transition('STIR_LOWER');self._move_tool(arm,root,rotation)
             for cycle in range(6):
+                self._prepare_stir_cycle(arm,cycle)
                 self._transition('STIR_PUSH');self._move_tool(arm,end,rotation)
                 self._transition('STIR_REVERSE');self._move_tool(arm,root,rotation)
                 print(f'[W1 stir] cycle={cycle+1} {self.stir_monitor.report()}',flush=True)
-                if self.stir_monitor.success:break
+                if self.stir_monitor.success and self._stir_cycles_complete(cycle+1):break
         finally:
             planner.trajectory_velocity_limits=velocity;planner.trajectory_acceleration_limits=acceleration
         self._transition('STIR_WITHDRAW')
@@ -666,6 +667,16 @@ class w1_finals_real(w1_finals):
     def _before_stir_contact(self,arm,root,rotation,direction):
         """Optional recovery-data hook; ordinary expert runs are unchanged."""
         return None
+
+    def _prepare_stir_cycle(self,arm,cycle):
+        pass
+
+    def _execute_stir_entry(self,arm,waypoints):
+        """Versioned entry hook; legacy configurations retain their timing."""
+        for position,rotation in waypoints:self._move_tool(arm,position,rotation)
+
+    def _stir_cycles_complete(self,cycles):
+        return True
 
     def _minimal_tool_withdraw(self,arm):
         # Contact can shift the physical grip a few degrees. Withdraw using
@@ -684,6 +695,19 @@ class w1_finals_real(w1_finals):
 
     def _stir_contact_point(self):
         return np.asarray(self.tool_metadata['blade_tip'])
+
+    def _stir_start_backoff(self):
+        return .015 if self.paired_foods else .030
+
+    def _stir_corridors(self, kind, direction, rotation, height_offsets, contact_point):
+        food = self.foods[kind].pose.p
+        for extra in height_offsets:
+            lip = np.r_[food[:2]-self._stir_start_backoff()*direction[:2],food[2]+extra]
+            root = lip-rotation@contact_point
+            yield extra, root, root+self._stir_stroke_length()*direction
+
+    def _tool_entry_preflight(self, arm, entry, root, end, rotation, start=None):
+        return self._object_route_reachable(arm,entry+[(root,rotation),(end,rotation)],start=start)
 
     def _stir_candidate_geometry_clear(self,root,end,rotation):
         return True
@@ -717,17 +741,14 @@ class w1_finals_real(w1_finals):
             if angle>75:continue
             direction=t3d.euler.euler2mat(0,0,heading)[:,0]
             for kind in self._stir_food_candidates():
-                food=self.foods[kind]
-                for extra in self._stir_food_height_offsets():
-                    lip=np.r_[food.pose.p[:2]-(.015 if self.paired_foods else .030)*direction[:2],food.pose.p[2]+extra]
-                    root=lip-rotation@tip;end=root+self._stir_stroke_length()*direction
+                for extra,root,end in self._stir_corridors(kind,direction,rotation,self._stir_food_height_offsets(),tip):
                     if not self._stir_candidate_geometry_clear(root,end,rotation):continue
                     if not all(self._object_goal_reachable(arm,p,rotation) for p in (root,end)):continue
                     for hover in self._stir_hover_candidates(root,rotation):
                         entry=self._stir_entry_waypoints(arm,hover,rotation)
                         if entry is None:continue
                         saved=self.fsm_state;self.fsm_state='STIR_LOWER'
-                        try:clear=self._object_route_reachable(arm,entry+[(root,rotation),(end,rotation)])
+                        try:clear=self._tool_entry_preflight(arm,entry,root,end,rotation)
                         finally:self.fsm_state=saved
                         if clear:
                             self._minimal_stir_hover=hover

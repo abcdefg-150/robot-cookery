@@ -235,6 +235,9 @@ class GeneralizedFoodCoordinator(DualFoodCoordinator):
             if self._validate(side,combined):yield combined
 
     def _slot(self,kind,side):
+        configured = getattr(self.task, 'pan_release_offsets', {})
+        if kind in configured:
+            return self.task.pot_center[:2] + np.asarray(configured[kind], dtype=float)
         original={'green_pepper':[-.025,-.025],'small_pepper':[.060,-.025],
                   'eggplant':[-.055,-.015],'potato':[.030,.065]}
         alternate={'green_pepper':[.020,-.025],'small_pepper':[-.055,-.040],

@@ -19,7 +19,11 @@ def measure(native):
     rotations=Rotation.from_quat(poses[:,[4,5,6,3]]).as_matrix()
     tool=meta['extra']['spatula_metadata'];point=np.asarray(tool['blade_center'])
     centers=np.einsum('nij,j->ni',rotations,point)+poses[:,:3]
-    pitches=np.rad2deg(np.arcsin(np.clip(-rotations[:,2,0],-1,1)))
+    pitch_rotations=rotations
+    frames=meta['extra'].get('tool_frames')
+    if frames is not None:
+        pitch_rotations=rotations@np.asarray(frames['tool_from_frame']['spatula_work'])[:3,:3]
+    pitches=np.rad2deg(np.arcsin(np.clip(-pitch_rotations[:,2,0],-1,1)))
     contacted=set()
     for i in ids:
         for contact in rows[i]['contacts']:
@@ -38,6 +42,7 @@ def measure(native):
     vertices=np.asarray(vertices);vertices=vertices[vertices[:,0]>.12]
     points=vertices@rotations[::12].transpose(0,2,1)+poses[::12,None,:3]
     return {'median_blade_center_z_m':float(np.median(centers[:,2])),
+        'blade_pitch_reference':'spatula_work_x' if frames is not None else 'asset_shaft_x',
         'median_lowest_blade_z_m':float(np.median(points[:,:,2].min(axis=1))),
         'median_blade_down_deg':float(np.median(pitches)),
         'blade_down_p05_p95_deg':np.percentile(pitches,[5,95]).tolist(),
@@ -58,7 +63,7 @@ def main():
         current=measure(native);e=current['stir_engagement'];assert e is not None
         checks={
             'visible_planar_food_push_at_least_5mm':current['maximum_planar_food_motion_during_strokes_m']>=.005,
-            'food_motion_at_least_10mm':current['stir_metrics']['maximum_food_displacement_m']>=.010,
+            'food_motion_meets_configured_threshold':current['stir_metrics']['maximum_food_displacement_m']>=current['stir_metrics']['minimum_food_displacement_m'],
             'effective_motion_over_2s':current['stir_metrics']['motion_duration_s']>=2.,
             'no_severe_or_inter_arm_contacts':current['no_severe_or_inter_arm_contacts']}
         if e.get('mode')=='blade_pitch':

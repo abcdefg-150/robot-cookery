@@ -31,6 +31,7 @@ def snapshot(config,destination):
            ROOT/"scripts/w1_collision_quality.py",ROOT/"envs/robot/cartesian_trajectory.py",
            ROOT/"scripts/w1_stir_monitor.py",ROOT/"scripts/prepare_w1_back_up_reference.py",
            ROOT/"scripts/w1_stir_recovery.py",
+           ROOT/"scripts/w1_stir_sweep.py",
            ROOT/"XPolicyLab/policy/Pi_05/openpi/scripts/process_data.py",
            ROOT/"scripts/w1_motion_quality.py",ROOT/"scripts/analyze_w1_motion.py",
            ROOT/"scripts/w1_dual_control.py",ROOT/"scripts/w1_dual_collision.py",ROOT/"scripts/w1_dual_trajectory.py",
@@ -41,12 +42,21 @@ def snapshot(config,destination):
            ROOT/"env_cfg/w1_wrist_image_fit_v1.json",
            ROOT/"w1_urdf/urdf/play_g2.urdf",
            ROOT/"envs/camera/camera.py",ROOT/"XPolicyLab/utils/process_data.py"]
-    if cfg.get('task_class')=='w1_finals_generalized':
+    if cfg.get('task_class') in {'w1_finals_generalized','w1_finals_real_stir','w1_finals_smooth_stir','w1_finals_diagonal_stir'}:
         paths += [ROOT/'envs/w1_finals_generalized.py',ROOT/'scripts/w1_generalized_scene.py',
                   ROOT/'scripts/w1_generalized_control.py']
+    if cfg.get('task_class') in {'w1_finals_real_stir','w1_finals_smooth_stir','w1_finals_diagonal_stir'}:
+        paths += [ROOT/'envs/w1_finals_real_stir.py',ROOT/'scripts/w1_real_stir_prior.py',
+                  ROOT/cfg['stir_wrist_prior']['file']]
+    if cfg.get('task_class') in {'w1_finals_smooth_stir','w1_finals_diagonal_stir'}:
+        paths += [ROOT/'envs/w1_finals_smooth_stir.py',ROOT/'scripts/w1_tool_route.py']
+    if cfg.get('task_class')=='w1_finals_diagonal_stir':
+        paths += [ROOT/'envs/w1_finals_diagonal_stir.py',ROOT/'scripts/w1_tool_frames.py',
+                  ROOT/'scripts/prepare_w1_tapered_gripper.py']
     registry=yaml.safe_load((ROOT/"env_cfg/task_config/_embodiment_config.yml").read_text())
     embodiment=ROOT/registry[cfg["embodiment"][0]]["file_path"]
     paths+=[p for p in embodiment.glob("*.yml") if p.name!="curobo.yml"]
+    if (embodiment/'collision_cover_validation.json').exists():paths.append(embodiment/'collision_cover_validation.json')
     if cfg.get("scene_variation"):
         paths.append(ROOT / cfg["scene_variation"]["camera_profiles"])
     for field in ('camera_reference_file','native_meta_template'):
@@ -75,15 +85,22 @@ def main():
     p.add_argument("--output",type=Path,default=ROOT/"data/w1_real_style_v1")
     p.add_argument("--episodes",type=int,default=1);p.add_argument("--max-attempts",type=int,default=12)
     p.add_argument("--start-seed",type=int,default=0)
+    p.add_argument('--cpu-threads',type=int,default=1,help='CPU threads for small-matrix planning and collision checks')
     p.add_argument('--distinct-layouts',type=int,default=1,
                    help='Reserve accepted slots for this many different scene profiles')
     p.add_argument('--required-profiles',nargs='*',default=[],help='Scene profile IDs that must be represented')
     args=p.parse_args()
+    if args.cpu_threads<1:p.error('cpu-threads must be positive')
+    from threadpoolctl import threadpool_limits
+    worker_thread_limit=threadpool_limits(limits=args.cpu_threads)
+    import torch
+    torch.set_num_threads(args.cpu_threads)
     if not 1<=args.distinct_layouts<=args.episodes:p.error('distinct-layouts must be between 1 and episodes')
     if len(set(args.required_profiles))>args.episodes:p.error('Too many required profiles for requested episodes')
     if args.output.exists():p.error("Choose a fresh output directory to preserve provenance")
     cfg=yaml.safe_load((ROOT/f'env_cfg/task_config/{args.config}.yml').read_text())
-    if (args.distinct_layouts>1 or args.required_profiles) and cfg.get('task_class')!='w1_finals_generalized':
+    generalized=cfg.get('task_class') in {'w1_finals_generalized','w1_finals_real_stir','w1_finals_smooth_stir','w1_finals_diagonal_stir'}
+    if (args.distinct_layouts>1 or args.required_profiles) and not generalized:
         p.error('Multiple distinct layouts require a generalized scene configuration')
     if args.required_profiles:
         from scripts.w1_generalized_scene import PROFILES
@@ -94,7 +111,7 @@ def main():
     for seed in range(args.start_seed,args.start_seed+args.max_attempts):
         if len(accepted)>=args.episodes:break
         profile='fixed'
-        if cfg.get('task_class')=='w1_finals_generalized':
+        if generalized:
             from scripts.w1_generalized_scene import sample_scene
             profile=sample_scene(seed,cfg.get('generalized_scene_variation'))['id']
             pending=set(args.required_profiles)-seen_layouts
@@ -153,6 +170,7 @@ def main():
     changed=[name for name,sha in hashes.items() if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha]
     if changed:raise RuntimeError(f"Inputs changed during collection: {changed}")
     report={'status':'passed',"config":args.config,"independent_simulation_episodes":len(accepted),"attempts":attempts,
+            'cpu_threads':args.cpu_threads,
             'distinct_scene_profiles':len(seen_layouts),'scene_profiles':sorted(str(x) for x in seen_layouts),
             'required_profiles':args.required_profiles,
             "accepted":accepted,"validation":validation,"model_training_started":False,"lerobot_exported":False,

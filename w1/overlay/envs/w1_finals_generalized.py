@@ -4,7 +4,7 @@ import numpy as np
 import sapien
 import transforms3d as t3d
 from .w1_finals_real import w1_finals_real,ROOT
-from scripts.w1_generalized_scene import sample_scene,LEGACY_OWNER,handle_clearance,box_parts_intersect_handle,collision_surface_samples
+from scripts.w1_generalized_scene import sample_scene,LEGACY_OWNER,handle_clearance,box_parts_intersect_handle,collision_surface_samples,aabb_outside_cylinder
 
 
 class w1_finals_generalized(w1_finals_real):
@@ -20,6 +20,11 @@ class w1_finals_generalized(w1_finals_real):
         self.stir_direction_sign=1
         self._stir_contact_pivot_done=False
         self.stir_engagement=None
+        self.stir_sweep_config=kwargs.get('stir_sweep') or {}
+        self.stir_sweep_enabled=bool(self.stir_sweep_config.get('enabled',False))
+        self.stir_sweep_frame=None
+        self.stir_sweep_pair=0
+        self.stir_sweep_legs=[]
         self.stir_recovery_config=kwargs.get('stir_recovery') or {}
         self.stir_recovery_enabled=bool(self.stir_recovery_config.get('enabled',False))
         self.recovery_supervision_started=False
@@ -217,9 +222,8 @@ class w1_finals_generalized(w1_finals_real):
                 for pitch in self._stir_pitch_candidates():
                     r=t3d.euler.euler2mat(0,0,heading)@t3d.euler.euler2mat(0,pitch,0)@t3d.euler.euler2mat(np.pi,0,0)
                     for kind in self._stir_food_candidates():
-                        for extra in (self._stir_food_height_offsets() if self.stir_blade_down_rad is not None else (.014,.024,.034,.044)):
-                            lip=np.r_[self.foods[kind].pose.p[:2]-.015*direction[:2],self.foods[kind].pose.p[2]+extra]
-                            root=lip-r@tip;end=root+self._stir_stroke_length()*direction
+                        heights=self._stir_food_height_offsets() if self.stir_blade_down_rad is not None else (.014,.024,.034,.044)
+                        for extra,root,end in self._stir_corridors(kind,direction,r,heights,tip):
                             if not self._stir_candidate_geometry_clear(root,end,r):continue
                             # Reject unreachable endpoints before constructing
                             # thousands of continuous entry samples. Seed the
@@ -236,7 +240,7 @@ class w1_finals_generalized(w1_finals_real):
                                 entry=self._stir_entry_waypoints(side,hover,r,start=lift['position'][-1],tool_pose=lifted)
                                 if entry is None:continue
                                 self.fsm_state='STIR_LOWER'
-                                if not self._object_route_reachable(side,entry+[(root,r),(end,r)],start=lift['position'][-1]):continue
+                                if not self._tool_entry_preflight(side,entry,root,end,r,start=lift['position'][-1]):continue
                                 self.tool_grasp_paths={phase:{'target':co._tcp(p,rotation),'plan':plan}
                                     for phase,p,plan in zip(('SPATULA_APPROACH','SPATULA_DESCEND'),targets,plans)}
                                 print('[W1 tool grasp] verified future entry',delta,pitch,kind,flush=True)
@@ -297,6 +301,8 @@ class w1_finals_generalized(w1_finals_real):
 
     def _path_clear(self,side,path):
         if not hasattr(self,'dual_coordinator'):return super()._path_clear(side,path)
+        self.last_mesh_rejection=None
+        def reject(reason):self.last_mesh_rejection=reason;return False
         path=np.asarray(path)
         if not hasattr(self,'_gripper_hulls') and not super()._path_clear(side,path[:1]):return False
         # Reuse vectorized physical-URDF FK for the complete path. Dense
@@ -307,8 +313,8 @@ class w1_finals_generalized(w1_finals_real):
         flange=poses['link6']
         if self.minimal_rotation and len(path)>1:
             from scripts.w1_motion_quality import rotation_path_metrics
-            if rotation_path_metrics(flange[:,:3,:3])['excess_rotation_deg']>self.rotation_path_slack_deg:return False
-        if handle_clearance(spheres,self.pot.pose.to_transformation_matrix(),self.handle_center,self.handle_half)<.004:return False
+            if rotation_path_metrics(flange[:,:3,:3])['excess_rotation_deg']>self.rotation_path_slack_deg:return reject('rotation_loop')
+        if handle_clearance(spheres,self.pot.pose.to_transformation_matrix(),self.handle_center,self.handle_half)<.004:return reject('robot_pan_handle')
         entity=getattr(self.robot,f'{side}_entity');joints=entity.get_active_joints();names=[j.name for j in joints];q=entity.get_qpos()
         widths=[q[names.index(n)] for n in ('g2_left_joint','g2_right_joint')]
         if getattr(self,'open_gripper_clearance',False):widths=[.036,.036]
@@ -336,19 +342,46 @@ class w1_finals_generalized(w1_finals_real):
             vertices=self.tool_vertices if held is self.spatula else self.food_vertices[next(k for k,v in self.foods.items() if v is held)]
         stirring=self.fsm_state in {'STIR_LOWER','STIR_PUSH','STIR_REVERSE','STIR_WITHDRAW'} or self.fsm_state.startswith('STIR_RECOVERY_') or (
             self.fsm_state.startswith('TURN_') and any(s in self.fsm_state for s in ('INSERT','SCOOP','WITHDRAW')))
+        lift_origin = getattr(self, '_tool_lift_origin', None)
         for begin in range(0,len(path),24):
             f=flange[begin:begin+24]
-            if intersects(hand@f[:,:3,:3].transpose(0,2,1)+f[:,None,:3,3],.006):return False
+            if intersects(hand@f[:,:3,:3].transpose(0,2,1)+f[:,None,:3,3],.006):return reject('gripper_pan')
             if vertices is not None:
                 transform=object_pose[begin:begin+24]
+                if held is self.spatula:
+                    if not hasattr(self,'_tool_cover_corners'):
+                        offsets=np.array([[x,y,z] for x in (-1,1) for y in (-1,1) for z in (-1,1)])
+                        self._tool_cover_corners=(self._tool_part_centers[:,None,:]+
+                            self._tool_part_halves[:,None,:]*offsets).reshape(-1,3)
+                    cover=self._tool_cover_corners@transform[:,:3,:3].transpose(0,2,1)+transform[:,None,:3,3]
+                    margin=max(.006,*self._stir_collision_margins())
+                    if np.all(aabb_outside_cylinder(cover,self.pot_center,profile['outer_radius_m']+margin)):
+                        continue
                 points=vertices@transform[:,:3,:3].transpose(0,2,1)+transform[:,None,:3,3]
                 if held is self.spatula and stirring:
                     handle=vertices[:,0]<.10;hm,bm=self._stir_collision_margins()
-                    if intersects(points[:,handle],hm) or intersects(points[:,~handle],bm):return False
-                elif intersects(points,.002 if held is self.spatula else 0.):return False
+                    blade_points = points[:,~handle]
+                    if lift_origin is None:
+                        if intersects(points[:,handle],hm) or intersects(blade_points,bm):return reject('tool_pan')
+                    else:
+                        # Permit only separation from an observed bottom contact.
+                        # Near the bowl surface, each tool point must stay above
+                        # its observed starting clearance and rise almost vertically.
+                        local = points - self.pot_center
+                        radius = np.linalg.norm(local[...,:2],axis=-1)
+                        gap = local[...,2] - np.interp(radius,radii,heights)
+                        margin = np.where(handle, hm, bm)
+                        near = (radius < profile['outer_radius_m'] + margin) & (gap < margin)
+                        baseline = lift_origin - self.pot_center
+                        initial_gap = baseline[:,2] - np.interp(np.linalg.norm(baseline[:,:2],axis=1),radii,heights)
+                        drift = np.linalg.norm(points[...,:2] - lift_origin[:,:2], axis=-1)
+                        if np.any(near & ((gap < np.where(handle, 0., -.0005)) | (gap < np.minimum(initial_gap,margin)-.0005)
+                                          | (drift > .0015))):
+                            return reject('blade_contact_release')
+                elif intersects(points,.002 if held is self.spatula else 0.):return reject('held_object_pan')
         if self.held_entity.get(side) is self.spatula and object_pose is not None:
             if box_parts_intersect_handle(object_pose,self._tool_part_centers,self._tool_part_halves,
-                self.pot.pose.to_transformation_matrix(),self.handle_center,self.handle_half):return False
+                self.pot.pose.to_transformation_matrix(),self.handle_center,self.handle_half):return reject('tool_pan_handle')
         return True
 
     def _precheck_joint_knots(self,side,knots):
@@ -523,6 +556,9 @@ class w1_finals_generalized(w1_finals_real):
         food_top=max(float((self.food_vertices[k]@v.pose.to_transformation_matrix()[:3,:3].T+v.pose.p)[:,2].max()) for k,v in self.foods.items())
         blade=self.tool_vertices[self.tool_vertices[:,0]>.12]@r.T+actual[:3,3]
         lift=max(.012,food_top+clearance-float(blade[:,2].min()))
+        shallow_probe = bool(self.stir_recovery_config.get('use_descent_step_for_probe', False))
+        if shallow_probe:
+            lift = float(self.stir_recovery_config['descent_step_m'])
         if lift>.09:raise RuntimeError('Recovery probe would need more than 9 cm lift')
         start=actual[:3,3]+[0,0,lift];end=start+sign*stroke*np.asarray(direction)
         self._transition('STIR_RECOVERY_SETUP')
@@ -540,8 +576,8 @@ class w1_finals_generalized(w1_finals_real):
         finally:self.recovery_probe_active=False
         self._transition('STIR_RECOVERY_DETECT')
         evidence=self.recovery_probe.report()
-        self.stir_recovery_report={'mode':'high_start','seed':int(self.scene_sample['seed']),
-            'requested_lift_m':lift,'food_clearance_m':clearance,'probe_stroke_m':stroke,
+        self.stir_recovery_report={'mode':'shallow_probe' if shallow_probe else 'high_start','seed':int(self.scene_sample['seed']),
+            'requested_lift_m':lift,'food_clearance_m':None if shallow_probe else clearance,'probe_stroke_m':stroke,
             'probe_direction_sign':sign,'probe':evidence,'probe_end_time_s':self._record_step*self.scene.get_timestep()}
         print('[W1 recovery probe]',self.stir_recovery_report,flush=True)
         if not evidence['miss_verified']:raise RuntimeError('Injected probe did not physically verify a miss')
@@ -564,7 +600,7 @@ class w1_finals_generalized(w1_finals_real):
 
     def _refine_recovery_contact(self,arm,progress):
         """Refine an ineffective contact using bounded, fully checked descent."""
-        if (not self.stir_recovery_enabled or self.fsm_state!='STIR_PUSH'
+        if (not (self.stir_recovery_enabled or getattr(self,'stir_sweep_enabled',False)) or self.fsm_state!='STIR_PUSH'
                 or progress['maximum_food_displacement_m']>=self.stir_monitor.minimum_food_motion_m
                 or progress['direction_reversals']<=self._recovery_last_refinement_reversal
                 or len(self.recovery_contact_refinements)>=3):return
@@ -589,6 +625,45 @@ class w1_finals_generalized(w1_finals_real):
                 self.stir_engagement['after_blade_center_m']=after.tolist()
             print('[W1 recovery contact refinement]',item,flush=True)
         finally:self._transition(previous)
+
+    def _stir_cycles_complete(self,cycles):
+        return not self.stir_sweep_enabled or self.stir_sweep_pair>=2
+
+    def _move_wide_stir(self,arm):
+        from scripts.w1_stir_sweep import sweep_frame,sweep_targets
+        actual=self.spatula.pose.to_transformation_matrix();r=actual[:3,:3]
+        point=self._stir_contact_point();observed=actual[:3,3]+r@point
+        if self.stir_sweep_frame is None:
+            self.stir_sweep_frame=sweep_frame(observed,self.stir_plan['heading_rad'],self.pot_center)
+        anchor,forward,lateral=self.stir_sweep_frame
+        height=min(float(observed[2]),self.stir_engagement['after_blade_center_m'][2]+.0005)
+        pushing=self.fsm_state=='STIR_PUSH'
+        if pushing:
+            lanes=(0.,) if self.stir_sweep_pair%2==0 else (.025,.020,.015)
+            choices=[(half,lane) for lane in lanes for half in ((.030,.025,.0225) if lane==0. else (.025,.0225))]
+        else:
+            half,lane=self._stir_sweep_selected
+            choices=[(candidate,lane) for candidate in (half,.025,.0225) if candidate<=half]
+        for half,lane in choices:
+            for lift in (0.,.001,.002):
+                positive,negative=sweep_targets(anchor,forward,lateral,half,lane,height+lift)
+                if not self._stir_candidate_geometry_clear(positive-r@point,negative-r@point,r):continue
+                targets=[positive,negative] if pushing else [negative]
+                route=[(p-r@point,r) for p in targets]
+                if not self._object_route_reachable(arm,route):continue
+                goal=targets[0]
+                self._execute_tool_move(arm,goal-r@point,r)
+                after=self.spatula.pose.to_transformation_matrix()
+                observed_after=after[:3,3]+after[:3,:3]@point
+                self.stir_sweep_legs.append({'phase':self.fsm_state,'pair':self.stir_sweep_pair,
+                    'selected_total_span_m':2*half,'selected_lane_m':lane,
+                    'before_blade_center_m':observed.tolist(),'target_blade_center_m':goal.tolist(),
+                    'after_blade_center_m':observed_after.tolist()})
+                self._stir_sweep_selected=(half,lane)
+                if not pushing:self.stir_sweep_pair+=1
+                print('[W1 wide stir]',self.stir_sweep_legs[-1],flush=True)
+                return
+        raise RuntimeError('No safe wide stirring lane; refusing fallback to a narrow repeated stroke')
 
     def _move_tool(self,arm,position,rotation):
         phase=self.fsm_state
@@ -641,6 +716,7 @@ class w1_finals_generalized(w1_finals_real):
         from scripts.w1_motion_quality import rotation_distance_deg
         progress=self.stir_monitor.report()
         self._refine_recovery_contact(arm,progress)
+        if self.stir_sweep_enabled:return self._move_wide_stir(arm)
         if (self.fsm_state=='STIR_PUSH' and progress['direction_reversals']>=1
                 and progress['maximum_food_displacement_m']<self.stir_monitor.minimum_food_motion_m
                 and not self.stir_recovery_enabled
@@ -703,4 +779,8 @@ class w1_finals_generalized(w1_finals_real):
                     tool_grasp_anchor=self.tool_metadata['grasp_point_tool_local'],stir_adaptations=self.stir_adaptations,
                     stir_engagement=self.stir_engagement)
         if self.stir_recovery_enabled:info['stir_recovery']=self.stir_recovery_report
+        if self.stir_sweep_enabled:
+            info['stir_sweep']={'requested_total_span_m':.060,'requested_lane_spacing_m':.025,
+                'completed_pairs':self.stir_sweep_pair,'legs':self.stir_sweep_legs,
+                'contact_refinements':self.recovery_contact_refinements}
         return info

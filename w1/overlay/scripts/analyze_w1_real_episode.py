@@ -83,7 +83,7 @@ def analyze(source, output):
         fixed = Rotation.from_matrix(np.einsum("nji,njk->nik", fk[:,:3,:3], Rotation.from_quat(logged[:,3:]).as_matrix())).mean()
         predicted = fk[:,:3,3]+np.einsum("nij,j->ni", fk[:,:3,:3], [0,0,.2466])
         error = np.linalg.norm(predicted-logged[:,:3], axis=1)
-        active = (times-start>70)&(times-start<98)
+        active = (times-start>=78)&(times-start<94)
         grip = gaussian_filter1d(a["gripper"], 12)
         rate = np.gradient(grip, times)
         indices = np.flatnonzero(abs(rate)>.06)
@@ -102,7 +102,10 @@ def analyze(source, output):
                 "lag_interpretation":"Includes teleop filtering and timestamp/acquisition effects; not sufficient to identify actuator/network latency.",
                 "tcp_offset_estimate_m": np.median(offsets,axis=0).tolist(), "tcp_rotation_from_flange": fixed.as_matrix().tolist(),
                 "urdf_tcp_position_error_p95_m": float(np.percentile(error,95)),
-                "stir_phase_ee_extent_m": np.ptp(a["ee_positions"][active,:3],axis=0).tolist(), "gripper_changes": changes}
+                "stir_phase_ee_extent_m": np.ptp(a["ee_positions"][active,:3],axis=0).tolist(),
+                "stir_extent_window_s": [78,94],
+                "stir_extent_note": "Coarse phase includes entry/exit. Use analyze_w1_real_stir.py reviewed 81-92 s window for in-pan kinematics.",
+                "gripper_changes": changes}
     for name in ("cam_front", "cam_left", "cam_right"):
         report["cameras"][name] = {}
         for kind, extension in (("rgb", "mp4"), ("depth", "mkv")):

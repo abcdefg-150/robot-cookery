@@ -57,9 +57,11 @@ def food_spheres(vertices,spacing=.012):
 class DualCollisionChecker:
     def __init__(self,task,margin=.012):
         self.task=task;self.margin=margin
-        root=Path(__file__).resolve().parents[1]
-        self.model=SphereKinematics(root/'assets/embodiments/w1-g2-black-real-v2/w1_g2.urdf',
-                                    root/'assets/embodiments/w1-g2-black-real-v2/collision_spheres.yml')
+        urdf=Path(task.robot.left_urdf_path)
+        right=Path(task.robot.right_urdf_path)
+        if urdf.read_bytes()!=right.read_bytes() or (urdf.parent/'collision_spheres.yml').read_bytes()!=(right.parent/'collision_spheres.yml').read_bytes():
+            raise ValueError('Paired W1 collision checker requires matching arm models')
+        self.model=SphereKinematics(urdf,urdf.parent/'collision_spheres.yml')
         self.foods={name:food_spheres(vertices) for name,vertices in task.food_vertices.items()}
         self.kinematics_max_link_error_m=0.
         for side in ('left','right'):

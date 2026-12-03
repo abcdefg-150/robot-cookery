@@ -95,11 +95,14 @@ class NativeRecorder:
             "pan_size_basis":task.assets["pan"].get("diameter_measurement_basis","previous nominal dimensions"),
             "pan_outer_diameter_m":task.assets["pan"].get("simulated_outer_diameter_m"),
             "gripper_drive_force_limit_N":50,
-            "gripper_food_stiffness":float(task.robot.right_gripper_stiffness),"gripper_tool_stiffness":6000,
+            "gripper_food_stiffness":float(task.robot.right_gripper_stiffness),
+            "gripper_tool_stiffness":getattr(task, 'spatula_grip_stiffness', 6000.),
             "gripper_contact_model":getattr(task,'gripper_contact_model',None),
             "static_layout":{"pan_xy":task.pot_center[:2].tolist(),"spatula_rest_xy":task.tool_rest[:2].tolist(),"spatula_yaw":task.tool_metadata["rest_yaw"]},
             "base_separation_m":.6,"success":False}
         if hasattr(task,'scene_sample'):self.meta['extra']['scene_sample']=task.scene_sample
+        if hasattr(task,'tool_frame_definitions'):
+            self.meta['extra']['tool_frames']=task.tool_frame_definitions
         if task.scene_variation is not None:
             self.meta["extra"]["scene_variation"] = task.scene_variation
             self.meta["task_meta"]["tags"].append("varied_scene")
@@ -119,6 +122,10 @@ class NativeRecorder:
         if task.scene_variation is not None and task.stir_task:
             from scripts.w1_stage_instructions import STIR_TASK_INSTRUCTION
             self.meta["task_meta"]["prompt"] = STIR_TASK_INSTRUCTION
+        if getattr(task, 'inward_stroke_m', None) is not None:
+            from scripts.w1_stage_instructions import INWARD_STIR_INSTRUCTION
+            self.meta['task_meta']['prompt'] = INWARD_STIR_INSTRUCTION
+            self.meta['task_meta']['tags'].append('inward_alternating_faces')
 
     def observe(self,task):
         relative=task._record_step*task.scene.get_timestep();stamp=self.epoch+relative
@@ -154,6 +161,7 @@ class NativeRecorder:
         self.times.append(stamp);self.frames+=1
         poses={f"{name}_pose":np.r_[actor.pose.p,actor.pose.q].tolist() for name,actor in task.foods.items()}
         poses.update(spatula_pose=np.r_[task.spatula.pose.p,task.spatula.pose.q].tolist(),pan_pose=np.r_[task.pot.pose.p,task.pot.pose.q].tolist())
+        if hasattr(task,'export_tool_frames'):poses.update(task.export_tool_frames())
         contacts=[]
         for contact in task.scene.get_contacts():
             impulse=sum(float(np.linalg.norm(point.impulse)) for point in contact.points)

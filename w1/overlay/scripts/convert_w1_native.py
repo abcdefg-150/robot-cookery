@@ -13,7 +13,7 @@ import cv2
 import h5py
 import numpy as np
 from w1_recording import CAMERAS,load_actions,read_tsf,nearest_indices,interpolate,SLAVE_GRIPPER_STROKE_M,MASTER_GRIPPER_STROKE_M
-from w1_stage_instructions import STIR_TASK_INSTRUCTION, write_stage_instructions
+from w1_stage_instructions import INWARD_STIR_INSTRUCTION, STIR_TASK_INSTRUCTION, write_stage_instructions
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -56,6 +56,7 @@ def convert(source,output,fps=30):
     if output.exists():raise FileExistsError(output)
     meta=json.loads((source/"meta.json").read_text());extra=meta.get("extra",{});simulation=extra.get("source")=="simulation"
     stirring=extra.get('task_judgement_version')=='stir_contact_motion_v1'
+    inward=(extra.get('scene_sample') or {}).get('stir_pattern')=='inward_alternating_faces'
     slave_stroke=float(extra.get("maximum_width_m",SLAVE_GRIPPER_STROKE_M))
     master_stroke=float(extra.get("master_maximum_width_m",MASTER_GRIPPER_STROKE_M))
     if simulation and not extra.get("success"):raise ValueError("Refusing to export an unsuccessful simulation as training data")
@@ -98,6 +99,8 @@ def convert(source,output,fps=30):
         if simulation:
             target.create_dataset("metadata/asset_manifest",data=json.dumps(extra["asset_manifest"]),dtype=h5py.string_dtype())
             target.create_dataset("metadata/spatula_metadata",data=json.dumps(extra["spatula_metadata"]),dtype=h5py.string_dtype())
+            if 'tool_frames' in extra:
+                target.create_dataset('metadata/tool_frames',data=json.dumps(extra['tool_frames']),dtype=h5py.string_dtype())
             target.create_dataset("metadata/scene_info",data=(source/"scene_info.json").read_text(),dtype=h5py.string_dtype())
             truth=[json.loads(line) for line in (source/"extra/ground_truth.jsonl").read_text().splitlines()]
             gt_times=np.asarray([r["timestamp"] for r in truth]);ids=nearest_indices(gt_times,times)
@@ -141,12 +144,14 @@ def convert(source,output,fps=30):
             sample = extra.get("scene_sample")
             if sample is not None:
                 pairs = sample.get("food_batches")
-            write_stage_instructions(target, pairs, stirring=stirring)
+            write_stage_instructions(target, pairs, stirring=stirring, inward=inward)
         instruction=("Put both green peppers, the potato and the eggplant in the pan, stir with small back-and-forth pushes for at least two seconds, and return the spatula."
                      if stirring or not simulation else "Put both green peppers, the potato and the eggplant in the pan, turn the contents twice with the spatula, and return the spatula.")
         if simulation and extra.get('paired_foods'):instruction=meta['task_meta']['prompt']
         if simulation and stirring and variation is not None:
             instruction = STIR_TASK_INSTRUCTION
+        if simulation and inward:
+            instruction = INWARD_STIR_INSTRUCTION
         target.create_dataset("instructions",data=json.dumps([instruction]),dtype=h5py.string_dtype())
         for native,canonical in CAMERAS.items():
             cfg=meta["sensors"][native];width,height=cfg["camera"][0]["width"],cfg["camera"][0]["height"]

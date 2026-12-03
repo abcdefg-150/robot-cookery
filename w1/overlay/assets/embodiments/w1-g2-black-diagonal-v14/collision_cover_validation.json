@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "links": {
+    "g2_left_link": {
+      "original_spheres": 144,
+      "retained_spheres": 98,
+      "sphere_radius_m": 0.009003297558349247,
+      "maximum_vertex_distance_minus_radius_m": -8.837530344588465e-05,
+      "volume_cover_proof": "Every removed AABB cell is wholly outside at least one convex-hull halfspace; all retained cells keep their full circumscribed sphere.",
+      "mesh_sha256": "b56dadec96bc646c812c6ddc96be4b6f2ce8b34888a904a03bebaf6b1562b37b"
+    },
+    "g2_right_link": {
+      "original_spheres": 144,
+      "retained_spheres": 98,
+      "sphere_radius_m": 0.009003294009646036,
+      "maximum_vertex_distance_minus_radius_m": -8.837639448540206e-05,
+      "volume_cover_proof": "Every removed AABB cell is wholly outside at least one convex-hull halfspace; all retained cells keep their full circumscribed sphere.",
+      "mesh_sha256": "fd620c5a6e7a3751978a20766dbfd1864e93509f8c724265b7c1e809a3abea9c"
+    }
+  },
+  "physical_mesh_modified": false,
+  "collision_sphere_buffer_modified": false
+}

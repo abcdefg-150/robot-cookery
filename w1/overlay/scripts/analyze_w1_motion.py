@@ -86,6 +86,54 @@ def analyze(directory):
         checks['dual_ee_high_frequency_rms_below_1mm']=all(s['ee_high_frequency_rms_m']<.001 for s in smoothness.values())
         checks['dual_command_jerk_bounded']=all(p['jerk_rad_s3']<=8.001 for stage in info['dual_coordination']['stages'] for p in stage['command_peaks'].values())
     grip=None;sample=meta['extra'].get('scene_sample')
+    sweep=None
+    if info.get('stir_sweep'):
+        truth=[json.loads(line) for line in (directory/'extra/ground_truth.jsonl').read_text().splitlines()]
+        stroke_frames=[row for row in truth if row['fsm_state'] in {'STIR_PUSH','STIR_REVERSE'}]
+        poses=np.asarray([row['poses']['spatula_pose'] for row in stroke_frames])
+        r=Rotation.from_quat(poses[:,[4,5,6,3]])
+        centers=r.apply(np.tile(info['stir_plan']['contact_point_tool_local'],(len(poses),1)))+poses[:,:3]
+        heading=info['stir_plan']['heading_rad'];axis=np.array([np.cos(heading),np.sin(heading)])
+        lateral=np.array([-axis[1],axis[0]])
+        sweep={'actual_along_span_m':float(np.ptp(centers[:,:2]@axis)),
+               'actual_cross_span_m':float(np.ptp(centers[:,:2]@lateral)),
+               'completed_pairs':info['stir_sweep']['completed_pairs']}
+        if info.get('diagonal_stir'):
+            # Axial stirring replaces the deliberately transverse v12 pattern.
+            # A rim-limited stroke must not be forced to travel 4 cm. Verify
+            # execution against its safe requested length and contact outcome.
+            diagonal=info['diagonal_stir']
+            checks['diagonal_heading_right_lower_to_left_upper']=130.<=diagonal['heading_deg']<=140.
+            if diagonal.get('repositions'):
+                times=np.asarray([row['timestamp']-start for row in stroke_frames])
+                spans=[]
+                for leg in diagonal['legs']:
+                    mask=(times>=leg['start_s'])&(times<leg['end_s'])
+                    if np.any(mask):spans.append(float(np.ptp(centers[mask,:2]@lateral)))
+                sweep['maximum_stroke_cross_span_m']=max(spans,default=float('inf'))
+            checks['diagonal_no_transverse_sweep']=sweep.get('maximum_stroke_cross_span_m',sweep['actual_cross_span_m'])<=.015
+            checks['diagonal_foods_remain_inside_pan']=diagonal['containment']['samples']>0 and diagonal['containment']['food_escape_samples']==0
+            legs=diagonal['legs'];push=[x for x in legs if x['phase']=='STIR_PUSH']
+            requested=max((x['selected_total_span_m'] for x in push),default=float('inf'))
+            checks['diagonal_actual_coverage_matches_safe_stroke']=sweep['actual_along_span_m']>=max(.008,.8*requested)
+            checks['diagonal_pushes_follow_forward_axis']=bool(push) and all(
+                (np.asarray(x['after_blade_center_m'])-x['before_blade_center_m'])[:2]@axis>.005 for x in push)
+            checks['diagonal_work_frames_recorded']=all('spatula_work_pose' in row['poses'] and 'spatula_tip_pose' in row['poses'] for row in truth)
+            metrics=info['stir_metrics']
+            if 'minimum_moved_foods' in metrics:
+                count=sum(distance>=metrics['minimum_food_displacement_m'] for distance in metrics['peak_planar_food_motion_m'].values())
+                checks['minimum_distinct_foods_moved']=count>=metrics['minimum_moved_foods']
+        else:
+            checks['wide_stir_actual_along_span_at_least_4cm']=sweep['actual_along_span_m']>=.040
+            checks['wide_stir_actual_cross_span_at_least_12mm']=sweep['actual_cross_span_m']>=.012
+        if info['stir_sweep'].get('pattern') == 'inward_alternating_faces':
+            strokes = info['diagonal_stir']['inward_strokes']
+            checks['three_low_inward_strokes'] = (
+                [(stroke['side'], stroke['face']) for stroke in strokes]
+                == [('right', 'back'), ('left', 'working_face'), ('right', 'back')]
+                and all(stroke['tip_below_contacted_food_center_m'] for stroke in strokes))
+        else:
+            checks['wide_stir_at_least_two_complete_pairs']=sweep['completed_pairs']>=2
     if sample and 'tool_grasp_point_tool_local' in sample:
         from w1_recording import interpolate
         truth=[json.loads(line) for line in (directory/'extra/ground_truth.jsonl').read_text().splitlines()]
@@ -100,12 +148,14 @@ def analyze(directory):
         grip={'target_tool_local_m':target.tolist(),'lift_median_tool_local_m':np.median(local[lift],axis=0).tolist(),
               'held_axial_error_p99_m':float(np.percentile(abs(local[held,0]-target[0]),99)),
               'held_axial_range_m':float(np.ptp(local[held,0]))}
-        checks['tool_grasp_at_handle_junction']=bool(np.any(lift) and abs(np.median(local[lift,0])-target[0])<.010)
+        grasp_key = ('tool_grasp_at_configured_axial_point' if 'tool_grasp_point_original_tool_local' in sample
+                     else 'tool_grasp_at_handle_junction')
+        checks[grasp_key]=bool(np.any(lift) and abs(np.median(local[lift,0])-target[0])<.010)
         checks['tool_axial_slip_below_15mm']=grip['held_axial_error_p99_m']<.015
     return {'episode':str(directory),'quaternion_order':'xyzw','sampling_hz':meta['extra']['physics_hz'],
             'metric':'SO(3) geodesic increments over every recorded physical sample',
             'success':all(checks.values()),'checks':checks,'stages':results,'phase_rotation_totals':totals,'dual_coordination':coordination,
-            'tool_grasp_quality':grip,'command_tracking_quality':command_quality}
+            'tool_grasp_quality':grip,'command_tracking_quality':command_quality,'stir_sweep_quality':sweep}
 
 
 def main():

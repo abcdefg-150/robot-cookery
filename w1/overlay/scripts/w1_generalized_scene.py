@@ -3,6 +3,14 @@ import itertools
 import numpy as np
 
 
+def aabb_outside_cylinder(points, center, radius):
+    """Conservative XY rejection only; never skips a box touching the bowl."""
+    xy=np.asarray(points)[...,:2]-np.asarray(center)[:2]
+    low=xy.min(axis=-2);high=xy.max(axis=-2)
+    nearest=np.maximum(np.maximum(low,-high),0.)
+    return np.linalg.norm(nearest,axis=-1)>radius
+
+
 FOOD_ORDER=('green_pepper','small_pepper','potato','eggplant')
 LEGACY_OWNER={'green_pepper':'left','eggplant':'left','small_pepper':'right','potato':'right'}
 PROFILES=(

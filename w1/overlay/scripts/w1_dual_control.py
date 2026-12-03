@@ -29,14 +29,15 @@ class DualFoodCoordinator:
     def _validate(self,side,result):
         import torch
         planner=getattr(self.task.robot,f'{side}_planner');positions=result['position']
-        if np.any(positions<planner.pose_ik.lower) or np.any(positions>planner.pose_ik.upper):return False
-        if np.max(abs(result['velocity'])/np.asarray(planner.trajectory_velocity_limits))>1.0001:return False
-        if 'acceleration' in result and np.max(abs(result['acceleration'])/np.asarray(planner.trajectory_acceleration_limits))>1.0001:return False
-        if 'jerk' in result and np.max(abs(result['jerk']))>8.001:return False
+        def reject(reason):result['validation_failure']=reason;return False
+        if np.any(positions<planner.pose_ik.lower) or np.any(positions>planner.pose_ik.upper):return reject('joint_limits')
+        if np.max(abs(result['velocity'])/np.asarray(planner.trajectory_velocity_limits))>1.0001:return reject('velocity_limits')
+        if 'acceleration' in result and np.max(abs(result['acceleration'])/np.asarray(planner.trajectory_acceleration_limits))>1.0001:return reject('acceleration_limits')
+        if 'jerk' in result and np.max(abs(result['jerk']))>8.001:return reject('jerk_limits')
         for part in np.array_split(positions,max(1,int(np.ceil(len(positions)/256)))):
             query=torch.as_tensor(part,dtype=torch.float32,device='cuda').unsqueeze(1)
-            if not planner.motion_gen.rollout_fn.rollout_constraint(query,use_batch_env=False).feasible.all().item():return False
-        if not self.task._path_clear(side,positions):return False
+            if not planner.motion_gen.rollout_fn.rollout_constraint(query,use_batch_env=False).feasible.all().item():return reject('robot_self_or_world_collision')
+        if not self.task._path_clear(side,positions):return reject('pan_handle_or_mesh_clearance:'+str(getattr(self.task,'last_mesh_rejection',None)))
         result['all_control_samples_collision_checked']=True
         return True
 
@@ -50,17 +51,25 @@ class DualFoodCoordinator:
         def parameterize(knots):
             return smooth_trajectory(knots,np.asarray(planner.trajectory_velocity_limits),
                                      np.asarray(planner.trajectory_acceleration_limits),jerk_limits=8.)
+        precheck=bool(getattr(task,'tool_path_ik_restarts',0)) and task.held_entity.get(side) is task.spatula
+        def endpoints_clear(values):
+            values=np.asarray(values)
+            return self._validate(side,{'position':values,'velocity':np.zeros_like(values)})
         knots=cartesian_knots(planner.pose_ik,current,p,q)
-        if knots is not None:
+        if knots is not None and (not precheck or endpoints_clear(knots)):
             result=parameterize(knots)
             if self._validate(side,result):return result
         selected=None
         def accept(solution):
             nonlocal selected
+            if precheck and not endpoints_clear(np.asarray(solution)[None]):return False
             candidate=parameterize(np.stack([current,solution]))
             if self._validate(side,candidate):selected=candidate;return True
             return False
-        planner.pose_ik.solve(p,q,current,accept=accept,max_restarts=0 if start is not None else 32)
+        restarts=0 if start is not None else 32
+        if start is not None and task.held_entity.get(side) is task.spatula:
+            restarts=int(getattr(task,'tool_path_ik_restarts',0))
+        planner.pose_ik.solve(p,q,current,accept=accept,max_restarts=restarts)
         return selected
 
     def _tcp(self,position,rotation):

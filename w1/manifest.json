@@ -1,6 +1,6 @@
 {
-  "release": "w1-cookery-recovery-v1",
-  "task_config": "w1_finals_recovery_v10",
+  "release": "w1-cookery-pan-near15-v33",
+  "task_config": "w1_finals_inward_v32_retained_grip",
   "robotwin_base_commit": "ee3d076fb61c4542e9be6c16f3af5ecd67d4a6f7",
   "xpolicylab_base_commit": "a768326d05f68d421542636e6467bea7ef6bbe42",
   "patches": [
@@ -50,6 +50,9 @@
       },
       "w1-g2-black-real-v2": {
         "file_path": "./assets/embodiments/w1-g2-black-real-v2"
+      },
+      "w1-g2-black-diagonal-v14": {
+        "file_path": "./assets/embodiments/w1-g2-black-diagonal-v14"
       }
     },
     "env_cfg/task_config/_camera_config.yml": {
@@ -93,7 +96,8 @@
     "BASELINE_V7.md": "1d750b7829bdaaf6e1d04a40db154dd03237c416d86683553b4b103863bfebc8",
     "BASELINE_V8.md": "da1c5d34dfb42acb8ab2d1b139c935b1b706ac3dac4b29b2134f5179df967c4a",
     "BASELINE_V9.md": "f5f25c33b7619d61f7a7f331fee6b80c234017f723e017d8ed9177da40d7a6dc",
-    "README.md": "a964c816b28f6ada6d10b3630cd2ab9c16fefc510420f1f7dcce1e47957345dc",
+    "PAN_NEAR15.md": "5c92f661310d7bbe2b811f8651713032bb8d04c1f4c826ee40f7ed23c20d89c9",
+    "README.md": "523399b818907bdfbe8943ab289e87fe7f062e38a760f9d6a2522332a03adf34",
     "REAL_DATA_AND_TRAINING.md": "a77631bc6fd44a84b2c7a198ef2783b9bbc4c697be64da1fc5e94c576f50557a",
     "RECOVERY_DATA.md": "6b82dad00d371a8f0efefb7fbcc47dd385575916f8c75f866b693f4edab9e415",
     "eval_dm05_worker.py": "4fde96b0640deae53e3655cd696035ab663720cc6d47a45764bb51ca8ad78b27",
@@ -124,6 +128,9 @@
     "examples/baseline_v9/storyboard.jpg": "555147f28d76fe1807b608bcf6942958357156e856db013122b53b6f40edfa12",
     "examples/baseline_v9/video_validation.json": "05e52d290116cd7bc1165eb406811ee838223306291e274bd666659a1e865cc1",
     "examples/baseline_v9/visual_review.json": "d069029330c4d20a3b48618c7d3959ee658c2712d55824d643aaa27304e0433b",
+    "examples/pan_near15/episodes.json": "381bfc989f3f12a5c7f6eccc4d0a987a10ea760911f892902cb0a9ab7f9b862e",
+    "examples/pan_near15/full_task.mp4": "216b2aec679cabde8631280ee322955bd7a8b0421508a47e6dca58e1e7293b9c",
+    "examples/pan_near15/three_strokes.mp4": "1b7b9c1902d29c6877cba74fcca2a009c31f1b9a39f90f1bf51d306ba749c6f7",
     "examples/recovery_contact_samples.jpg": "b52eba1260e45f93d44a0e4f9f7a44c5d8149f416bf1c4ab8dda0317eeec44d2",
     "examples/seed_0002_handle_front_complete_4x.mp4": "266f36440113b45acd32637ea4df886cb223ef90be1340bd1a1c58e5865b20c7",
     "examples/seed_0002_handle_front_initial.png": "38efbe9f25514fcab4658b45485e65317d1330cb3c8971c40aa689aaad089442",
@@ -133,8 +140,8 @@
     "examples/video_validation.json": "7524fe9f94f7add232ad1532b5d76ff4e1fb9d1f651755dbed5d244e2b5f6869",
     "examples/visual_review.json": "6b2c285dfff37cea7a8047629f09afce37919d254d36a763eea6692da1cf96c6",
     "install.py": "1099eb04fb663d24793d3c7e0c0ae5b176b9c5ed0f61be859a18564b8d144c14",
-    "overlay/XPolicyLab/policy/Pi_05/openpi/scripts/process_data.py": "6df2a016955dcfd373b70cfad0c56dabbc15f53812f7f3df53c5a71613ecc710",
-    "overlay/XPolicyLab/policy/Pi_05/tests/test_episode_conversion.py": "237ff5a1c91df1715fd2753d40591200efdef4f4d4ee8251cafce11c53d3c103",
+    "overlay/XPolicyLab/policy/Pi_05/openpi/scripts/process_data.py": "801ad57b9332a774f485b0d108141882565200366651c6210eee01705edb5fc5",
+    "overlay/XPolicyLab/policy/Pi_05/tests/test_episode_conversion.py": "7c530a304fc3ed0c00f986f060e06687c611edec836d5f340e1a2d921586b277",
     "overlay/assets/embodiments/w1-g2/collision_spheres.yml": "73e495745fd4f4cd1437113634784b17f494f60a868ed81966271b39f6c38cf2",
     "overlay/assets/embodiments/w1-g2/config.yml": "d63f9f6d30530f9ac8eb8b9e8d73d3df562e1476104e000eda2cd90972b1f37b",
     "overlay/assets/embodiments/w1-g2/curobo_tmp.yml": "82519b51a498a978e6074f730037fe43260bcba6069904bdb6e7f7ef079f7b94",
@@ -147,6 +154,13 @@
     "overlay/assets/embodiments/w1-g2-black/w1_g2.srdf": "ed247b48b8fe164ef11b0fec044da97e80e21f81aa46051ae0fb44142e2aa4a3",
     "overlay/assets/embodiments/w1-g2-black/w1_g2.urdf": "ae2886f7dc780894846c4ab4776f144969fa5092d68b8bc34a81c071c9ce0773",
     "overlay/assets/embodiments/w1-g2-black/w1_g2_planner.urdf": "0235c25755963033a165285f8da6da2fdec33eebaa11a72581fd9cd9184cc77a",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/collision_cover_validation.json": "76cc16671611bfab2ea16cd1bb115a5ed6a1c8a0ff8df466a2c0cc7250c60f65",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/collision_spheres.yml": "d5549b84ced988d9590b65d123d332d704273521700fdd35649021c40e1f91ba",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/config.yml": "73055833e9715f965490e65e4efb13ffdf64d305b16e7e43c9936185aafa0546",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/curobo_tmp.yml": "def8ef0daa903de08b423698ca419b05b93c296490c02c6dda606e19b6ebe56d",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/w1_g2.srdf": "ed247b48b8fe164ef11b0fec044da97e80e21f81aa46051ae0fb44142e2aa4a3",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/w1_g2.urdf": "be73a7248b98a17ac618adc4f07f3ac21772ef16090118a7a50ae62a81ad8256",
+    "overlay/assets/embodiments/w1-g2-black-diagonal-v14/w1_g2_planner.urdf": "0235c25755963033a165285f8da6da2fdec33eebaa11a72581fd9cd9184cc77a",
     "overlay/assets/embodiments/w1-g2-black-real-v2/collision_spheres.yml": "25522544e3faac7d6de20f2789474ceb0a0035ee534a444850f4345b98b0f09d",
     "overlay/assets/embodiments/w1-g2-black-real-v2/config.yml": "73055833e9715f965490e65e4efb13ffdf64d305b16e7e43c9936185aafa0546",
     "overlay/assets/embodiments/w1-g2-black-real-v2/curobo_tmp.yml": "bee3e5c4ed863d16486ceb8d2050799fe156e526d61383be6fcdb3af7137158a",
@@ -314,6 +328,9 @@
     "overlay/description/task_instruction/w1_finals.json": "52e26ff2e03de525c2e517f130d4ecfcf2dce5a4fe8133a6a0ed2deaf88a75c4",
     "overlay/env_cfg/task_config/w1_finals_generalized_v8.yml": "afad2e041327eb69899257f05fd09557087fc471521a3d76f06ddec42bc9539b",
     "overlay/env_cfg/task_config/w1_finals_generalized_v9.yml": "5a965fed33c7cf87fde5e9ac5a982201268d3e594826bd4bed57b3f5d2937ad3",
+    "overlay/env_cfg/task_config/w1_finals_inward_v32_retained_grip.yml": "f8228874d6eab1963facc48efd0e234092692fabcfd670279c29d1826faf55ba",
+    "overlay/env_cfg/task_config/w1_finals_inward_v32_retained_grip_recovery.yml": "f5552ce81c42a3125678391b0b6ea2846be0a1b752e1559b58119cda253dfc3d",
+    "overlay/env_cfg/task_config/w1_finals_inward_v33_shallow_recovery.yml": "eeaff23ef60f44140e7b7ba7f5b047fb814ec251b2c2643bc1c388887c2bf170",
     "overlay/env_cfg/task_config/w1_finals_real_v1.yml": "0d9b5f7c3c3ad91763754cde2eca525c431a0cfc41e955d20330e6b1ec8cef8c",
     "overlay/env_cfg/task_config/w1_finals_real_v2.yml": "4138f2114e4e9c005abcaabcc3a88a0a737dc0e558cbd011e00db5a6405f906c",
     "overlay/env_cfg/task_config/w1_finals_real_v3.yml": "e502849465d4729a03757caa40edb7e10295e2bd2d29c8e3744b423f477c2136",
@@ -328,58 +345,69 @@
     "overlay/env_cfg/w1_g2.yml": "ce06b0f92c566715fc72005d8969d5ff6ce0ae686717b2c6eb0095650961c9e1",
     "overlay/env_cfg/w1_generalized_assets_v8.yml": "ea5605f95e1f4d5b870da6707f7e04adeaea61ea0259e7fa3b1e224ad567fce0",
     "overlay/env_cfg/w1_native_meta_template_v1.json": "14f8019cc34f5a9f35f99b41731c3c50ab684ed4ba1d833339fe586948f8db23",
+    "overlay/env_cfg/w1_pan_near15_assets_v1.yml": "cf9d32ca1f6dcbc526c396242a8b0c5dcaab316d7b64e94d36b5734cead9a7f4",
     "overlay/env_cfg/w1_real_camera_reference_v1.json": "f23cb8eb06a853d2e2f769987da68be690ea774c74daf68a8c31ca153bec559c",
     "overlay/env_cfg/w1_real_image_alignment_v1.json": "6899acbdf78148f0d96662d4ab6347a791ec7ab872adcf8882f411f7d72ba270",
     "overlay/env_cfg/w1_real_reference_assets_v1.yml": "4373e59e246b01e1b5ae4e9e865967d470f0605cb683540ba0a292676a99793d",
     "overlay/env_cfg/w1_real_reference_assets_v2.yml": "5ca2badf6f73167cc2845b79c92b944219f7bc3dcbb5f3d3b81efb7f1791de60",
     "overlay/env_cfg/w1_real_reference_assets_v3.yml": "7929d28718b7f6548b547f081d9b1249dc579de361406e9876452ab6dd62f6f7",
     "overlay/env_cfg/w1_real_reference_assets_v4.yml": "6a9b859768ec0d0c49dfbaee34e61779c6a5dd2f1cca61148e6717b0dcb70706",
+    "overlay/env_cfg/w1_real_stir_pose_prior_v1.json": "02a7f0643f894057413fd1f2584997baed8a1a58980eecc817be1b7f0d5d4314",
     "overlay/env_cfg/w1_wrist_image_fit_v1.json": "de7e981e3ca0f8a12ba83a644f4924968a7fc9e5d407fd80fc8e6d96c092e054",
     "overlay/envs/robot/cartesian_trajectory.py": "fdf8a281af84ef262970fcf9cfda2de3e0596c75bfac6042139cfdf8e6f95390",
     "overlay/envs/robot/curobo_compat.py": "c797e4367ad9f593468a909b8459cbfc4c0253af444a628a2d2a43b8a4705923",
     "overlay/envs/utils/finals_assets.py": "672fd05cc9fc75f48670f73ef74e4a8c15669147008f3f0717ec2e998339ebeb",
     "overlay/envs/w1_chili_pot.py": "2b133634ea817efa6ae6c737c4c7158a4b94dc289a187b1aa953133d6fcbeab2",
     "overlay/envs/w1_finals.py": "930562b2b1879514a51e8ff9aeb3cd9f8810ddbac3974b8a65753c13023c4ddf",
-    "overlay/envs/w1_finals_generalized.py": "9ad9235ca95b6075e0c13fe4007ef612a4b38b4a5354a0a1e4bbf78b26b64dc6",
-    "overlay/envs/w1_finals_real.py": "23e6bd824fb6eed10ae7ba9e29d0fa3ad66341c01062e26de853de35de2d4f94",
-    "overlay/scripts/analyze_w1_motion.py": "30021d3c3627999124e3cdca1c030cdd5edabe6ad822777d2a5a304f5c708b8d",
-    "overlay/scripts/analyze_w1_real_episode.py": "860c670c6456db8b52d81a9a98fb4186f0f8886ac6c66a8c2c1c487d83628d0c",
+    "overlay/envs/w1_finals_diagonal_stir.py": "6b08496b31431a9e3d2828f06f9bd0db2e510d897e1fcdd555be0812bec943f9",
+    "overlay/envs/w1_finals_generalized.py": "6efc9face95b0a2df0eba60966c99413bf25410158f1510c012689109572254d",
+    "overlay/envs/w1_finals_real.py": "224604c58d2b3db36a8300569fde353f55075439b723286fa43dc09ca8891105",
+    "overlay/envs/w1_finals_real_stir.py": "2b4485e9de9ab05948cd2a362021299a9a568802731425badf0a62e4d539bc6e",
+    "overlay/envs/w1_finals_smooth_stir.py": "dfe7c309be2db4a724bb5663ef6f46d40df8ab037fb23146033c3d37f30f2f13",
+    "overlay/scripts/analyze_w1_motion.py": "5215c0428c901d55fa7276716b6072ce4c67782db6b1cc064b2aaa6ea94efe2a",
+    "overlay/scripts/analyze_w1_real_episode.py": "eb463145cc284bbb373295a2bf9697e6b1be37fb25f486ded21c35f2f8aa6e03",
     "overlay/scripts/analyze_w1_recovery.py": "7d78f4dde3baa66671f552518b54121abe413d51d9fb933177d3276f33e1be5c",
-    "overlay/scripts/analyze_w1_stir_depth.py": "76bbf2c65e3ec98f5ddaf4c8421bc4e7fab891fde29cd618f1ed08b5a575888e",
+    "overlay/scripts/analyze_w1_stir_depth.py": "8af51c96489d6689ba3c6cc2968eccb1cca1d4d96237e93e1de4e8d738df8c21",
     "overlay/scripts/check_w1_online_contract.py": "8973192e9ee2735f2cc8221819c22930915f1f723eb5e76fb29be0384f8a8f0f",
-    "overlay/scripts/collect_w1_real_style.py": "5b7285758b190676011132020d1b8c49e9175e4b57cdcb86e52ac3faf64b54d3",
-    "overlay/scripts/convert_w1_native.py": "dfc8562f6b684a12ad3d98f11a578b22ba1c4199ebd313041760f96e49e8bc6d",
+    "overlay/scripts/collect_w1_real_style.py": "f5380316dc36dee4a1258bc8d3a4632674011a8c05d48b8faf467529c5b0d21c",
+    "overlay/scripts/convert_w1_native.py": "e4e7faf19c892bd83db0514596523e4ae561995bb6cc3186e60e52e5db7979da",
     "overlay/scripts/example_w1_policy_collection.py": "cea517c8df074a873e39737984a1d27a2315f915be0d280404de034967fc4dfa",
     "overlay/scripts/prepare_w1_back_up_reference.py": "f86494c63d2fcc9daac0caa8257dcaea014fc44d7f0bb6c7cc86b1d88479617a",
     "overlay/scripts/prepare_w1_continuous_reference.py": "195866786ac3f51f554df241a3e8046890f9c519bdb49abf13b338c465f3df34",
     "overlay/scripts/prepare_w1_image_reference.py": "1ec438b169bd118a1e945ac3d2819e4567016aa11faade13ad0716c98a7fbbc2",
     "overlay/scripts/prepare_w1_real_reference.py": "b1dfe0542142fedf912a1385335fda7934b951b9638263191486e3dcbb70a41d",
+    "overlay/scripts/prepare_w1_tapered_gripper.py": "9e4ebb903be263840ad54042ea532c89259b5544cedf2744951e83275db10b04",
     "overlay/scripts/preview_w1_collection.py": "7a57a8e01bdb051e7d0a08807a074dd3b04cbfa30d3a52112e4f8a70bdf176f9",
     "overlay/scripts/preview_w1_current.py": "fd69b37d6981e6aaa19f139f0828bb6e50fffe09056251bc38b49b60dfac2007",
+    "overlay/scripts/report_w1_inward_retries.py": "c55ce8f2fbe3e5326d859166d14f6ea1c67e687966061b8324aee40464a174ff",
     "overlay/scripts/tests/test_w1_collision_quality.py": "522a9b2dbb2ac0442feb9d4eb781ed96617a1f737d336d930a5483ea06427852",
-    "overlay/scripts/tests/test_w1_dual_trajectory.py": "750f93ce2c420f67964283f04dc60c01d0b4df17c9a03a592abc1e90978b1b5c",
+    "overlay/scripts/tests/test_w1_dual_trajectory.py": "0676346bd0585e964cd6528ba0fab0237ea32a721872ff2802862d22846533b1",
     "overlay/scripts/tests/test_w1_motion_quality.py": "92e0d189dc4e4eeee30c782f87a9ccb920fcbfafb112e26ce3a668474e8d78b9",
     "overlay/scripts/tests/test_w1_scene_variation.py": "63f13e2242bf04882a858faab442c59a99077fc56b332a2ff42fd4b6c56853e6",
     "overlay/scripts/tests/test_w1_sim_contract.py": "f7657c1b48015bb1c40c34f7c4ee9e027be67bdf71bec3b3a44d7b25e9256cb2",
     "overlay/scripts/tests/test_w1_stage_instructions.py": "7b304276e328076d60816bfe058f3b7f10849430e0c089000b3f56c579b26a2b",
-    "overlay/scripts/tests/test_w1_stir_monitor.py": "8c18838fc5a8a8e69248ca6593e8be9a77d5f2c56e90534fb4cbc30a4cb99e90",
+    "overlay/scripts/tests/test_w1_stir_monitor.py": "b6cbb6542f94726637adc727d897be26fbfbdd68baf907318e454461b5cff446",
     "overlay/scripts/tests/test_w1_stir_pitch.py": "6fcea07935a3360daa48286ca44419e8fac5e9ee347d192a30884468e0439665",
     "overlay/scripts/tests/test_w1_stir_recovery.py": "b81b4a9ea9fc9143979a904719008065c16faee6a86aa9633b65e82358135735",
     "overlay/scripts/validate_w1_collection.py": "2bdb955a0b4fa8726360649ca14ba9fcddca17235db599a3897554fa35607254",
     "overlay/scripts/w1_collision_quality.py": "9dd99928072b185797d1e6b73f729530b3d3de353c5143ec920687993588a0fa",
-    "overlay/scripts/w1_dual_collision.py": "a7b60b3f87c8638a1d339e438958c0b78055722a46e403dd6f5765f30205d44e",
-    "overlay/scripts/w1_dual_control.py": "e8e4ef2d9c7c0abdee55db9d95fa98f150ddd6fce05a4a701f28bcd2a62f7bfd",
-    "overlay/scripts/w1_dual_trajectory.py": "5b50efe82cdf8c59df83ba3b3579ec9abfcc6be2e8bcedea689f82fc8ef34d54",
-    "overlay/scripts/w1_generalized_control.py": "6550a5f5235f59214df7f2363ffe3f52b7049e9c4bebf7aa5b290de8061f0f3d",
-    "overlay/scripts/w1_generalized_scene.py": "a583275b1a91d36591e0f12ca2953a17f1db847ea31519572bde6dc0e2714a96",
+    "overlay/scripts/w1_dual_collision.py": "edd4bcbb8c97ea1d0e950f237773c5ffea1d094e78e53b853c8aa293a2e5d72e",
+    "overlay/scripts/w1_dual_control.py": "5c43c1c2065e7701ffa469c2bf26222ca6276bdc458ed60877eceef51fd9f22f",
+    "overlay/scripts/w1_dual_trajectory.py": "80fd2ad6bcbcd600f0f8e608ba9cf8d84f5c39a61744c3d9499eb65f78059b79",
+    "overlay/scripts/w1_generalized_control.py": "23e9547a0e27f9fe14ebcdff48e504295c0065a10295a6085e99d43343747322",
+    "overlay/scripts/w1_generalized_scene.py": "3343951e2de1ba349a9b65c57dd124bc86204d03f21b3a024a1c375568d42684",
     "overlay/scripts/w1_motion_quality.py": "e689c45a4a52d198bbc22b0827959ff94a1b71d2d7c9487901f5e73dafe32820",
+    "overlay/scripts/w1_real_stir_prior.py": "baaa75011c6e05c592a63c60327adf541a502904b6251dd67b91e286ef576e24",
     "overlay/scripts/w1_recording.py": "8e26c6eb7b03218d2d4a85a69055db59bdf52d44e4c4b3a4c961d8e11064fa6c",
     "overlay/scripts/w1_scene_variation.py": "45167f99c8292ba20c6b561509faeb7e081c661ce30aa628804810323f7e87c0",
-    "overlay/scripts/w1_sim_interface.py": "6a2a441ce316d5e1860e6e031f0fa343712d135a41514f59120f2f89b72b0eb6",
-    "overlay/scripts/w1_stage_instructions.py": "bc174e0b2b4a5033b497e519f1d0874e8367a166caeffce0143ab27b2903547e",
-    "overlay/scripts/w1_stir_monitor.py": "80e4e4f50bc76b2e7a67010ea20349aac0db30f9fe569bf80730fbc8164d916b",
+    "overlay/scripts/w1_sim_interface.py": "eeb3a33f66eebc9f2ffda228d75823bfb769731a2e3c77efc0a245ae23412aa0",
+    "overlay/scripts/w1_stage_instructions.py": "16934a0118af40c3e3cdedf5a0d259a65044dcd6e3bfaa6412c3864b2da60a85",
+    "overlay/scripts/w1_stir_monitor.py": "2e63a33d5846fa1fa80d16df240bf79a9d1959c55254b184985851f71b3f49c1",
     "overlay/scripts/w1_stir_recovery.py": "a8cac8a04c2edd29c9908fd610eccdf8785ba039a10de48ccf836858c3af34de",
+    "overlay/scripts/w1_stir_sweep.py": "326ab244df02b5fdbbe209682cbc17f53e69999852ef5054c47980eddcbef90d",
     "overlay/scripts/w1_task_monitor.py": "6b2026111c98d04c1c109b325e58e828cc731383cae8a53ef3840154aac0a0f0",
+    "overlay/scripts/w1_tool_frames.py": "092158b7d48ba670c4dd97dc65cd818c05f22a83de5e1da703e1d044f490169a",
+    "overlay/scripts/w1_tool_route.py": "cf0ebd1023cd70fd1ecaf6d925a8fef11f367944edda0a4e55ce76cd2e8636f2",
     "overlay/w1_replay_urdf/w1_replay_urdf/urdf/replay.urdf": "4e6fcb0c2bd9996aa8e222b6d314083d34ed278df0e1906843f1682f30ce0c6b",
     "overlay/w1_urdf/meshes/base_link.STL": "3a24473a7f7556e03f13bb8e1ba3a866ee1bbd11341aace08c90eb96d59589a3",
     "overlay/w1_urdf/meshes/eef_connect_base_link.STL": "dab6fa7bfb0c9ce1cb08fe52fc0b1fb1cc97492e25446794003075dae7ad76d0",
@@ -477,7 +505,63 @@
   "replace_if_sha256": {
     "XPolicyLab/policy/Pi_05/openpi/scripts/process_data.py": [
       "d804129c9c755bf4de57cd1db63f4f1e9136dd0d090564dfec74b4701229eaf7",
-      "e755c13004f1c5883717399c19546af383e5cd852f1ac4738835e5b3c08ed429"
+      "e755c13004f1c5883717399c19546af383e5cd852f1ac4738835e5b3c08ed429",
+      "6df2a016955dcfd373b70cfad0c56dabbc15f53812f7f3df53c5a71613ecc710"
+    ],
+    "envs/w1_finals_generalized.py": [
+      "9ad9235ca95b6075e0c13fe4007ef612a4b38b4a5354a0a1e4bbf78b26b64dc6"
+    ],
+    "envs/w1_finals_real.py": [
+      "23e6bd824fb6eed10ae7ba9e29d0fa3ad66341c01062e26de853de35de2d4f94"
+    ],
+    "scripts/analyze_w1_motion.py": [
+      "30021d3c3627999124e3cdca1c030cdd5edabe6ad822777d2a5a304f5c708b8d"
+    ],
+    "scripts/analyze_w1_stir_depth.py": [
+      "76bbf2c65e3ec98f5ddaf4c8421bc4e7fab891fde29cd618f1ed08b5a575888e"
+    ],
+    "scripts/collect_w1_real_style.py": [
+      "5b7285758b190676011132020d1b8c49e9175e4b57cdcb86e52ac3faf64b54d3"
+    ],
+    "scripts/convert_w1_native.py": [
+      "dfc8562f6b684a12ad3d98f11a578b22ba1c4199ebd313041760f96e49e8bc6d"
+    ],
+    "scripts/w1_dual_collision.py": [
+      "a7b60b3f87c8638a1d339e438958c0b78055722a46e403dd6f5765f30205d44e"
+    ],
+    "scripts/w1_dual_control.py": [
+      "e8e4ef2d9c7c0abdee55db9d95fa98f150ddd6fce05a4a701f28bcd2a62f7bfd"
+    ],
+    "scripts/w1_dual_trajectory.py": [
+      "5b50efe82cdf8c59df83ba3b3579ec9abfcc6be2e8bcedea689f82fc8ef34d54"
+    ],
+    "scripts/w1_generalized_control.py": [
+      "6550a5f5235f59214df7f2363ffe3f52b7049e9c4bebf7aa5b290de8061f0f3d"
+    ],
+    "scripts/w1_generalized_scene.py": [
+      "a583275b1a91d36591e0f12ca2953a17f1db847ea31519572bde6dc0e2714a96"
+    ],
+    "scripts/w1_sim_interface.py": [
+      "6a2a441ce316d5e1860e6e031f0fa343712d135a41514f59120f2f89b72b0eb6"
+    ],
+    "scripts/w1_stage_instructions.py": [
+      "bc174e0b2b4a5033b497e519f1d0874e8367a166caeffce0143ab27b2903547e"
+    ],
+    "scripts/w1_stir_monitor.py": [
+      "80e4e4f50bc76b2e7a67010ea20349aac0db30f9fe569bf80730fbc8164d916b"
+    ],
+    "scripts/analyze_w1_real_episode.py": [
+      "860c670c6456db8b52d81a9a98fb4186f0f8886ac6c66a8c2c1c487d83628d0c"
+    ],
+    "scripts/tests/test_w1_stir_monitor.py": [
+      "8c18838fc5a8a8e69248ca6593e8be9a77d5f2c56e90534fb4cbc30a4cb99e90"
+    ],
+    "scripts/tests/test_w1_dual_trajectory.py": [
+      "750f93ce2c420f67964283f04dc60c01d0b4df17c9a03a592abc1e90978b1b5c"
+    ],
+    "XPolicyLab/policy/Pi_05/tests/test_episode_conversion.py": [
+      "237ff5a1c91df1715fd2753d40591200efdef4f4d4ee8251cafce11c53d3c103"
     ]
-  }
+  },
+  "recovery_task_config": "w1_finals_inward_v33_shallow_recovery"
 }

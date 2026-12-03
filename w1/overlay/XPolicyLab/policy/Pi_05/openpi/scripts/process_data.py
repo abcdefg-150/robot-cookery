@@ -11,12 +11,26 @@ from pathlib import Path
 from typing import Any, Literal
 import random
 import json
+import importlib.util
+from functools import lru_cache
 from tqdm import tqdm
 
 from XPolicyLab.utils.load_file import load_yaml
 from XPolicyLab.utils.process_data import decode_image_bit, get_robot_action_dim_info
 
 ROOT_PATH = Path(__file__).resolve().parents[5]
+
+
+@lru_cache(maxsize=1)
+def _recovery_suffix_selector():
+    # ROS also installs a regular package named "scripts". Resolve the exact
+    # workspace helper so conversion does not depend on the launch directory
+    # or on which unrelated scripts package was imported first.
+    path = ROOT_PATH / 'scripts/w1_stir_recovery.py'
+    spec = importlib.util.spec_from_file_location('_w1_recovery_suffix_helper', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.expert_suffix_indices
 
 CAMERA_ALIASES = {
     "cam_head": "cam_high",
@@ -156,11 +170,10 @@ def load_data(ep_path) -> dict[str, Any]:
         frequency = float(ep["additional_info/frequency"][()]) if "additional_info/frequency" in ep else None
         source_frame_indices = np.arange(len(state))
         if 'additional_info/expert_action_valid' in ep:
-            from scripts.w1_stir_recovery import expert_suffix_indices
             mask = ep['additional_info/expert_action_valid'][:]
             if len(mask) != len(state):
                 raise ValueError('Expert supervision mask length differs from episode frames')
-            source_frame_indices = expert_suffix_indices(mask)
+            source_frame_indices = _recovery_suffix_selector()(mask)
             if 'additional_info/training_instruction' not in ep:
                 raise ValueError('Recovery expert suffix needs a matching training instruction')
             instructions = [str(ep['additional_info/training_instruction'].asstr()[()])]

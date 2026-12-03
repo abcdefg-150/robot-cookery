@@ -25,5 +25,21 @@ class StirMonitorTest(unittest.TestCase):
         self.assertFalse(self.run_motion(food_motion=.008,minimum_food_motion=.010).success)
         self.assertTrue(self.run_motion(food_motion=.012,minimum_food_motion=.010).success)
 
+    def test_three_distinct_planar_displacements_during_stirring(self):
+        monitor=StirMonitor(minimum_moved_foods=3)
+        names=('pepper','potato','eggplant','small_pepper')
+        monitor.begin([1,0],{name:np.zeros(3) for name in names})
+        foods={'pepper':[.02,0,0],'potato':[.007,0,0],'eggplant':[.003,0,0],'small_pepper':[0,0,.03]}
+        for time in np.arange(0,3,.004):
+            monitor.observe(.004,[.025*np.sin(2*np.pi*time),0],True,{'pepper'},foods)
+        self.assertEqual(monitor.moved_foods,['pepper','potato'])
+        self.assertFalse(monitor.success)
+        foods['eggplant']=[.005,.001,0]
+        monitor.observe(.004,[.02,0],False,{'pepper'},foods)
+        self.assertFalse(monitor.success)
+        monitor.observe(.004,[.026,0],True,{'pepper'},foods)
+        self.assertEqual(monitor.moved_foods,['eggplant','pepper','potato'])
+        self.assertTrue(monitor.success)
+
 
 if __name__=='__main__':unittest.main()
