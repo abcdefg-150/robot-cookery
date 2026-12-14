@@ -1,0 +1,80 @@
+{
+  "models": {
+    "pepper_rtc": {
+      "checkpoint": "models/pepper/16000",
+      "train_config": "pi05_w1_sim_v3",
+      "asset_id": "w1_real_pepper_quantile_v1",
+      "source": "./src",
+      "rtc": "prefix",
+      "recommended_tasks": [
+        "pepper"
+      ],
+      "prompts": {
+        "pepper": "Pick up the smaller pepper and place it in the pot. Then pick up the larger pepper and place it in the pot."
+      }
+    },
+    "stir_full": {
+      "checkpoint": "models/stir_full/9999",
+      "train_config": "pi05_w1_sim_v3",
+      "asset_id": "w1_real_stir_118_quantile_v1",
+      "source": "./src",
+      "rtc": "prefix",
+      "recommended_tasks": [
+        "stir"
+      ],
+      "prompts": {
+        "stir": "Pick up the spatula, stir the ingredients, and return the spatula to its starting spot."
+      }
+    },
+    "spatula_return": {
+      "checkpoint": "models/spatula_return/14999",
+      "train_config": "pi05_w1_sim_v3",
+      "asset_id": "w1_real_spatula_return_20261207_v1",
+      "source": "./src",
+      "rtc": "prefix",
+      "recommended_tasks": [
+        "return"
+      ],
+      "prompts": {
+        "return": "Return the spatula to its original position."
+      }
+    }
+  },
+  "tasks": {
+    "pepper": {
+      "scene": "w1_scen_pepper",
+      "prompt": "Pick up two peppers one by one and place them in the pot.",
+      "max_steps": 450,
+      "initial_pose": "home",
+      "metric": "source"
+    },
+    "stir": {
+      "scene": "w1_scen_stir",
+      "prompt": "Pick up the spatula, stir the ingredients, and return the spatula to its starting spot.",
+      "max_steps": 2400,
+      "initial_pose": "recorded",
+      "metric": "stir"
+    },
+    "return": {
+      "scene": "w1_scen_stir",
+      "prompt": "Return the spatula to its original position.",
+      "max_steps": 900,
+      "initial_pose": "fixture",
+      "requires_scene_state": true,
+      "metric": "return",
+      "config_overrides": {
+        "stir_task": false,
+        "scenario": {
+          "preplaced": [
+            "small_pepper",
+            "green_pepper",
+            "potato",
+            "eggplant"
+          ],
+          "pick": [],
+          "stir": false
+        }
+      }
+    }
+  }
+}
