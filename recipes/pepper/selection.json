@@ -1,0 +1,238 @@
+[
+  {
+    "id": 0,
+    "is_new": false,
+    "group": "two_large_opposite"
+  },
+  {
+    "id": 1,
+    "is_new": false,
+    "group": "two_large_opposite"
+  },
+  {
+    "id": 2,
+    "is_new": false,
+    "group": "two_large_opposite"
+  },
+  {
+    "id": 3,
+    "is_new": false,
+    "group": "two_large_opposite"
+  },
+  {
+    "id": 4,
+    "is_new": false,
+    "group": "two_large_opposite"
+  },
+  {
+    "id": 5,
+    "is_new": true,
+    "group": "evening_opposite",
+    "closing": [
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641
+    ]
+  },
+  {
+    "id": 6,
+    "is_new": true,
+    "group": "evening_right",
+    "closing": [
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      542,
+      543,
+      544,
+      545,
+      546,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655
+    ]
+  },
+  {
+    "id": 7,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 8,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 9,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 10,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 11,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 12,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 13,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 14,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 15,
+    "is_new": false,
+    "group": "big_small_opposite"
+  },
+  {
+    "id": 16,
+    "is_new": false,
+    "group": "same_side_right"
+  },
+  {
+    "id": 17,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 18,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 19,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 20,
+    "is_new": false,
+    "group": "same_side_right"
+  },
+  {
+    "id": 21,
+    "is_new": false,
+    "group": "same_side_right"
+  },
+  {
+    "id": 22,
+    "is_new": false,
+    "group": "same_side_right"
+  },
+  {
+    "id": 23,
+    "is_new": false,
+    "group": "same_side_right"
+  },
+  {
+    "id": 24,
+    "is_new": false,
+    "group": "same_side_right"
+  },
+  {
+    "id": 25,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 26,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 27,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 28,
+    "is_new": false,
+    "group": "same_side_left"
+  },
+  {
+    "id": 29,
+    "is_new": false,
+    "group": "same_side_left"
+  }
+]
