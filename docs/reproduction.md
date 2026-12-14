@@ -9,6 +9,7 @@
 ```bash
 uv sync --locked --python 3.11 --no-dev --group lerobot
 source .venv/bin/activate
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -c 'import jax, lerobot, openpi; print(jax.devices(), openpi.__file__)'
 python -m unittest discover -s tests -v
 ```
@@ -46,6 +47,8 @@ python -m scripts.finetune_w1 spatula_return --output outputs/return-new --steps
 ```
 
 每次选择一条命令。显存不足时减小 batch。默认从上述模型读取参数与对应的分位数统计，重新初始化优化器。可通过 `--checkpoint`、`--dataset-root` 指定现有路径，输出必须是新目录。这里的 1000 步和 batch 4 是新实验的示例设置。
+
+如果读取第一批图像很慢，请先确认已限制上面的 CPU 线程数。对原数据集按每条示教剔除末尾不完整的动作窗口后，双椒、完整翻炒、独立归位分别有 13,599、50,759、13,225 个有效起点。三个任务的单样本动作形状均为 16×14。
 
 ### 原实验的续训条件
 
